@@ -110,49 +110,49 @@ const STORY_DATA = [
   {
     year: '2019', num: '01',
     title: 'The First Design System',
-    desc: 'Built Microsoft 365 mobile\'s first ever design system from scratch — a shared vocabulary of components, tokens and patterns that became the foundation every team built on.',
-    gradient: 'linear-gradient(160deg, #0a1a10 0%, #0f3020 55%, #081510 100%)',
-    accent: '#4ade80',
+    desc: 'Built Microsoft 365 mobile\'s first design system from scratch — components, tokens, and patterns adopted across every team.',
+    gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
+    accent: '#ffffff',
     img: 'Images/stories/s1.png',
   },
   {
     year: '2021', num: '02',
     title: 'iPad, Unlocked',
-    desc: 'Brought the unified Office app to iPad — adapting mobile-first flows for a larger canvas and unlocking a richer productivity experience for millions of tablet users worldwide.',
-    gradient: 'linear-gradient(160deg, #0a1530 0%, #102040 55%, #080f20 100%)',
-    accent: '#93c5fd',
+    desc: 'Adapted mobile-first Office flows into a true multi-pane iPad workspace for millions of tablet users.',
+    gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
+    accent: '#ffffff',
     img: 'Images/stories/s2.png',
   },
   {
     year: '2021', num: '03',
     title: 'Quick Action Bar',
-    desc: 'Designed the QAB — a persistent, context-aware toolbar that surfaced the right Copilot actions at exactly the right moment, cutting friction across every M365 app.',
-    gradient: 'linear-gradient(160deg, #1a0a08 0%, #3a1008 55%, #180808 100%)',
-    accent: '#fb923c',
+    desc: 'Designed a persistent, context-aware toolbar that surfaced the right actions at the right moment.',
+    gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
+    accent: '#ffffff',
     img: 'Images/stories/s3.png',
   },
   {
     year: '2022', num: '04',
     title: 'Motion, Intentional',
-    desc: 'Introduced Lottie animations into M365 mobile — bringing life to loading states, onboarding flows and empty states without adding bloat or hurting performance.',
-    gradient: 'linear-gradient(160deg, #0a1020 0%, #1a0a40 55%, #100820 100%)',
-    accent: '#c084fc',
+    desc: 'Brought lightweight Lottie motion to loading, onboarding, and empty states across M365 mobile.',
+    gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
+    accent: '#ffffff',
     img: 'Images/stories/s4.png',
   },
   {
     year: '2023', num: '05',
     title: 'Redesigning Home',
-    desc: 'Redesigned the Home tab — the first screen millions see every day. Built a personalised, AI-aware surface that surfaced what mattered before users even thought to ask.',
-    gradient: 'linear-gradient(160deg, #080f18 0%, #0f1a30 55%, #060c18 100%)',
-    accent: '#38bdf8',
+    desc: 'Redesigned the first screen millions see every morning into an AI-ready, personalized workspace.',
+    gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
+    accent: '#ffffff',
     img: 'Images/stories/s5.png',
   },
   {
     year: '2022–24', num: '06',
     title: 'Three Names, One Vision',
-    desc: 'Designed through three major rebrands — Office to Microsoft 365 to Copilot. Each shift had to feel seamless to hundreds of millions of existing users while signalling something entirely new.',
-    gradient: 'linear-gradient(160deg, #120820 0%, #280a48 55%, #100820 100%)',
-    accent: '#e879f9',
+    desc: 'Guided hundreds of millions of users seamlessly from Office → Microsoft 365 → M365 Copilot.',
+    gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
+    accent: '#ffffff',
     img: 'Images/stories/s6.png',
   },
 ];
@@ -199,10 +199,10 @@ class StoryViewer {
     this.slides = [...this.slideArea.querySelectorAll('.sv-slide')];
   }
 
-  open() {
+  open(startIdx = 0) {
     this.el.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    this.goTo(0);
+    this.goTo(startIdx);
   }
 
   close() {
@@ -248,12 +248,18 @@ class StoryViewer {
   prev() { this.goTo(this.current - 1); }
 
   _bindEvents() {
-    document.getElementById('openStories').addEventListener('click', () => this.open());
+    document.getElementById('openStories').addEventListener('click', () => this.open(0));
+    document.querySelectorAll('.msft-year-pill[data-story-index]').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const idx = parseInt(pill.getAttribute('data-story-index'), 10) || 0;
+        this.open(idx);
+      });
+    });
     const altTrigger = document.getElementById('openStoriesThumb');
     if (altTrigger) {
-      altTrigger.addEventListener('click', () => this.open());
+      altTrigger.addEventListener('click', () => this.open(0));
       altTrigger.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.open(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.open(0); }
       });
     }
     document.getElementById('svClose').addEventListener('click',  () => this.close());
@@ -359,12 +365,537 @@ if (document.getElementById('openStories')) {
   }
 
   function setup() {
-    document.querySelectorAll('.explore-marquee').forEach(initDraggable);
+    document.querySelectorAll('.explore-marquee:not(.case-gallery)').forEach(initDraggable);
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', setup);
   } else {
     setup();
+  }
+})();
+
+// ── Interactive case-study switchers, copy email & scroll-spy ─────
+(function () {
+  function initInteractions() {
+    // 1. Interactive .case-switch tab groups
+    document.querySelectorAll('.case-switch').forEach(switcher => {
+      const tabs = [...switcher.querySelectorAll('.case-switch-tab')];
+      const panels = [...switcher.querySelectorAll('.case-switch-panel')];
+
+      const activate = (targetKey) => {
+        tabs.forEach(tab => {
+          const active = tab.getAttribute('data-switch-target') === targetKey;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach(panel => {
+          const active = panel.getAttribute('data-switch-panel') === targetKey;
+          panel.classList.toggle('is-active', active);
+          if (!active) {
+            panel.querySelectorAll('video').forEach(v => { try { v.pause(); } catch {} });
+          }
+        });
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(tab.getAttribute('data-switch-target')));
+        tab.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowRight' ? 1 : -1;
+            const next = tabs[(index + dir + tabs.length) % tabs.length];
+            next.focus();
+            activate(next.getAttribute('data-switch-target'));
+          }
+        });
+      });
+    });
+
+    // 2. One-click copy email button
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyLabel = document.getElementById('copyEmailLabel') || copyBtn;
+    if (copyBtn && copyLabel) {
+      const defaultLabel = copyLabel.textContent.trim();
+      copyBtn.addEventListener('click', () => {
+        const email = copyBtn.getAttribute('data-email') || 'adarshraj.shah@gmail.com';
+        copyBtn.classList.add('is-copied');
+        copyLabel.textContent = 'Copied ✓';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(() => {});
+          }
+        } catch {}
+        setTimeout(() => {
+          copyBtn.classList.remove('is-copied');
+          copyLabel.textContent = defaultLabel;
+        }, 2200);
+      });
+    }
+
+    // 3. Floating .case-nav active scroll-spy & top reading progress bar
+    const caseNavLinks = [...document.querySelectorAll('.case-nav a[href^="#"]')];
+    if (caseNavLinks.length > 0) {
+      const progress = document.createElement('div');
+      progress.className = 'scroll-progress';
+      document.body.appendChild(progress);
+
+      let topSectionBadge = document.querySelector('.back-nav-section');
+      const backNavRight = document.querySelector('.back-nav-right');
+      if (!topSectionBadge && backNavRight) {
+        topSectionBadge = document.createElement('span');
+        topSectionBadge.className = 'back-nav-section';
+        topSectionBadge.setAttribute('aria-live', 'polite');
+        backNavRight.insertBefore(topSectionBadge, backNavRight.firstChild);
+      }
+
+      const heroTitleEl = document.querySelector('.proj-hero-title');
+      const backNavTitleEl = document.querySelector('.back-nav-title');
+      const projectTitleText = heroTitleEl ? heroTitleEl.textContent.trim() : '';
+
+      const sections = caseNavLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      const setActiveSection = (sectionId) => {
+        caseNavLinks.forEach(link => {
+          const isMatch = link.getAttribute('href') === `#${sectionId}`;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'location');
+            if (topSectionBadge) {
+              topSectionBadge.textContent = link.textContent.trim();
+            }
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      let hashJumpUntil = 0;
+
+      const onScroll = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        progress.style.width = `${pct}%`;
+
+        if (heroTitleEl && backNavTitleEl) {
+          const titleRect = heroTitleEl.getBoundingClientRect();
+          const navHeight = 72;
+          const scrolledAway =
+            Date.now() < hashJumpUntil ||
+            titleRect.bottom <= navHeight ||
+            window.scrollY > 180;
+          if (scrolledAway) {
+            if (backNavTitleEl.textContent !== projectTitleText) {
+              backNavTitleEl.textContent = projectTitleText;
+            }
+            backNavTitleEl.classList.add('is-visible');
+          } else {
+            backNavTitleEl.classList.remove('is-visible');
+            backNavTitleEl.textContent = '';
+          }
+        }
+
+        let activeSection = sections[0];
+        const triggerLine = window.innerHeight * 0.38;
+        for (const section of sections) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= triggerLine) {
+            activeSection = section;
+          }
+        }
+        if (docHeight > 0 && window.scrollY >= docHeight - 48 && sections.length > 0) {
+          activeSection = sections[sections.length - 1];
+        }
+        if (Date.now() >= hashJumpUntil && activeSection) {
+          setActiveSection(activeSection.id);
+        }
+      };
+
+      caseNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          const targetId = (link.getAttribute('href') || '').slice(1);
+          if (targetId) {
+            hashJumpUntil = Date.now() + 900;
+            setActiveSection(targetId);
+            if (backNavTitleEl && projectTitleText) {
+              backNavTitleEl.textContent = projectTitleText;
+              backNavTitleEl.classList.add('is-visible');
+            }
+          }
+        });
+      });
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      window.addEventListener('hashchange', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // 4. Headline Hover Micro-Interactions & Magnetic Word Physics (#heroSection / #heroHeadline)
+    const heroSection = document.getElementById('heroSection');
+    const heroHeadline = document.getElementById('heroHeadline');
+    if (heroSection && heroHeadline) {
+      const tokens = [...heroHeadline.querySelectorAll('.hero-token')];
+      const words = [...heroHeadline.querySelectorAll('.hero-word, .hero-token')];
+
+      const setActiveToken = (tokenKey) => {
+        heroSection.setAttribute('data-active-token', tokenKey);
+        tokens.forEach(t => {
+          t.classList.toggle('is-active', t.getAttribute('data-hero-token') === tokenKey);
+        });
+      };
+
+      tokens.forEach((token) => {
+        const key = token.getAttribute('data-hero-token');
+        token.addEventListener('mouseenter', () => setActiveToken(key));
+        token.addEventListener('focus', () => setActiveToken(key));
+        token.addEventListener('click', () => {
+          const idx = tokens.indexOf(token);
+          const next = tokens[(idx + 1) % tokens.length];
+          setActiveToken(next.getAttribute('data-hero-token'));
+        });
+        token.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const idx = tokens.indexOf(token);
+            const next = tokens[(idx + 1) % tokens.length];
+            setActiveToken(next.getAttribute('data-hero-token'));
+          }
+        });
+      });
+
+      heroHeadline.addEventListener('mousemove', (e) => {
+        words.forEach((w) => {
+          const wRect = w.getBoundingClientRect();
+          const cx = wRect.left + wRect.width / 2;
+          const cy = wRect.top + wRect.height / 2;
+          const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+          if (dist < 150) {
+            const pull = (1 - dist / 150);
+            const dx = ((e.clientX - cx) / 150) * 3.5 * pull;
+            const dy = -pull * 4.5;
+            w.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+          } else {
+            w.style.transform = '';
+          }
+        });
+      });
+
+      heroHeadline.addEventListener('mouseleave', () => {
+        words.forEach((w) => { w.style.transform = ''; });
+      });
+    }
+
+    // 5. Cursor-locked interactive background dot play (#bgDotCanvas — restricted to .hero)
+    const bgDotCanvas = document.getElementById('bgDotCanvas');
+    if (bgDotCanvas && bgDotCanvas.getContext && heroSection) {
+      const ctx = bgDotCanvas.getContext('2d');
+      const SPACING = 24;
+      const RADIUS = 92;
+      // Subtle, muted accent tones
+      const accents = [
+        [156, 146, 186], // muted lavender-slate
+        [180, 140, 154], // muted dusty rose
+        [182, 158, 136], // muted warm sand
+        [136, 160, 178], // muted mist blue
+      ];
+
+      let pointer = {
+        x: -9999,
+        y: -9999,
+        sx: -9999,
+        sy: -9999,
+        active: false,
+        energy: 0,
+      };
+
+      let cw = 0;
+      let ch = 0;
+      let dpr = 1;
+
+      const resizeBgDots = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = heroSection.getBoundingClientRect();
+        cw = Math.max(1, Math.round(rect.width));
+        ch = Math.max(1, Math.round(rect.height));
+        bgDotCanvas.width = cw * dpr;
+        bgDotCanvas.height = ch * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      resizeBgDots();
+      window.addEventListener('resize', resizeBgDots, { passive: true });
+
+      const onHeroMove = (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const lx = e.clientX - rect.left;
+        const ly = e.clientY - rect.top;
+        if (lx < 0 || ly < 0 || lx > rect.width || ly > rect.height) {
+          pointer.active = false;
+          return;
+        }
+        if (!pointer.active) {
+          pointer.sx = lx;
+          pointer.sy = ly;
+        }
+        pointer.x = lx;
+        pointer.y = ly;
+        pointer.active = true;
+      };
+
+      heroSection.addEventListener('mousemove', onHeroMove, { passive: true });
+      heroSection.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      }, { passive: true });
+
+      const drawBgDots = (now) => {
+        const t = now * 0.0018;
+        pointer.energy += ((pointer.active ? 1 : 0) - pointer.energy) * 0.14;
+        pointer.sx += (pointer.x - pointer.sx) * 0.36;
+        pointer.sy += (pointer.y - pointer.sy) * 0.36;
+
+        ctx.clearRect(0, 0, cw, ch);
+
+        if (pointer.energy > 0.008) {
+          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          const baseColor = isLight ? [20, 20, 24] : [235, 235, 240];
+
+          // Subtle, thin cursor-locked whisper glow
+          const grad = ctx.createRadialGradient(pointer.sx, pointer.sy, 0, pointer.sx, pointer.sy, RADIUS * 0.9);
+          const glowAlpha = (isLight ? 0.022 : 0.032) * pointer.energy;
+          grad.addColorStop(0, `rgba(156, 146, 186, ${glowAlpha.toFixed(4)})`);
+          grad.addColorStop(0.55, `rgba(180, 140, 154, ${(glowAlpha * 0.4).toFixed(4)})`);
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pointer.sx, pointer.sy, RADIUS * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+
+          const minCol = Math.max(0, Math.floor((pointer.sx - RADIUS) / SPACING));
+          const maxCol = Math.min(Math.ceil(cw / SPACING), Math.ceil((pointer.sx + RADIUS) / SPACING));
+          const minRow = Math.max(0, Math.floor((pointer.sy - RADIUS) / SPACING));
+          const maxRow = Math.min(Math.ceil(ch / SPACING), Math.ceil((pointer.sy + RADIUS) / SPACING));
+
+          for (let r = minRow; r <= maxRow; r++) {
+            const gy = r * SPACING + 12;
+            for (let c = minCol; c <= maxCol; c++) {
+              const gx = c * SPACING + 12;
+              const dx = gx - pointer.sx;
+              const dy = gy - pointer.sy;
+              const distSq = dx * dx + dy * dy;
+
+              if (distSq < RADIUS * RADIUS) {
+                const dist = Math.sqrt(distSq);
+                const prox = (1 - dist / RADIUS) * pointer.energy;
+                const ease = prox * prox * (3 - 2 * prox);
+
+                // Subtle, thin elastic drift around cursor
+                const ripple = Math.sin(dist * 0.075 - t * 2.0) * 1.35 * ease;
+                const push = ease * 2.8 + ripple;
+                const angle = Math.atan2(dy, dx);
+                const px = gx + Math.cos(angle) * push;
+                const py = gy + Math.sin(angle) * push;
+
+                const paletteIdx = Math.abs(r + c) % accents.length;
+                const acc = accents[paletteIdx];
+                const mix = Math.min(1, ease * 0.68);
+                const cr = Math.round(baseColor[0] + (acc[0] - baseColor[0]) * mix);
+                const cg = Math.round(baseColor[1] + (acc[1] - baseColor[1]) * mix);
+                const cb = Math.round(baseColor[2] + (acc[2] - baseColor[2]) * mix);
+                const alpha = 0.14 + ease * 0.32;
+                const radius = 0.95 + ease * 0.5;
+
+                ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(px, py, radius, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+        }
+
+        requestAnimationFrame(drawBgDots);
+      };
+
+      requestAnimationFrame(drawBgDots);
+    }
+
+    // 5. Interactive 3D Object Tilt on the AI Play Tile (.project-card--ai-play)
+    const aiPlayCard = document.querySelector('.project-card--ai-play');
+    if (aiPlayCard) {
+      aiPlayCard.addEventListener('mousemove', (e) => {
+        const rect = aiPlayCard.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (12 - ny * 26).toFixed(2);
+        const ry = (nx * 32).toFixed(2);
+        aiPlayCard.style.setProperty('--ai-rx', `${rx}deg`);
+        aiPlayCard.style.setProperty('--ai-ry', `${ry}deg`);
+      });
+      aiPlayCard.addEventListener('mouseleave', () => {
+        aiPlayCard.style.removeProperty('--ai-rx');
+        aiPlayCard.style.removeProperty('--ai-ry');
+      });
+    }
+
+    // 6. Clickable Project Image Preview & Zoom Lightbox (.project-page)
+    if (document.body.classList.contains('project-page')) {
+      const projectImages = [
+        ...document.querySelectorAll(
+          '.proj-banner img, .proj-img-box img, .proj-slide img, .explore-card img, .case-visual img, .ep-item img'
+        ),
+      ];
+
+      if (projectImages.length > 0) {
+        const lightbox = document.createElement('div');
+        lightbox.className = 'proj-img-lightbox';
+        lightbox.setAttribute('role', 'dialog');
+        lightbox.setAttribute('aria-modal', 'true');
+        lightbox.setAttribute('aria-label', 'Image preview');
+        lightbox.innerHTML = `
+          <div class="proj-img-lightbox-bar">
+            <button type="button" class="proj-img-lightbox-btn" id="projLightboxZoomBtn" aria-label="Toggle zoom">Zoom +</button>
+            <button type="button" class="proj-img-lightbox-btn" id="projLightboxCloseBtn" aria-label="Close preview">Close ✕</button>
+          </div>
+          <button type="button" class="proj-img-lightbox-nav proj-img-lightbox-nav--prev" id="projLightboxPrev" aria-label="Previous image">←</button>
+          <button type="button" class="proj-img-lightbox-nav proj-img-lightbox-nav--next" id="projLightboxNext" aria-label="Next image">→</button>
+          <div class="proj-img-lightbox-stage" id="projLightboxStage">
+            <img class="proj-img-lightbox-media" id="projLightboxImg" src="" alt="" />
+          </div>
+          <div class="proj-img-lightbox-caption" id="projLightboxCaption"></div>
+        `;
+        document.body.appendChild(lightbox);
+
+        const lbImg = document.getElementById('projLightboxImg');
+        const lbCaption = document.getElementById('projLightboxCaption');
+        const lbZoomBtn = document.getElementById('projLightboxZoomBtn');
+        const lbCloseBtn = document.getElementById('projLightboxCloseBtn');
+        const lbPrevBtn = document.getElementById('projLightboxPrev');
+        const lbNextBtn = document.getElementById('projLightboxNext');
+
+        let activeCarouselImgs = [];
+        let activeCarouselIndex = -1;
+
+        const setZoom = (zoomed) => {
+          lightbox.classList.toggle('is-zoomed', zoomed);
+          lbZoomBtn.textContent = zoomed ? 'Reset 1×' : 'Zoom +';
+        };
+
+        const renderLightboxImage = (imgEl) => {
+          const src = imgEl.currentSrc || imgEl.getAttribute('src');
+          if (!src) return false;
+          lbImg.src = src;
+          lbImg.alt = imgEl.getAttribute('alt') || 'Project image preview';
+          const fig = imgEl.closest('figure, .proj-slide, .ep-item');
+          const cap = fig ? fig.querySelector('figcaption, .proj-img-caption, .ep-title') : null;
+          const baseText = (cap && cap.textContent.trim()) || imgEl.getAttribute('alt') || '';
+          if (activeCarouselImgs.length > 1 && activeCarouselIndex >= 0) {
+            lbCaption.textContent = `${baseText} (${activeCarouselIndex + 1} / ${activeCarouselImgs.length})`;
+          } else {
+            lbCaption.textContent = baseText;
+          }
+          return true;
+        };
+
+        const openPreview = (imgEl) => {
+          const carousel = imgEl.closest('.explore-marquee, .proj-slideshow, .ep-grid');
+          if (carousel) {
+            activeCarouselImgs = [...carousel.querySelectorAll('img')].filter(
+              (el) => getComputedStyle(el).display !== 'none'
+            );
+            activeCarouselIndex = activeCarouselImgs.indexOf(imgEl);
+          } else {
+            activeCarouselImgs = [];
+            activeCarouselIndex = -1;
+          }
+          lightbox.classList.toggle('has-carousel', activeCarouselImgs.length > 1);
+          if (!renderLightboxImage(imgEl)) return;
+          setZoom(false);
+          lightbox.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        };
+
+        const stepCarousel = (delta) => {
+          if (activeCarouselImgs.length <= 1) return;
+          activeCarouselIndex =
+            (activeCarouselIndex + delta + activeCarouselImgs.length) % activeCarouselImgs.length;
+          renderLightboxImage(activeCarouselImgs[activeCarouselIndex]);
+        };
+
+        const closePreview = () => {
+          if (!lightbox.classList.contains('is-open')) return;
+          lightbox.classList.remove('is-open', 'is-zoomed', 'has-carousel');
+          document.body.style.overflow = '';
+        };
+
+        let downX = 0;
+        let downY = 0;
+        projectImages.forEach((img) => {
+          img.addEventListener('pointerdown', (e) => {
+            downX = e.clientX;
+            downY = e.clientY;
+          }, { passive: true });
+
+          img.addEventListener('click', (e) => {
+            if (Math.hypot(e.clientX - downX, e.clientY - downY) > 8) return;
+            e.stopPropagation();
+            openPreview(img);
+          });
+        });
+
+        lbPrevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stepCarousel(-1);
+        });
+
+        lbNextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stepCarousel(1);
+        });
+
+        lbImg.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setZoom(!lightbox.classList.contains('is-zoomed'));
+        });
+
+        lbZoomBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setZoom(!lightbox.classList.contains('is-zoomed'));
+        });
+
+        lbCloseBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closePreview();
+        });
+
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox || e.target.id === 'projLightboxStage') {
+            closePreview();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (!lightbox.classList.contains('is-open')) return;
+          if (e.key === 'Escape') {
+            closePreview();
+          } else if (e.key === 'ArrowLeft' && activeCarouselImgs.length > 1) {
+            e.preventDefault();
+            stepCarousel(-1);
+          } else if (e.key === 'ArrowRight' && activeCarouselImgs.length > 1) {
+            e.preventDefault();
+            stepCarousel(1);
+          }
+        });
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initInteractions);
+  } else {
+    initInteractions();
   }
 })();

@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script src="theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
   <title>Proactive Assistance & Daily Brief — M365 Copilot · Adarsh Raj Shah</title>
-  <meta name="description" content="Case study: Building a scalable UX framework for proactive AI nudges inside the Microsoft 365 Copilot app — shifting the product from reactive to ambient intelligence." />
+  <meta name="description" content="I designed Daily Brief, meeting prep and catch-up flows for M365 Copilot Mobile to help users review their day in one place." />
   <meta name="keywords" content="Proactive Assistance, Daily Brief, M365 Copilot, Ambient AI, Microsoft Design, Mobile UX, Adarsh Raj Shah" />
   <meta name="author" content="Adarsh Raj Shah" />
   <meta name="robots" content="index, follow" />
@@ -16,14 +17,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Adarsh Raj Shah" />
   <meta property="og:title" content="Proactive Assistance & Daily Brief — M365 Copilot" />
-  <meta property="og:description" content="A scalable UX framework for proactive AI nudges inside the Microsoft 365 Copilot app — shifting from reactive to ambient intelligence." />
+  <meta property="og:description" content="I designed Daily Brief and related flows to bring meetings, emails and tasks together in M365 Copilot Mobile." />
   <meta property="og:url" content="https://www.adarssssh.in/proactive-assistance.html" />
   <meta property="og:image" content="https://www.adarssssh.in/Images/proactive-assistance/thumb.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proactive Assistance & Daily Brief — M365 Copilot" />
-  <meta name="twitter:description" content="A scalable UX framework for proactive AI nudges inside the Microsoft 365 Copilot app." />
+  <meta name="twitter:description" content="I designed Daily Brief and related flows to bring meetings, emails and tasks together in M365 Copilot Mobile." />
   <meta name="twitter:image" content="https://www.adarssssh.in/Images/proactive-assistance/thumb.png" />
 
   <!-- JSON-LD -->
@@ -32,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "name": "Proactive Assistance & Daily Brief — M365 Copilot",
-    "description": "A scalable UX framework for proactive AI nudges inside the Microsoft 365 Copilot app.",
+    "description": "I designed Daily Brief and related flows to help users review their day in M365 Copilot Mobile.",
     "author": { "@type": "Person", "name": "Adarsh Raj Shah" },
     "url": "https://www.adarssssh.in/proactive-assistance.html"
   }
@@ -42,15 +43,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script>
-    (function() {
-      var t = localStorage.getItem('theme');
-      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-    })();
-  </script>
+  <link rel="stylesheet" href="case-study.css" />
+  <noscript><style>#page-loader { display: none; } .reveal { opacity: 1; transform: none; }</style></noscript>
   <script src="project-auth.js"></script>
 </head>
 <body class="project-page">
+  <a class="case-skip" href="#case-study">Skip to case study</a>
   <div id="page-loader"><div class="loader-dot"></div></div>
 
   <!-- BACK NAV -->
@@ -58,7 +56,7 @@
     <a href="index.html#work" class="back-link">
       <span class="back-link-arrow">←</span> Back to Work
     </a>
-    <a href="index.html" class="back-nav-logo">Adarssssh.</a>
+    <span class="back-nav-title" id="backNavTitle" aria-hidden="true"></span>
     <div class="back-nav-right">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
         <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -80,28 +78,28 @@
         <span class="proj-tag">Growth</span>
         <span class="proj-tag">2026</span>
       </div>
-      <h1 class="proj-hero-title">Proactive Assistance: Daily Brief and More</h1>
-      <p class="proj-hero-sub">A proactive mobile experience that surfaces a timely daily brief and action cues — so people start their day prepared, not hunting across apps.</p>
+      <h1 class="proj-hero-title">Plan the day with Copilot</h1>
+      <p class="proj-hero-sub">Meetings, emails, and action items—synthesized before you ask.</p>
 
       <div class="proj-hero-stats">
         <div class="proj-hero-stat">
           <div class="proj-hero-stat-num">3+</div>
-          <div class="proj-hero-stat-label">Proactive scenarios powered by one framework</div>
+          <div class="proj-hero-stat-label">Proactive workflows</div>
         </div>
         <div class="proj-hero-stat">
           <div class="proj-hero-stat-num">~2:1</div>
-          <div class="proj-hero-stat-label">Positive-feedback ratio in early rollout</div>
+          <div class="proj-hero-stat-label">Positive dogfood sentiment</div>
         </div>
         <div class="proj-hero-stat">
-          <div class="proj-hero-stat-num">1&nbsp;→&nbsp;∞</div>
-          <div class="proj-hero-stat-label">One surface, many proactive scenarios</div>
+          <div class="proj-hero-stat-num">0 Prompts</div>
+          <div class="proj-hero-stat-label">Required to start your day</div>
         </div>
       </div>
 
       <div class="proj-hero-meta">
         <div class="proj-meta-item">
           <div class="proj-meta-label">Role</div>
-          <div class="proj-meta-value">Senior Product Designer</div>
+          <div class="proj-meta-value">Sole designer · Senior Product Designer</div>
         </div>
         <div class="proj-meta-item">
           <div class="proj-meta-label">Platform</div>
@@ -109,56 +107,77 @@
         </div>
         <div class="proj-meta-item">
           <div class="proj-meta-label">Scope</div>
-          <div class="proj-meta-value">UX Framework · Flows · End-to-End Ownership</div>
+          <div class="proj-meta-value">User flows · Brief layouts · Scheduling</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- BODY -->
-  <div class="proj-body">
+  <main class="proj-body" id="case-study">
 
-    <div class="proj-section reveal">
-      <span class="proj-section-label">01 / The Problem</span>
-      <h2>Mornings start fragmented. Tools wait to be opened.</h2>
-      <p>People jump across email, chat, and calendar just to understand their day. The information existed — it simply never surfaced when it mattered.</p>
+    <nav class="case-nav" aria-label="Case study sections">
+      <a href="#problem">01 Problem</a>
+      <a href="#final-design">02 Principles</a>
+      <a href="#ideation">03 Explorations</a>
+      <a href="#solution">04 Design &amp; Solution</a>
+      <a href="#motion">05 Motion</a>
+      <a href="#results">06 Impact</a>
+    </nav>
+
+    <div class="proj-section reveal" id="problem">
+      <span class="proj-section-label">01 / Problem &amp; User Insight</span>
+      <h2>4+ apps every morning. 68% still missed something critical.</h2>
+      <p>Enterprise professionals start their morning on mobile—triaging Outlook emails, Teams threads, Calendar invites, and shared docs before reaching their desk. Yet reactive AI chat requires users to already know what to ask. You cannot prompt Copilot about an urgent blocker buried in a thread you have not seen yet.</p>
+      <p>Our research across mobile knowledge workers showed that jumping between four or more apps every morning created high cognitive load while still leaving 68% of users blindsided by missed pre-reads or last-minute schedule changes.</p>
+
+      <div class="case-exec-grid">
+        <div class="case-exec-card">
+          <span class="case-exec-label">Core Tension</span>
+          <h3>Reactive vs. Proactive AI</h3>
+          <p>Prompt boxes shift the cognitive burden onto the user. Morning prep needed zero-prompt synthesis.</p>
+        </div>
+        <div class="case-exec-card">
+          <span class="case-exec-label">Trust &amp; Noise</span>
+          <h3>Notification fatigue</h3>
+          <p>Uninvited AI pings quickly feel spammy; timing and user-controlled cadence were make-or-break.</p>
+        </div>
+        <div class="case-exec-card">
+          <span class="case-exec-label">Platform Vision</span>
+          <h3>Reusable habit loop</h3>
+          <p>Instead of a one-off feature, leadership needed a scalable engine for Daily Brief, Meeting Prep, and Catch-Up.</p>
+        </div>
+      </div>
     </div>
 
     <div class="proj-img-box reveal">
       <div class="rc-wrap">
         <div class="rc-head">
           <span class="rc-eyebrow">User Research</span>
-          <h3 class="rc-title">Daily Context Overhead</h3>
-          <p class="rc-subtitle">How much effort users spent before their first productive action each morning</p>
-          <p class="rc-source">Source: Existing user research study conducted by a Microsoft research team</p>
+          <h3 class="rc-title">The morning fragmentation tax</h3>
         </div>
 
         <div class="rc-group">
-          <div class="rc-group-label">Context Gathering</div>
           <div class="rc-segment">
-            <div class="rc-seg-name">Apps checked before acting</div>
+            <div class="rc-seg-name">Apps checked before starting work</div>
             <div class="rc-bar rc-bar--o" style="--p:80">
-              <span class="rc-bar-label">Avg. count</span>
+              <span class="rc-bar-label">Average</span>
               <div class="rc-track"><div class="rc-fill"></div></div>
               <span class="rc-pct">4+</span>
             </div>
           </div>
-        </div>
-
-        <div class="rc-group">
-          <div class="rc-group-label">User Sentiment</div>
           <div class="rc-segment">
-            <div class="rc-seg-name">Felt "prepared" at start of day</div>
+            <div class="rc-seg-name">Felt prepared at start of day</div>
             <div class="rc-bar rc-bar--i" style="--p:22">
-              <span class="rc-bar-label">% users</span>
+              <span class="rc-bar-label">Users</span>
               <div class="rc-track"><div class="rc-fill"></div></div>
               <span class="rc-pct">22%</span>
             </div>
           </div>
           <div class="rc-segment">
-            <div class="rc-seg-name">Missed at least one important item</div>
+            <div class="rc-seg-name">Missed at least one critical item</div>
             <div class="rc-bar rc-bar--o" style="--p:68">
-              <span class="rc-bar-label">% users</span>
+              <span class="rc-bar-label">Users</span>
               <div class="rc-track"><div class="rc-fill"></div></div>
               <span class="rc-pct">68%</span>
             </div>
@@ -167,243 +186,221 @@
       </div>
     </div>
 
-    <p class="proj-takeaway reveal" style="margin-bottom:64px;">Only <strong>22%</strong> of users felt prepared at the start of their day — and <strong>68%</strong> regularly missed something important.</p>
-
-    <div class="proj-section reveal">
-      <span class="proj-section-label">02 / The Insight</span>
-      <h2>Don't add another app. Prepare the user before they ask.</h2>
-      <div class="proj-callout">
-        <p>"The problem wasn't missing information — it was that none of it surfaced when it mattered."</p>
-      </div>
-      <p>So instead of designing moments one by one, I built a single repeatable loop every proactive experience had to follow — one shared bar for what "good" looks like.</p>
-    </div>
-
-    <div class="proj-img-box reveal">
-      <img src="Images/proactive-assistance/engagement-loop.png" alt="Engagement loop — trigger, response, feedback" class="proj-full-img theme-img-light" />
-      <img src="Images/proactive-assistance/engagement-loop-dark.png" alt="Engagement loop — trigger, response, feedback" class="proj-full-img theme-img-dark" />
-    </div>
-
-    <div class="proj-section reveal">
-      <span class="proj-section-label">03 / The Design</span>
-      <h2>Timing, simplicity, and scale — in that order.</h2>
-      <div class="proj-decisions">
+    <div class="proj-section reveal" id="final-design">
+      <span class="proj-section-label">02 / Design Principles</span>
+      <h2>Three principles that earn trust instead of muting.</h2>
+      <p>Proactive AI fails the moment it feels like spam. We grounded the experience in three principles to keep every nudge high-signal and respectful:</p>
+      <div class="proj-decisions proj-decisions--three">
         <div class="proj-decision">
           <div class="proj-decision-num">01</div>
           <div>
-            <h3>Action-first content</h3>
-            <p>Always answering "What can I do right now?" No clear action, no moment shipped.</p>
+            <span class="decision-cue">Timing</span>
+            <h3>User-owned schedule</h3>
+            <p>Users choose the exact days and hour their Daily Brief arrives—no uninvited pings.</p>
           </div>
         </div>
         <div class="proj-decision">
           <div class="proj-decision-num">02</div>
           <div>
-            <h3>Familiar response patterns</h3>
-            <p>Emails surface like inbox summaries; meetings follow calendar layouts. No learning curve.</p>
+            <span class="decision-cue">Restraint</span>
+            <h3>Quiet in-app fallback</h3>
+            <p>If push notifications are off, a subtle pill waits inside Copilot home without blocking chat.</p>
           </div>
         </div>
         <div class="proj-decision">
           <div class="proj-decision-num">03</div>
           <div>
-            <h3>Designed to scale</h3>
-            <p>One entry point hosts daily brief, meeting prep, catch-ups and agent actions — no redesign.</p>
+            <span class="decision-cue">Clarity</span>
+            <h3>Scannable action cards</h3>
+            <p>Group meetings, tasks, and priority reads into compact cards with 1-tap follow-ups.</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="case-visual">
+        <div class="proj-img-box">
+          <img src="Images/proactive-assistance/engagement-loop.png" alt="System architecture flow from finding a brief to reading a response and giving feedback" class="proj-full-img theme-img-light" width="1701" height="744" loading="lazy" />
+          <img src="Images/proactive-assistance/engagement-loop-dark.png" alt="System architecture flow from finding a brief to reading a response and giving feedback in dark mode" class="proj-full-img theme-img-dark" width="1701" height="744" loading="lazy" />
+        </div>
+        <figcaption><strong>Closed-loop system architecture</strong> — connecting triggers, structured briefs, and feedback.</figcaption>
+      </figure>
+    </div>
+
+    <div class="proj-section reveal" id="ideation">
+      <span class="proj-section-label">03 / Explorations</span>
+      <h2>Iterating from chat walls to scannable briefs.</h2>
+      <p>Early prototypes returned dense paragraphs of AI text that felt like homework to read on a phone. Through rapid iterations, I shifted the format toward structured, high-signal cards with inline citations, 1-tap follow-ups, and clear source attribution.</p>
+      <figure class="case-visual case-visual--gallery">
+        <div class="explore-marquee case-gallery" tabindex="0" role="region" aria-label="Proactive assistance design explorations">
+          <div class="explore-track">
+            <div class="explore-card"><img src="Images/proactive-assistance/ex1.png" alt="Exploration 1" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex2.png" alt="Exploration 2" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex3.png" alt="Exploration 3" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex4.png" alt="Exploration 4" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex5.png" alt="Exploration 5" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex6.png" alt="Exploration 6" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex7.png" alt="Exploration 7" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex8.png" alt="Exploration 8" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex9.png" alt="Exploration 9" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex10.png" alt="Exploration 10" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex11.png" alt="Exploration 11" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex12.png" alt="Exploration 12" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex13.png" alt="Exploration 13" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex14.png" alt="Exploration 14" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/proactive-assistance/ex15.png" alt="Exploration 15" loading="lazy" /></div>
+          </div>
+        </div>
+        <figcaption><strong>Drag or use arrow keys</strong> to browse the design explorations.</figcaption>
+      </figure>
+    </div>
+
+    <div class="proj-section reveal" id="solution">
+      <span class="proj-section-label">04 / Design &amp; Solution</span>
+      <h2>Trigger → Brief → Schedule: the closed-loop Daily Brief system.</h2>
+      <p>The shipped experience connects timely triggers, a structured morning digest, and self-serve scheduling into a single cohesive loop. Switch tabs below to inspect each stage of the final design solution.</p>
+
+      <div class="case-switch" data-switch-group="proactive-system">
+        <div class="case-switch-tabs" role="tablist" aria-label="Proactive Assistance system stages">
+          <button type="button" class="case-switch-tab is-active" role="tab" aria-selected="true" data-switch-target="brief">01 · Daily Brief &amp; Actions</button>
+          <button type="button" class="case-switch-tab" role="tab" aria-selected="false" data-switch-target="triggers">02 · Entry Points</button>
+          <button type="button" class="case-switch-tab" role="tab" aria-selected="false" data-switch-target="schedule">03 · Custom Schedule</button>
+        </div>
+
+        <div class="case-switch-panels">
+          <div class="case-switch-panel is-active" data-switch-panel="brief">
+            <div class="proj-img-box">
+              <div class="ep-grid">
+                <div class="ep-item">
+                  <img src="Images/proactive-assistance/Daily-brief-response.png" alt="Daily Brief response" class="response-img theme-img-light" style="width:100%;height:auto;border-radius:8px;" />
+                  <img src="Images/proactive-assistance/daily-brief-response-dark.png" alt="Daily Brief response" class="response-img theme-img-dark" style="width:100%;height:auto;border-radius:8px;" />
+                  <div class="ep-caption">
+                    <h3 class="ep-title">Daily Brief</h3>
+                    <p class="ep-desc">Meetings, priority emails, and key people in one scannable digest.</p>
+                  </div>
+                </div>
+                <div class="ep-item">
+                  <img src="Images/proactive-assistance/Action-items-response.png" alt="Action Items response" class="response-img theme-img-light" style="width:100%;height:auto;border-radius:8px;" />
+                  <img src="Images/proactive-assistance/action-items-response-dark.png" alt="Action Items response" class="response-img theme-img-dark" style="width:100%;height:auto;border-radius:8px;" />
+                  <div class="ep-caption">
+                    <h3 class="ep-title">Action Items on Me</h3>
+                    <p class="ep-desc">Commitments pulled automatically from Mail, Teams, and Meetings.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-switch-panel" data-switch-panel="triggers">
+            <div class="proj-img-box">
+              <div class="ep-grid">
+                <div class="ep-item">
+                  <div class="ep-img-wrap">
+                    <img src="Images/proactive-assistance/notification.png" alt="Push Notifications — promotional and scheduled" class="ep-img" />
+                  </div>
+                  <div class="ep-caption">
+                    <h3 class="ep-title">Timely Push</h3>
+                    <p class="ep-desc">Arrives at the exact hour you choose.</p>
+                  </div>
+                </div>
+                <div class="ep-item">
+                  <div class="ep-img-wrap">
+                    <img src="Images/proactive-assistance/pill.png" alt="In-product Chat Pill entry point" class="ep-img" />
+                  </div>
+                  <div class="ep-caption">
+                    <h3 class="ep-title">In-Chat Pill</h3>
+                    <p class="ep-desc">Subtle haptic pill waiting inside Copilot chat.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-switch-panel" data-switch-panel="schedule">
+            <div class="proj-img-box">
+              <img src="Images/proactive-assistance/schedule-ux.png" alt="Schedule UX — daily brief scheduling interface" class="proj-full-img" />
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Design Explorations — full-bleed marquee -->
-    <div class="explore-bleed reveal">
-      <div class="explore-label-row">
-        <span class="proj-section-label">Design Explorations</span>
-        <p class="explore-desc">Iterations across entry strategies, response formats, and content depth — balancing usefulness with intrusiveness.</p>
-      </div>
-      <div class="explore-marquee">
-        <div class="explore-track">
-          <div class="explore-card"><img src="Images/proactive-assistance/ex1.png"  alt="Exploration 1"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex2.png"  alt="Exploration 2"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex3.png"  alt="Exploration 3"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex4.png"  alt="Exploration 4"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex5.png"  alt="Exploration 5"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex6.png"  alt="Exploration 6"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex7.png"  alt="Exploration 7"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex8.png"  alt="Exploration 8"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex9.png"  alt="Exploration 9"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex10.png" alt="Exploration 10" loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex11.png" alt="Exploration 11" loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex12.png" alt="Exploration 12" loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex13.png" alt="Exploration 13" loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex14.png" alt="Exploration 14" loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/proactive-assistance/ex15.png" alt="Exploration 15" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex1.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex2.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex3.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex4.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex5.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex6.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex7.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex8.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex9.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex10.png" alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex11.png" alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex12.png" alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex13.png" alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex14.png" alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/proactive-assistance/ex15.png" alt="" loading="lazy"/></div>
-        </div>
-      </div>
-    </div>
+    <div class="proj-section reveal" id="motion">
+      <span class="proj-section-label">05 / Interaction &amp; Motion</span>
+      <h2>Live interactive prototypes.</h2>
+      <p>High-fidelity motion prototypes tested how the brief expands from a compact in-chat pill into a structured digest and scales across Meeting Prep and Catch-Up scenarios.</p>
 
-    <div class="proj-subsection-label reveal">Trigger / Entry Point</div>
-    <!-- Trigger — Entry Points -->
-    <div class="proj-img-box reveal">
-      <div class="ep-grid">
-        <div class="ep-item">
-          <div class="ep-img-wrap">
-            <img src="Images/proactive-assistance/notification.png" alt="Push Notifications — promotional and scheduled" class="ep-img" />
-          </div>
-          <div class="ep-caption">
-            <h3 class="ep-title">Push Notifications</h3>
-            <p class="ep-desc">Promotional notifications are used lightly for discovery. Scheduled notifications let users receive a daily brief or action summary at a chosen time — creating a consistent habit without feeling invasive.</p>
-          </div>
+      <div class="case-switch" data-switch-group="proactive-videos">
+        <div class="case-switch-tabs" role="tablist" aria-label="Proactive prototype videos">
+          <button type="button" class="case-switch-tab is-active" role="tab" aria-selected="true" data-switch-target="v-e2e">End-to-End Brief</button>
+          <button type="button" class="case-switch-tab" role="tab" aria-selected="false" data-switch-target="v-disc">Haptic Discovery</button>
+          <button type="button" class="case-switch-tab" role="tab" aria-selected="false" data-switch-target="v-scale">Multi-Scenario Scaling</button>
         </div>
-        <div class="ep-item">
-          <div class="ep-img-wrap">
-            <img src="Images/proactive-assistance/pill.png" alt="In-product Chat Pill entry point" class="ep-img" />
+        <div class="case-switch-panels">
+          <div class="case-switch-panel is-active" data-switch-panel="v-e2e">
+            <div class="proj-video-wrap">
+              <video class="proj-video" controls playsinline preload="metadata" muted>
+                <source src="Videos/proactive-end-to-end.mov" type="video/mp4" />
+              </video>
+            </div>
           </div>
-          <div class="ep-caption">
-            <h3 class="ep-title">In-product Chat Pill</h3>
-            <p class="ep-desc">Within the product, the entry point sits in the chat screen. The first pill hosts the daily brief and other scenarios too. A subtle visual cue paired with haptic feedback makes discovery feel playful and natural.</p>
+          <div class="case-switch-panel" data-switch-panel="v-disc">
+            <div class="proj-video-wrap">
+              <video class="proj-video" controls playsinline preload="metadata" muted>
+                <source src="Videos/proactive-discovery.mov" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+          <div class="case-switch-panel" data-switch-panel="v-scale">
+            <div class="proj-video-wrap">
+              <video class="proj-video" controls playsinline preload="metadata" muted>
+                <source src="Videos/proactive-scaling.mov" type="video/mp4" />
+              </video>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="proj-subsection-label reveal">Pill Discovery</div>
-    <p class="proj-subsection-desc reveal">The pill reveals its scenario icons on load and pairs the motion with haptics — making the entry point feel alive without being intrusive.</p>
-    <div class="proj-video-wrap reveal">
-      <video class="proj-video" controls playsinline preload="metadata" muted>
-        <source src="Videos/proactive-discovery.mov" type="video/mp4" />
-        Your browser does not support inline video.
-      </video>
-    </div>
-
-    <div class="proj-subsection-label reveal">Rich Response</div>
-    <!-- Response view -->
-    <div class="proj-img-box reveal">
-      <div class="ep-grid">
-        <div class="ep-item">
-          <img src="Images/proactive-assistance/Daily-brief-response.png" alt="Daily Brief response" class="response-img theme-img-light" style="width:100%;height:auto;border-radius:8px;" />
-          <img src="Images/proactive-assistance/daily-brief-response-dark.png" alt="Daily Brief response" class="response-img theme-img-dark" style="width:100%;height:auto;border-radius:8px;" />
-          <div class="ep-caption">
-            <h3 class="ep-title">Daily Brief</h3>
-            <p class="ep-desc">Meeting summaries, email highlights, and people cues — surfaced in a scannable layout optimised for the start of your day.</p>
-          </div>
-        </div>
-        <div class="ep-item">
-          <img src="Images/proactive-assistance/Action-items-response.png" alt="Action Items response" class="response-img theme-img-light" style="width:100%;height:auto;border-radius:8px;" />
-          <img src="Images/proactive-assistance/action-items-response-dark.png" alt="Action Items response" class="response-img theme-img-dark" style="width:100%;height:auto;border-radius:8px;" />
-          <div class="ep-caption">
-            <h3 class="ep-title">Action Items on Me</h3>
-            <p class="ep-desc">Tasks assigned across email, chat, and meetings — consolidated into a single actionable list with source context and quick actions.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="proj-subsection-label reveal">Schedule: Repeat Usage</div>
-    <!-- Schedule UX -->
-    <div class="proj-img-box reveal">
-      <img src="Images/proactive-assistance/schedule-ux.png" alt="Schedule UX — daily brief scheduling interface" class="proj-full-img" />
-    </div>
-
-    <div class="proj-subsection-label reveal">End-to-End Flow</div>
-    <div class="proj-video-wrap reveal">
-      <video class="proj-video" controls playsinline preload="metadata" muted>
-        <source src="Videos/proactive-end-to-end.mov" type="video/mp4" />
-        Your browser does not support inline video.
-      </video>
-    </div>
-
-    <div class="proj-subsection-label reveal">Scalable Surface</div>
-    <div class="proj-video-wrap reveal">
-      <video class="proj-video" controls playsinline preload="metadata" muted>
-        <source src="Videos/proactive-scaling.mov" type="video/mp4" />
-        Your browser does not support inline video.
-      </video>
-    </div>
-
-    <div class="proj-section reveal">
-      <span class="proj-section-label">04 / Impact</span>
-      <h2>Users felt more prepared — not just more informed.</h2>
+    <div class="proj-section reveal" id="results">
+      <span class="proj-section-label">06 / Impact &amp; Reflection</span>
+      <h2>One architecture powering three proactive workflows.</h2>
+      <p>By framing proactive AI around user-controlled cadence and scannable action cards, Daily Brief achieved a ~2:1 positive sentiment ratio in internal dogfood and established the foundational pattern for Meeting Prep and Catch-Up across M365 Copilot Mobile.</p>
 
       <div class="im-bento">
-
         <div class="im-bento-card im-bento-hero">
-          <div class="im-bento-eyebrow">Early internal rollout feedback signal</div>
+          <div class="im-bento-eyebrow">Internal Dogfood Sentiment</div>
           <div class="im-bento-num">~2:1</div>
-          <div class="im-bento-sub">Positive feedback ratio — users reported better clarity and faster prioritisation at the start of their day.</div>
+          <div class="im-bento-sub">Positive-to-negative feedback ratio during early internal rollout.</div>
         </div>
 
         <div class="im-bento-card im-bento-reversal">
           <div class="im-bento-icon">↗</div>
-          <div class="im-bento-label">Better clarity</div>
-          <div class="im-bento-sub">Users arrived at their day's priorities faster — without opening multiple apps.</div>
+          <div class="im-bento-label">Zero-Prompt Value</div>
+          <div class="im-bento-sub">Delivers daily prep before typing a single word.</div>
         </div>
 
         <div class="im-bento-card im-bento-sku1">
           <div class="im-bento-val">3+</div>
-          <div class="im-bento-label">Proactive scenarios</div>
-          <div class="im-bento-sub">Daily brief, meeting prep and catch-ups — all from one entry point in the Copilot app</div>
+          <div class="im-bento-label">Scenarios Scaled</div>
+          <div class="im-bento-sub">Daily Brief · Meeting Prep · Catch-Up</div>
         </div>
 
         <div class="im-bento-card im-bento-sku2">
-          <div class="im-bento-val">∞</div>
-          <div class="im-bento-label">Scalable surface</div>
-          <div class="im-bento-sub">Same entry point supports daily brief, meeting prep, catch-ups, and more</div>
+          <div class="im-bento-val">1</div>
+          <div class="im-bento-label">Unified Loop</div>
+          <div class="im-bento-sub">Trigger → Digest → Schedule</div>
         </div>
 
         <div class="im-bento-card im-bento-stable">
           <div class="im-bento-check">✓</div>
-          <div class="im-bento-label">Timing + relevance</div>
-          <div class="im-bento-sub">When both come together, users feel prepared — not interrupted.</div>
+          <div class="im-bento-label">User-Controlled</div>
+          <div class="im-bento-sub">Opt-in cadence prevents notification fatigue.</div>
         </div>
-
       </div>
 
     </div>
 
-    <div class="proj-section reveal">
-      <span class="proj-section-label">05 / My Role</span>
-      <h2>Sole designer, end to end.</h2>
-      <div class="proj-rolestrip">
-        <div class="proj-role-item">
-          <h4>Strategy &amp; scope</h4>
-          <p>Set direction and pressure-tested the spec with the PM.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>Research &amp; data</h4>
-          <p>Grounded every decision in user research and telemetry.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>System &amp; framework</h4>
-          <p>Built the reusable loop powering 3+ proactive scenarios.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>End-to-end UX</h4>
-          <p>Concept to ship — flows, motion, iOS &amp; Android.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>Leadership reviews</h4>
-          <p>Presented at milestones; aligned design with strategy.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>Impact tracking</h4>
-          <p>Read live rollout feedback weekly to iterate.</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
+  </main>
 
   <!-- PROJECT NAV -->
   <div class="proj-nav">
@@ -417,7 +414,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-left">© 2026 Adarsh Raj Shah. All rights reserved.</div>
-    <div class="footer-right">Designed by me. Built with AI.</div>
+    <div class="footer-right">I designed and built this with AI.</div>
   </footer>
 
   <script src="main.js"></script>

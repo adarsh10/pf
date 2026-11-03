@@ -33,39 +33,53 @@ test('original homepage layout is restored with AI play navigation', async () =>
     await page.goto(`${base}/index.html`);
     assert.equal(await page.locator('.nav-links a[href="ai-play.html"]').count(), 1);
     assert.equal(await page.locator('.mobile-menu a[href="ai-play.html"]').count(), 1);
-    assert.equal(await page.locator('.projects-grid .project-card').count(), 3);
-    assert.match(await page.locator('.hero-title').innerText(), /Designing delightful/);
+    assert.equal(await page.locator('.projects-grid .project-card').count(), 4);
+    assert.match(await page.locator('.hero-title').innerText(), /Hi, I’m Adarsh/i);
+    assert.match(await page.locator('.hero-title').innerText(), /human/i);
+    assert.match(await page.locator('.hero-title').innerText(), /designing AI experiences/i);
+    assert.equal(await page.locator('#work .section-title').innerText(), 'Featured work');
+    assert.equal(await page.locator('#heroSculpture, #heroDotCanvas, .hero-micro-bar, .msft-year-pills').count(), 0, 'Removed dotted sculpture, hero pill strip, and year pills');
+    assert.equal(await page.locator('#bgDotCanvas').count(), 1, 'Interactive background dot grid canvas is present');
+    assert.equal(await page.locator('.ai-play-3d-stage .ai-obj').count(), 6, 'AI Play tile has 3D objects');
+    assert.equal(await page.locator('.career-timeline .career-node').count(), 4, 'Microsoft career timeline has 4 roles');
+    assert.equal(await page.locator('.project-card .project-desc, .project-card .project-link, .project-card .project-meta, .project-card .project-badge').count(), 0, 'Project tiles keep only the visual and title');
     assert.equal(await page.locator('.about-v2').count(), 1);
     assert.equal(await page.locator('.msft-banner').count(), 1);
     assert.equal(await page.locator('link[href="portfolio.css"]').count(), 0);
-    for (const file of ['dynamic-action-bar.html', 'user-onboarding.html']) {
+    for (const file of ['dynamic-action-bar.html', 'user-onboarding.html', 'proactive-assistance.html']) {
       await page.goto(`${base}/${file}`);
       assert.equal(await page.locator('.case-reading-guide').count(), 0);
       assert.equal(await page.locator('.proj-hero-title').count(), 1);
+      assert.equal(await page.locator('.back-nav-logo').count(), 0, 'Adarssssh. removed from project nav');
+      assert.equal(await page.locator('#backNavTitle').innerText(), '', 'Project nav center is initially blank');
+      assert.equal(await page.locator('#problem .case-switch').count(), 0, 'Tabs moved out of upfront problem section');
+      assert.equal(await page.locator('#solution').count(), 1, 'Design & Solution section is present');
       assert.equal(await page.locator('link[href="portfolio.css"]').count(), 0);
     }
   });
 });
 
-test('homepage AI play promotion precedes the first case study and opens the gallery by keyboard', async () => {
+test('homepage 2-column projects grid includes the 4th AI play shifting gradient tile and opens the gallery by keyboard', async () => {
   await withPage(async page => {
     for (const [width, theme] of [[1440, 'dark'], [390, 'dark'], [1440, 'light'], [390, 'light']]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`${base}/index.html?clawpilotTheme=${theme}`);
-      const promo = page.locator('.ai-promo-wrap');
-      assert.equal(await promo.count(), 1);
-      assert.equal(await page.locator('.projects-grid .project-card').count(), 3);
-      assert.equal(await page.locator('.msft-banner-wrap').evaluate(element => element.previousElementSibling.matches('.projects-grid')), true, 'The Microsoft story immediately follows the three work projects');
-      assert.equal(await promo.evaluate(element => element.previousElementSibling.matches('.section-header')), true, 'The AI play promotion is the first item after the section heading');
-      assert.equal(await promo.evaluate(element => element.nextElementSibling.matches('.projects-grid')), true, 'The AI play promotion comes before the first project');
-      await promo.scrollIntoViewIfNeeded();
-      assert.equal(await promo.locator('.ai-promo').evaluate(element => getComputedStyle(element).borderWidth), '0px', 'The promotional surface has no outer border');
-      const box = await promo.locator('.ai-promo').boundingBox();
-      const wrapper = await promo.boundingBox();
-      assert.equal(await promo.evaluate(element => getComputedStyle(element).borderTopStyle), 'solid', 'The horizontal divider sits above the promotional surface');
-      assert.ok(box.y > wrapper.y, 'The promotion has space below the divider');
-      assert.ok(box.x >= 20 && box.x + box.width <= width - 20, `Promotion fits the ${width}px viewport in ${theme}`);
-      const link = promo.getByRole('link', { name: 'Explore AI play', exact: true });
+      const cards = page.locator('.projects-grid .project-card');
+      assert.equal(await cards.count(), 4);
+      const aiCard = page.locator('.project-card--ai-play');
+      assert.equal(await aiCard.count(), 1);
+      assert.equal(await page.locator('.msft-banner-wrap').evaluate(element => element.previousElementSibling.matches('.projects-grid')), true, 'The Microsoft story immediately follows the projects grid');
+      if (width >= 900) {
+        const firstBox = await cards.nth(0).boundingBox();
+        const secondBox = await cards.nth(1).boundingBox();
+        assert.ok(secondBox.x > firstBox.x + firstBox.width * 0.8, 'Desktop projects grid is 2 columns');
+      }
+      await aiCard.scrollIntoViewIfNeeded();
+      const tileBg = aiCard.locator('.ai-play-tile-bg');
+      assert.equal(await tileBg.evaluate(element => getComputedStyle(element).animationName), 'aiTileShift', 'The 4th AI Play tile has a continuously shifting subtle gradient');
+      const box = await aiCard.boundingBox();
+      assert.ok(box.x >= 20 && box.x + box.width <= width - 20, `AI Play card fits the ${width}px viewport in ${theme}`);
+      const link = aiCard.getByRole('link', { name: 'Explore AI play', exact: true });
       await link.focus();
       await page.keyboard.press('Enter');
       await page.waitForURL(/ai-play\.html$/);
@@ -86,6 +100,12 @@ test('theme persists across pages; explicit light and dark overrides work', asyn
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
     await page.goto(`${base}/index.html?clawpilotTheme=dark`);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    for (const file of ['dynamic-action-bar.html', 'user-onboarding.html', 'proactive-assistance.html']) {
+      await page.goto(`${base}/${file}?clawpilotTheme=light`);
+      assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+      await page.goto(`${base}/${file}?clawpilotTheme=dark`);
+      assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    }
   });
 });
 
@@ -96,7 +116,7 @@ test('new pages remain usable when browser storage is denied', async () => {
         get() { throw new DOMException('Storage denied', 'SecurityError'); },
       });
     });
-    for (const file of ['ai-play.html', 'clicks.html']) {
+    for (const file of ['ai-play.html', 'clicks.html', 'dynamic-action-bar.html', 'user-onboarding.html']) {
       await page.goto(`${base}/${file}?clawpilotTheme=light`);
       await page.locator('#themeToggle').click();
       assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
@@ -223,6 +243,41 @@ test('global navigation follows the requested order without overlapping at deskt
       assert.equal(await page.locator('.mobile-menu').getByRole('link', { name: 'Clicks', exact: true }).isVisible(), true);
       await page.keyboard.press('Escape');
       await page.setViewportSize({ width: 1440, height: 900 });
+    }
+  });
+});
+
+test('project case studies use a top horizontal header, floating left navigation, centered narrower column, serif titles and sans-serif body text', async () => {
+  await withPage(async page => {
+    await page.addInitScript(() => sessionStorage.setItem('pf_auth_v1', 'granted'));
+    const pages = [
+      ['dynamic-action-bar.html', '.proj-body', '.proj-hero-title', '.proj-hero-sub', '.back-nav'],
+      ['user-onboarding.html', '.proj-body', '.proj-hero-title', '.proj-hero-sub', '.back-nav'],
+      ['proactive-assistance.html', '.proj-body', '.proj-hero-title', '.proj-hero-sub', '.back-nav'],
+    ];
+    for (const [file, content, title, copy, navigation] of pages) {
+      for (const theme of ['light', 'dark']) {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.goto(`${base}/${file}?clawpilotTheme=${theme}`);
+        const column = await page.locator(content).boundingBox();
+        const header = await page.locator(navigation).boundingBox();
+        assert.ok(column.width <= 980, `${file}: centered readable content column`);
+        assert.ok(column.x >= 220, `${file}: generous left and right whitespace`);
+        assert.ok(Math.abs((column.x + column.width / 2) - 720) <= 2, `${file}: content column is centered`);
+        assert.equal(header.y, 0, `${file}: top horizontal header sits at top`);
+        assert.ok(header.width >= 1400, `${file}: top horizontal header spans viewport`);
+        assert.match(await page.locator(title).evaluate(element => getComputedStyle(element).fontFamily), /Newsreader|Cormorant Garamond|Instrument Serif|DM Serif Display/);
+        assert.match(await page.locator(copy).first().evaluate(element => getComputedStyle(element).fontFamily), /DM Sans/);
+        const guide = page.locator('.case-nav');
+        const before = await guide.boundingBox();
+        assert.ok(before.x + before.width < column.x, 'Floating case-study navigation sits left of centered content');
+        await page.locator('#results').scrollIntoViewIfNeeded();
+        assert.equal((await guide.boundingBox()).y, before.y, 'Floating section navigation stays available while reading');
+        for (const width of [390, 1024, 1025]) {
+          await page.setViewportSize({ width, height: 900 });
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${file}: no overflow at ${width}px`);
+        }
+      }
     }
   });
 });
@@ -500,9 +555,10 @@ test('invalid project identifiers never load an arbitrary iframe', async () => {
 
 test('homepage, gallery and public case studies fit mobile, tablet and desktop', async () => {
   await withPage(async page => {
+    await page.addInitScript(() => sessionStorage.setItem('pf_auth_v1', 'granted'));
     for (const width of [360, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const file of ['index.html', 'ai-play.html', 'dynamic-action-bar.html', 'user-onboarding.html']) {
+      for (const file of ['index.html', 'ai-play.html', 'dynamic-action-bar.html', 'user-onboarding.html', 'proactive-assistance.html']) {
         await page.goto(`${base}/${file}?clawpilotTheme=light`);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${file} at ${width}px`);
         if (file === 'ai-play.html') {
@@ -515,6 +571,152 @@ test('homepage, gallery and public case studies fit mobile, tablet and desktop',
         }
       }
     }
+  });
+});
+
+test('case-study floating navigation follows reading order and highlights active sections', async () => {
+  await withPage(async page => {
+    await page.addInitScript(() => sessionStorage.setItem('pf_auth_v1', 'granted'));
+    for (const file of ['dynamic-action-bar.html', 'user-onboarding.html', 'proactive-assistance.html']) {
+      await page.goto(`${base}/${file}?clawpilotTheme=dark`);
+      await page.locator('#page-loader').waitFor({ state: 'hidden' });
+      assert.equal(await page.locator('main#case-study').count(), 1);
+      assert.equal(await page.locator('.case-placeholder, .case-editorial').count(), 0, 'All placeholder and draft scaffolding removed');
+      const hashes = await page.locator('.case-nav a').evaluateAll(links => links.map(link => link.hash));
+      assert.ok(hashes.length >= 4 && hashes[0] === '#problem' && hashes.at(-1) === '#results');
+      const positions = await page.locator('.case-nav a').evaluateAll(links =>
+        links.map(link => document.querySelector(link.hash).getBoundingClientRect().top));
+      assert.deepEqual(positions, [...positions].sort((a, b) => a - b), 'Sections appear in reading order');
+      const link = page.locator('.case-nav a[href="#results"]');
+      await link.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/#results$/);
+      assert.equal(await page.locator('#results h2').isVisible(), true);
+      assert.equal(await link.getAttribute('aria-current'), 'location', 'Project nav updates active section on scroll/jump');
+      assert.equal(await link.evaluate(el => el.classList.contains('is-active')), true);
+      assert.match(await page.locator('.back-nav-section').innerText(), /Impact/i);
+      const expectedTitle = (await page.locator('.proj-hero-title').innerText()).trim();
+      assert.equal(await page.locator('#backNavTitle').innerText(), expectedTitle, 'Project title fades into center of nav bar once hero title scrolls away');
+      assert.equal(await page.locator('#backNavTitle').evaluate(el => el.classList.contains('is-visible')), true);
+    }
+  });
+});
+
+test('exploration galleries are stationary and keyboard-scrollable in both themes and on mobile', async () => {
+  await withPage(async page => {
+    await page.addInitScript(() => sessionStorage.setItem('pf_auth_v1', 'granted'));
+    for (const [file, count] of [['user-onboarding.html', 11], ['proactive-assistance.html', 15]]) {
+      for (const [width, theme] of [[1440, 'dark'], [390, 'light']]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`${base}/${file}?clawpilotTheme=${theme}`);
+        const gallery = page.locator('.case-gallery');
+        await gallery.scrollIntoViewIfNeeded();
+        assert.equal(await gallery.locator('.explore-card').count(), count, 'Every unique exploration remains available');
+        assert.equal(await gallery.locator('.explore-track').evaluate(element => element.getAnimations().length), 0);
+        assert.equal(await gallery.evaluate(element => element.scrollWidth > element.clientWidth), true);
+        await gallery.focus();
+        await page.keyboard.press('ArrowRight');
+        await page.waitForFunction(() => document.querySelector('.case-gallery').scrollLeft > 0);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      }
+    }
+  });
+});
+
+test('case-study navigation and content work without JavaScript', async () => {
+  await withPage(async page => {
+    for (const file of ['dynamic-action-bar.html', 'user-onboarding.html']) {
+      await page.goto(`${base}/${file}`);
+      assert.equal(await page.locator('#solution').count(), 1);
+      await page.locator('.case-nav a[href="#results"]').click();
+      await page.waitForURL(/#results$/);
+      assert.equal(await page.locator('#results h2').isVisible(), true);
+    }
+  }, { javaScriptEnabled: false });
+});
+
+test('interactive case-study visual switchers respond to click and keyboard in both themes', async () => {
+  await withPage(async page => {
+    await page.addInitScript(() => sessionStorage.setItem('pf_auth_v1', 'granted'));
+    for (const file of ['proactive-assistance.html']) {
+      for (const theme of ['dark', 'light']) {
+        await page.goto(`${base}/${file}?clawpilotTheme=${theme}`);
+        await page.locator('#page-loader').waitFor({ state: 'hidden' });
+        const switcher = page.locator('.case-switch').first();
+        await switcher.scrollIntoViewIfNeeded();
+        const tabs = switcher.locator('.case-switch-tab');
+        const count = await tabs.count();
+        assert.ok(count >= 3, `${file} has interactive tabs`);
+        assert.equal(await tabs.first().getAttribute('aria-selected'), 'true');
+        await tabs.nth(1).click();
+        assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true');
+        assert.equal(await tabs.first().getAttribute('aria-selected'), 'false');
+        await tabs.nth(1).focus();
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await tabs.nth(2).getAttribute('aria-selected'), 'true');
+        const activePanel = switcher.locator('.case-switch-panel.is-active');
+        assert.equal(await activePanel.count(), 1);
+        const visibleImgs = activePanel.locator('img:visible');
+        assert.ok(await visibleImgs.count() >= 1);
+        await visibleImgs.first().evaluate(img => img.decode());
+      }
+    }
+  });
+});
+
+test('homepage interactive headline tokens, career alignment, and copy-email button work across themes', async () => {
+  await withPage(async page => {
+    for (const theme of ['dark', 'light']) {
+      await page.goto(`${base}/index.html?clawpilotTheme=${theme}`);
+      await page.locator('#page-loader').waitFor({ state: 'hidden' });
+
+      // Verify wider container, DM Serif Display hero, and aligned Microsoft career column
+      const metrics = await page.evaluate(() => {
+        const container = document.querySelector('.hero-content');
+        const title = document.querySelector('.hero-title');
+        const body = document.body;
+        const msftName = document.querySelector('.career-company-name');
+        const firstRole = document.querySelector('.career-node .about-entry-title');
+        return {
+          containerWidth: container.getBoundingClientRect().width,
+          titleWeight: Number(getComputedStyle(title).fontWeight),
+          bodyWeight: Number(getComputedStyle(body).fontWeight),
+          msftLeft: msftName.getBoundingClientRect().left,
+          roleLeft: firstRole.getBoundingClientRect().left,
+        };
+      });
+      assert.ok(metrics.containerWidth >= 1000, `Homepage uses a wider container in ${theme}`);
+      assert.ok(metrics.titleWeight <= 400, `Hero title uses weight 400 in ${theme}`);
+      assert.ok(metrics.bodyWeight <= 400, `Body text uses regular weight in ${theme}`);
+      assert.ok(Math.abs(metrics.msftLeft - metrics.roleLeft) <= 1, `M of Microsoft aligns with role items below in ${theme}`);
+
+      // Test interactive hero headline tokens
+      const heroSection = page.locator('#heroSection');
+      const aiToken = page.locator('.hero-token--ai');
+      await aiToken.hover();
+      assert.equal(await heroSection.getAttribute('data-active-token'), 'ai');
+      const fillColor = await aiToken.evaluate(el => getComputedStyle(el, '::after').webkitTextFillColor);
+      assert.notEqual(fillColor, 'rgba(0, 0, 0, 0)', 'AI experiences hover pill text is visible and not transparent');
+    }
+
+    // Test one-click copy email button
+    const copyBtn = page.locator('#copyEmailBtn');
+    await copyBtn.scrollIntoViewIfNeeded();
+    await copyBtn.click();
+    assert.match(await copyBtn.innerText(), /Copied/);
+  });
+});
+
+test('DAB previewer controls expose the selected slide to assistive technology', async () => {
+  await withPage(async page => {
+    await page.goto(`${base}/dynamic-action-bar.html`);
+    const word = page.getByRole('button', { name: 'Show Word', exact: true });
+    const excel = page.getByRole('button', { name: 'Show Excel', exact: true });
+    assert.equal(await word.getAttribute('aria-pressed'), 'true');
+    await excel.scrollIntoViewIfNeeded();
+    await excel.click();
+    assert.equal(await excel.getAttribute('aria-pressed'), 'true');
+    assert.equal(await word.getAttribute('aria-pressed'), 'false');
   });
 });
 

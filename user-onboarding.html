@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script src="theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
   <title>New User Onboarding for M365 Copilot — Adarsh Raj Shah</title>
-  <meta name="description" content="Case study: Redesigning the first-run experience for M365 Copilot Mobile — turning a confusing intro into a guided first success that boosted new-user prompt submission and Week-1 retention." />
+  <meta name="description" content="I redesigned onboarding for M365 Copilot Mobile to help new users send their first prompt. We tested two versions and tracked first-week use and retention." />
   <meta name="keywords" content="Copilot Onboarding, First Run Experience, FRE, M365 Copilot, Mobile Onboarding, Microsoft Design, User Retention, Adarsh Raj Shah" />
   <meta name="author" content="Adarsh Raj Shah" />
   <meta name="robots" content="index, follow" />
@@ -16,14 +17,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Adarsh Raj Shah" />
   <meta property="og:title" content="New User Onboarding for M365 Copilot" />
-  <meta property="og:description" content="Redesigning the first-run experience for Copilot Mobile — turning a confusing intro into a guided first success that boosted new-user retention." />
+  <meta property="og:description" content="I redesigned setup and first prompts to help new users get started with M365 Copilot Mobile." />
   <meta property="og:url" content="https://www.adarssssh.in/user-onboarding.html" />
   <meta property="og:image" content="https://www.adarssssh.in/Images/user-onboarding/thumb.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="New User Onboarding for M365 Copilot" />
-  <meta name="twitter:description" content="Redesigning the first-run experience for Copilot Mobile — boosting new-user prompt submission and Week-1 retention." />
+  <meta name="twitter:description" content="I redesigned setup and first prompts to help new users get started with M365 Copilot Mobile." />
   <meta name="twitter:image" content="https://www.adarssssh.in/Images/user-onboarding/thumb.png" />
 
   <!-- JSON-LD -->
@@ -32,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "name": "New User Onboarding for M365 Copilot",
-    "description": "Redesigning the first-run experience for Copilot Mobile to boost new-user engagement and Week-1 retention.",
+    "description": "I redesigned onboarding for Copilot Mobile to help new users send their first prompt.",
     "author": { "@type": "Person", "name": "Adarsh Raj Shah" },
     "url": "https://www.adarssssh.in/user-onboarding.html"
   }
@@ -42,14 +43,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script>
-    (function() {
-      var t = localStorage.getItem('theme');
-      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-    })();
-  </script>
+  <link rel="stylesheet" href="case-study.css" />
+  <noscript><style>#page-loader { display: none; } .reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body class="project-page">
+  <a class="case-skip" href="#case-study">Skip to case study</a>
   <div id="page-loader"><div class="loader-dot"></div></div>
 
   <!-- BACK NAV -->
@@ -57,7 +55,7 @@
     <a href="index.html#work" class="back-link">
       <span class="back-link-arrow">←</span> Back to Work
     </a>
-    <a href="index.html" class="back-nav-logo">Adarssssh.</a>
+    <span class="back-nav-title" id="backNavTitle" aria-hidden="true"></span>
     <div class="back-nav-right">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
         <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -79,28 +77,28 @@
         <span class="proj-tag">Retention</span>
         <span class="proj-tag">2025–26</span>
       </div>
-      <h1 class="proj-hero-title">New User Onboarding for M365 Copilot Mobile</h1>
-      <p class="proj-hero-sub">Turning a confusing first run into a guided first success — so new users feel Copilot's value before they're asked to trust it.</p>
+      <h1 class="proj-hero-title">New User Onboarding for M365 Copilot</h1>
+      <p class="proj-hero-sub">From 4 loading screens to a 1-tap first prompt.</p>
 
       <div class="proj-hero-stats">
         <div class="proj-hero-stat">
-          <div class="proj-hero-stat-num">~40K</div>
-          <div class="proj-hero-stat-label">Net-new weekly prompting users — no acquisition spend</div>
+          <div class="proj-hero-stat-num">+40K</div>
+          <div class="proj-hero-stat-label">Weekly prompt senders</div>
         </div>
         <div class="proj-hero-stat">
-          <div class="proj-hero-stat-num">1.6–1.8×</div>
-          <div class="proj-hero-stat-label">Lift in consumer Week-1 activation</div>
+          <div class="proj-hero-stat-num">1.8×</div>
+          <div class="proj-hero-stat-label">Consumer week-1 lift</div>
         </div>
         <div class="proj-hero-stat">
-          <div class="proj-hero-stat-num">0</div>
-          <div class="proj-hero-stat-label">Retention regressions across iOS &amp; Android</div>
+          <div class="proj-hero-stat-num">4 → 1</div>
+          <div class="proj-hero-stat-label">Setup screens before chat</div>
         </div>
       </div>
 
       <div class="proj-hero-meta">
         <div class="proj-meta-item">
           <div class="proj-meta-label">Role</div>
-          <div class="proj-meta-value">Senior Product Designer</div>
+          <div class="proj-meta-value">Sole designer · Senior Product Designer</div>
         </div>
         <div class="proj-meta-item">
           <div class="proj-meta-label">Product</div>
@@ -108,7 +106,7 @@
         </div>
         <div class="proj-meta-item">
           <div class="proj-meta-label">Scope</div>
-          <div class="proj-meta-value">Strategy · UX · Prompt Design · E2E Flows</div>
+          <div class="proj-meta-value">Onboarding · Prompts · User flows</div>
         </div>
         <div class="proj-meta-item">
           <div class="proj-meta-label">Platform</div>
@@ -119,22 +117,61 @@
   </section>
 
   <!-- BODY -->
-  <div class="proj-body">
+  <main class="proj-body" id="case-study">
 
-    <div class="proj-section reveal">
-      <span class="proj-section-label">01 / The Problem</span>
-      <h2>New users left before Copilot ever proved its worth.</h2>
-      <p>The first run leaned on generic prompts and silent failures. Most new users never sent a meaningful prompt — and most never came back.</p>
+    <nav class="case-nav" aria-label="Case study sections">
+      <a href="#problem">01 Problem</a>
+      <a href="#research">02 Baseline</a>
+      <a href="#final-design">03 Principles</a>
+      <a href="#ideation">04 Explorations</a>
+      <a href="#solution">05 Solution</a>
+      <a href="#ab-testing">06 A/B Testing</a>
+      <a href="#results">07 Impact</a>
+    </nav>
+
+    <div class="proj-section reveal" id="problem">
+      <span class="proj-section-label">01 / Problem &amp; Funnel Diagnosis</span>
+      <h2>Four sequential loading screens killed the first prompt.</h2>
+      <p>Acquiring a mobile install is expensive—yet over 74% of new M365 Copilot users dropped off during their first session without sending a single prompt. Auditing the First-Run Experience (FRE) end-to-end revealed two compounding failures: sequential blocking spinners during authentication and license provisioning, followed by generic sample prompts that ignored whether the user signed in with an Enterprise work account or a personal Consumer account.</p>
+      <p>Every extra second spent staring at a spinner eroded user intent before the product even loaded. And when the chat canvas finally appeared, new users faced a blank input box with no clear indication of what Copilot could uniquely do with their work graph or personal life.</p>
+
+      <div class="case-exec-grid">
+        <div class="case-exec-card">
+          <span class="case-exec-label">Latency Tax</span>
+          <h3>4 blocking states</h3>
+          <p>Auth, tenant policy, and license checks ran one after another on screen before chat ever rendered.</p>
+        </div>
+        <div class="case-exec-card">
+          <span class="case-exec-label">Cold-Start Paralysis</span>
+          <h3>Blank-canvas anxiety</h3>
+          <p>Users who survived setup landed on an empty input box or generic prompts irrelevant to their SKU.</p>
+        </div>
+        <div class="case-exec-card">
+          <span class="case-exec-label">Growth Opportunity</span>
+          <h3>Day-1 activation</h3>
+          <p>Data showed users who completed just one grounded prompt in session 1 retained at significantly higher week-4 rates.</p>
+        </div>
+      </div>
+
+      <figure class="proj-img-box">
+        <img src="Images/user-onboarding/FRE-breakdown-light.png" alt="Old onboarding flow with sequential account checks and loading screens" class="proj-full-img theme-img-light" width="2598" height="1666" loading="lazy" />
+        <img src="Images/user-onboarding/FRE-breakdown-dark.png" alt="Old onboarding flow with sequential account checks and loading screens in dark mode" class="proj-full-img theme-img-dark" width="2598" height="1666" loading="lazy" />
+        <figcaption class="proj-img-caption">The legacy First-Run Experience — four sequential account and policy checks forced users to wait before seeing any product value.</figcaption>
+      </figure>
+    </div>
+
+    <div class="proj-section reveal" id="research">
+      <span class="proj-section-label">02 / Telemetry &amp; Cohort Breakdown</span>
+      <h2>Only <span class="metric-highlight">1 in 4</span> new users started a chat.</h2>
+      <p>Partnering with Data Science, I segmented first-session prompt rates by acquisition channel (organic vs. inorganic) and license tier (Enterprise vs. Consumer). Only <span class="metric-highlight">26%</span> of new iOS users and <span class="metric-highlight">19.5%</span> of new Android users sent a prompt in session one—with inorganic consumer cohorts dropping below <span class="metric-highlight">2%</span>.</p>
     </div>
 
     <div class="proj-img-box reveal">
       <div class="rc-wrap">
 
         <div class="rc-head">
-          <span class="rc-eyebrow">Research Insights</span>
-          <h3 class="rc-title">Chat Active Rate — New User Behaviour</h3>
-          <p class="rc-subtitle">Organic vs Inorganic acquisition across iOS &amp; Android paid segments</p>
-          <p class="rc-source">Source: Historical app usage data from M365 Copilot Mobile telemetry</p>
+          <span class="rc-eyebrow">Usage data</span>
+          <h3 class="rc-title">First-session chat rate</h3>
           <div class="rc-legend">
             <div class="rc-leg"><span class="rc-leg-dot rc-leg-dot--o"></span>Organic</div>
             <div class="rc-leg"><span class="rc-leg-dot rc-leg-dot--i"></span>Inorganic</div>
@@ -225,97 +262,74 @@
       </div>
     </div>
 
-    <p class="proj-takeaway reveal" style="margin-bottom:64px;">Only <strong>~26%</strong> of new iOS users — and <strong>19.5%</strong> on Android — ever became chat-active. The funnel was leaking at the very first step.</p>
-
-    <div class="proj-section reveal">
-      <span class="proj-section-label">02 / The Insight</span>
-      <h2>Stop touring features. Engineer a first success.</h2>
-      <div class="proj-callout">
-        <p>"If the first interaction feels useful, users come back. If it doesn't, they won't."</p>
-      </div>
-      <p>So the whole first run was rebuilt around a single moment: the user's <em>first prompt succeeding</em> — and a Week-1 target of every new user submitting one.</p>
-    </div>
-
-    <div class="proj-section reveal">
-      <span class="proj-section-label">03 / The Design</span>
-      <h2>Three moves that changed the equation.</h2>
-      <div class="proj-decisions">
+    <div class="proj-section reveal" id="final-design">
+      <span class="proj-section-label">03 / Design Principles</span>
+      <h2>Three principles for an effortless first prompt.</h2>
+      <p>Instead of walking new users through a static feature tour, we grounded the experience in three principles to reach a first AI answer in <span class="metric-highlight">under 3 seconds</span>.</p>
+      <div class="proj-decisions proj-decisions--three">
         <div class="proj-decision">
           <div class="proj-decision-num">01</div>
           <div>
-            <h3>Personalized first prompts</h3>
-            <p>Work-graph prompts for M365 subscribers; quick-win prompts for consumers. Never generic suggestions.</p>
+            <span class="decision-cue">Relevance</span>
+            <h3>Tailor to the account</h3>
+            <p>Show work prompts for enterprise accounts and everyday tasks for personal users.</p>
           </div>
         </div>
         <div class="proj-decision">
           <div class="proj-decision-num">02</div>
           <div>
-            <h3>Silent progressive setup</h3>
-            <p>Eligibility and setup run in the background. Users reach chat only when Copilot is ready.</p>
+            <span class="decision-cue">Speed</span>
+            <h3>Hide the setup</h3>
+            <p>Run sign-in and license checks quietly behind a single smooth greeting.</p>
           </div>
         </div>
         <div class="proj-decision">
           <div class="proj-decision-num">03</div>
           <div>
-            <h3>Control as a constraint</h3>
-            <p>Dismissable at every step. Trust earned through quality, never forced engagement.</p>
+            <span class="decision-cue">Control</span>
+            <h3>Never trap the user</h3>
+            <p>Let experienced users skip guided prompts anytime and jump straight to chat.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Design Explorations — full-bleed marquee -->
-    <div class="explore-bleed reveal">
-
-      <div class="explore-label-row">
-        <span class="proj-section-label">Design Explorations</span>
-        <p class="explore-desc">Early flows and iterations — working through structure, density and hierarchy before landing on the final direction.</p>
-      </div>
-
-      <!-- Slow marquee -->
-      <div class="explore-marquee">
-        <div class="explore-track">
-          <!-- Set 1 -->
-          <div class="explore-card"><img src="Images/user-onboarding/Op1.png"  alt="Exploration 1"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op2.png"  alt="Exploration 2"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op3.png"  alt="Exploration 3"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op4.png"  alt="Exploration 4"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op5.png"  alt="Exploration 5"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op6.png"  alt="Exploration 6"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op7.png"  alt="Exploration 7"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op8.png"  alt="Exploration 8"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op9.png"  alt="Exploration 9"  loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op10.png" alt="Exploration 10" loading="lazy"/></div>
-          <div class="explore-card"><img src="Images/user-onboarding/Op11.png" alt="Exploration 11" loading="lazy"/></div>
-          <!-- Set 2 (duplicate for seamless loop) -->
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op1.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op2.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op3.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op4.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op5.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op6.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op7.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op8.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op9.png"  alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op10.png" alt="" loading="lazy"/></div>
-          <div class="explore-card" aria-hidden="true"><img src="Images/user-onboarding/Op11.png" alt="" loading="lazy"/></div>
+    <div class="proj-section reveal" id="ideation">
+      <span class="proj-section-label">04 / Explorations &amp; A/B Hypothesis</span>
+      <h2>Iterating to eliminate decision fatigue.</h2>
+      <p>We explored multiple onboarding models—ranging from interactive feature tours to voice-first greetings—before narrowing to two high-conviction A/B treatments: a focused single-hero prompt card vs. a categorized multi-prompt picker.</p>
+      <figure class="case-visual case-visual--gallery">
+        <div class="explore-marquee case-gallery" tabindex="0" role="region" aria-label="Onboarding design explorations">
+          <div class="explore-track">
+            <div class="explore-card"><img src="Images/user-onboarding/Op1.png" alt="Onboarding exploration 1" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op2.png" alt="Onboarding exploration 2" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op3.png" alt="Onboarding exploration 3" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op4.png" alt="Onboarding exploration 4" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op5.png" alt="Onboarding exploration 5" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op6.png" alt="Onboarding exploration 6" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op7.png" alt="Onboarding exploration 7" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op8.png" alt="Onboarding exploration 8" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op9.png" alt="Onboarding exploration 9" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op10.png" alt="Onboarding exploration 10" loading="lazy" /></div>
+            <div class="explore-card"><img src="Images/user-onboarding/Op11.png" alt="Onboarding exploration 11" loading="lazy" /></div>
+          </div>
         </div>
-      </div>
-    </div><!-- /.explore-bleed -->
-
-    <div class="proj-subsection-label reveal">The first-run flow</div>
-    <p class="proj-subsection-desc reveal">This is the existing first-run experience, where multiple auth APIs run one after another — stacking up latency and a chain of loading screens before the user reaches chat.</p>
-    <div class="proj-img-box reveal">
-      <img src="Images/user-onboarding/FRE-breakdown-light.png" alt="Existing first-run experience breakdown — sequential auth APIs and loading screens" class="proj-full-img theme-img-light" />
-      <img src="Images/user-onboarding/FRE-breakdown-dark.png" alt="Existing first-run experience breakdown — sequential auth APIs and loading screens" class="proj-full-img theme-img-dark" />
-    </div>
-    <p class="proj-subsection-desc reveal">Perceived latency turns a technical wait into a moment of personalization. The hero prompt arrives pre-filled and contextual — built to succeed. The response confirms Copilot understands the user's world.</p>
-    <div class="proj-img-box reveal">
-      <img src="Images/user-onboarding/key-screens-light.png" alt="First-run flow — perceived latency, hero prompt, response" class="proj-full-img theme-img-light" />
-      <img src="Images/user-onboarding/key-screens-dark.png" alt="First-run flow — perceived latency, hero prompt, response" class="proj-full-img theme-img-dark" />
+        <figcaption><strong>Drag or use arrow keys</strong> to inspect the design iterations.</figcaption>
+      </figure>
     </div>
 
-    <div class="proj-subsection-label reveal">End to end</div>
+    <div class="proj-section reveal" id="solution">
+      <span class="proj-section-label">05 / Design &amp; Solution</span>
+      <h2>From four spinners to a 1-tap first prompt.</h2>
+      <p>The final onboarding design masks background setup with a smooth greeting transition and lands directly on a tailored, 1-tap starter prompt.</p>
+
+      <figure class="proj-img-box">
+        <img src="Images/user-onboarding/key-screens-light.png" alt="First-run flow — perceived latency, hero prompt, response" class="proj-full-img theme-img-light" />
+        <img src="Images/user-onboarding/key-screens-dark.png" alt="First-run flow — perceived latency, hero prompt, response" class="proj-full-img theme-img-dark" />
+        <figcaption class="proj-img-caption">Shipped solution — Parallel background checks flow seamlessly into a SKU-aware hero prompt ready in one tap.</figcaption>
+      </figure>
+    </div>
+
     <div class="proj-video-wrap reveal">
       <video class="proj-video" controls playsinline preload="metadata" muted>
         <source src="Videos/onboarding-end-to-end.mov" type="video/mp4" />
@@ -323,100 +337,63 @@
       </video>
     </div>
 
-    <div class="proj-section reveal">
-      <span class="proj-section-label">04 / Experimentation</span>
-      <h2>Two patterns. One quick test.</h2>
-      <p>Two design patterns were on the table — Treatment A and Treatment B. To find out what actually worked before committing, we shipped both into a small A/B test with 5% of users, then finalized the pattern based on what moved the metric.</p>
+    <div class="proj-section reveal" id="ab-testing">
+      <span class="proj-section-label">06 / A/B Testing</span>
+      <h2>Testing a focused hero card against a multi-prompt picker.</h2>
+      <p>To validate whether new users preferred a single high-focus starter card or a broader menu of prompt chips, we ran a live A/B experiment across iOS and Android cohorts—measuring <span class="metric-highlight">session-1 prompt completion</span> and <span class="metric-highlight">week-1 retention</span>.</p>
+
+      <figure class="proj-img-box">
+        <img src="Images/user-onboarding/treatment-ab.png" alt="Side-by-side onboarding designs for versions A and B" class="proj-full-img theme-img-light" width="2800" height="2362" loading="lazy" />
+        <img src="Images/user-onboarding/treatment-ab-dark.png" alt="Side-by-side onboarding designs for versions A and B in dark mode" class="proj-full-img theme-img-dark" width="2800" height="2362" loading="lazy" />
+        <figcaption class="proj-img-caption">A/B Experiment — Tested Treatment A (guided hero card) against Treatment B (multi-chip selector) on live traffic.</figcaption>
+      </figure>
     </div>
 
-    <div class="proj-img-box reveal">
-      <img src="Images/user-onboarding/treatment-ab.png" alt="Treatment A and Treatment B onboarding designs — light mode" class="proj-full-img theme-img-light" />
-      <img src="Images/user-onboarding/treatment-ab-dark.png" alt="Treatment A and Treatment B onboarding designs — dark mode" class="proj-full-img theme-img-dark" />
-    </div>
-
-    <div class="proj-section reveal">
-      <span class="proj-section-label">05 / Impact</span>
-      <h2>Onboarding became a measurable growth lever.</h2>
+    <div class="proj-section reveal" id="results">
+      <span class="proj-section-label">07 / Impact &amp; Reflection</span>
+      <h2>~40K additional weekly prompt senders.</h2>
+      <p>Shipping the redesigned First-Run Experience reversed a multi-month decline in new-user activation—generating ~40,000 additional weekly prompt senders with zero added acquisition spend.</p>
 
       <div class="im-bento">
-
-        <!-- Hero: ~40K -->
         <div class="im-bento-card im-bento-hero">
-          <div class="im-bento-eyebrow">Net new prompting users WoW</div>
+          <div class="im-bento-eyebrow">Net Weekly Lift</div>
           <div class="im-bento-num">~40K</div>
-          <div class="im-bento-sub">Driven purely by onboarding improvements — no acquisition spend.</div>
+          <div class="im-bento-sub">Additional new users sending prompts every week—with zero extra acquisition spend.</div>
         </div>
 
-        <!-- Reversal -->
         <div class="im-bento-card im-bento-reversal">
           <div class="im-bento-icon">↗</div>
-          <div class="im-bento-label">Reversed the decline</div>
-          <div class="im-bento-sub">First-time prompting reversed its drop after earlier IA changes.</div>
+          <div class="im-bento-label">Trend Reversed</div>
+          <div class="im-bento-sub">Turned a declining first-prompt curve back into growth.</div>
         </div>
 
-        <!-- Non-enterprise activation -->
         <div class="im-bento-card im-bento-sku1">
-          <div class="im-bento-val">+1.6–1.8×</div>
-          <div class="im-bento-label">Consumer paid users</div>
-          <div class="im-bento-sub">Week-1 Copilot Active users</div>
+          <div class="im-bento-val">1.6–1.8×</div>
+          <div class="im-bento-label">Paid Consumer</div>
+          <div class="im-bento-sub">Week-1 activation lift</div>
         </div>
 
-        <!-- Premium activation -->
         <div class="im-bento-card im-bento-sku2">
-          <div class="im-bento-val">+1.1–1.2×</div>
-          <div class="im-bento-label">Premium SKU</div>
-          <div class="im-bento-sub">Week-1 Copilot Active users</div>
+          <div class="im-bento-val">1.1–1.2×</div>
+          <div class="im-bento-label">Premium Tier</div>
+          <div class="im-bento-sub">Week-1 activation lift</div>
         </div>
 
-        <!-- Stable / guardrails -->
         <div class="im-bento-card im-bento-stable">
           <div class="im-bento-check">✓</div>
-          <div class="im-bento-label">Stable retention</div>
-          <div class="im-bento-sub">No negative signals. Consistent across Android &amp; iOS.</div>
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="proj-section reveal">
-      <span class="proj-section-label">06 / My Role</span>
-      <h2>Sole designer, end to end.</h2>
-      <div class="proj-rolestrip">
-        <div class="proj-role-item">
-          <h4>Strategy &amp; scope</h4>
-          <p>Set direction and pressure-tested the spec with the PM.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>Research &amp; data</h4>
-          <p>Grounded every decision in telemetry and prior studies.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>End-to-end UX</h4>
-          <p>Concept to ship — flows, prompt design, iOS &amp; Android.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>Prompt design</h4>
-          <p>Engineered first prompts for first-time success.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>Leadership reviews</h4>
-          <p>Presented at milestones; defended rationale to senior leaders.</p>
-        </div>
-        <div class="proj-role-item">
-          <h4>Impact tracking</h4>
-          <p>Read live metrics weekly to validate and iterate.</p>
+          <div class="im-bento-label">Retention Held</div>
+          <div class="im-bento-sub">Repeat use stayed solid across iOS &amp; Android.</div>
         </div>
       </div>
     </div>
 
-  </div>
+  </main>
 
   <!-- PROJECT NAV -->
   <div class="proj-nav">
     <a href="dynamic-action-bar.html" class="proj-nav-link">
       <span class="proj-nav-dir">← Previous</span>
-      <span class="proj-nav-title">Dynamic Action Bar (DAB) in File Previewers</span>
+      <span class="proj-nav-title">Copilot in file previewer</span>
     </a>
     <a href="proactive-assistance.html" class="proj-nav-link proj-nav-link--next">
       <span class="proj-nav-dir">Next Project →</span>
@@ -427,7 +404,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-left">© 2026 Adarsh Raj Shah. All rights reserved.</div>
-    <div class="footer-right">Designed by me. Built with AI.</div>
+    <div class="footer-right">I designed and built this with AI.</div>
   </footer>
 
   <script src="main.js"></script>

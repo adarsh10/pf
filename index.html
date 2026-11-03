@@ -89,81 +89,178 @@
   </div>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="heroSection" data-active-token="adarsh">
+    <canvas class="bg-dot-canvas" id="bgDotCanvas" aria-hidden="true"></canvas>
     <div class="hero-content">
-<h1 class="hero-title">
-        <span class="hero-title-regular">Designing delightful</span><br />
-        <span class="gradient-text">AI experiences,</span> <span class="hero-title-muted">everyday!</span>
-      </h1>
-      <p class="hero-sub">
-        Senior Product Designer at Microsoft, crafting purposeful AI-native interfaces for Microsoft 365 apps.
-      </p>
-      <div class="hero-cta">
-        <a href="#work" class="btn btn-primary">View Work</a>
-        <a href="#contact" class="btn btn-ghost">Let's Talk →</a>
+      <div class="hero-layout">
+        <div class="hero-main">
+          <h1 class="hero-title" id="heroHeadline">
+            <span class="hero-word">Hi,</span> <span class="hero-word">I’m</span> <span class="hero-token hero-token--identity" tabindex="0" data-hero-token="adarsh" data-micro-note="That’s me 👋">Adarsh,</span> <span class="hero-word">a</span> <span class="hero-token hero-token--human" tabindex="0" data-hero-token="human" data-micro-note="Empathy before algorithms">human</span><br /><span class="hero-token hero-token--craft" tabindex="0" data-hero-token="designing" data-micro-note="Systems · Motion · Craft">designing</span> <span class="hero-token hero-token--ai" tabindex="0" data-hero-token="ai" data-micro-note="M365 Copilot · Mobile"><span class="gradient-text">AI experiences.</span></span>
+          </h1>
+          <p class="hero-sub" id="heroSubText">
+            <svg class="hero-msft-logo" width="14" height="14" viewBox="0 0 21 21" fill="none" aria-hidden="true"><rect x="1" y="1" width="8.5" height="8.5" fill="#F25022"/><rect x="11.5" y="1" width="8.5" height="8.5" fill="#7FBA00"/><rect x="1" y="11.5" width="8.5" height="8.5" fill="#00A4EF"/><rect x="11.5" y="11.5" width="8.5" height="8.5" fill="#FFB900"/></svg>Forward-deployed designer co-creating M365 experiences with Microsoft clients. Prev. Product Designer, Microsoft Copilot.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SELECTED WORK -->
+  <!-- FEATURED WORK -->
   <section class="work" id="work">
     <div class="section-header">
-      <span class="section-label">Selected Work</span>
-      <h2 class="section-title">Recent Projects</h2>
+      <h2 class="section-title">Featured work</h2>
     </div>
-
-    <aside class="ai-promo-wrap" aria-labelledby="ai-promo-title">
-      <div class="ai-promo">
-        <div>
-          <h3 id="ai-promo-title">A little <em>AI play.</em></h3>
-          <p>Explore a car, design a room, or take a lap.</p>
-        </div>
-        <a href="ai-play.html" class="btn btn-primary">Explore AI play <span aria-hidden="true">→</span></a>
-      </div>
-    </aside>
 
     <div class="projects-grid">
 
       <!-- Project 1 -->
-      <article class="project-card">
-        <div class="project-image">
-          <div class="project-image-inner proj1-thumb">
-            <img src="Images/ai-browser/previewer-thumb.png" alt="AI Previewer thumbnail" class="proj1-thumb-img" />
+      <article class="project-card" style="--card-accent: #a78bfa;">
+        <a href="dynamic-action-bar.html" class="project-card-link">
+          <div class="project-image">
+            <div class="project-image-inner proj1-thumb">
+              <img src="Images/ai-browser/previewer-thumb.png" alt="Copilot in file previewer" class="proj1-thumb-img" />
+            </div>
           </div>
-        </div>
-        <div class="project-info">
-          <h3 class="project-name">Dynamic Action Bar (DAB) in File Previewers</h3>
-          <p class="project-desc">Designed the Dynamic Action Bar — a persistent, context-aware Copilot entry point inside WXP previewers that lifted AI engagement from ~2% to ~15%.</p>
-          <a href="dynamic-action-bar.html" class="project-link">View Case Study →</a>
-        </div>
+          <div class="project-info">
+            <h3 class="project-name">Copilot in file previewer</h3>
+          </div>
+        </a>
       </article>
 
       <!-- Project 2 -->
-      <article class="project-card">
-        <div class="project-image">
-          <div class="project-image-inner proj1-thumb">
-            <img src="Images/user-onboarding/thumb.png" alt="" class="proj1-thumb-img" />
+      <article class="project-card" style="--card-accent: #34d399;">
+        <a href="user-onboarding.html" class="project-card-link">
+          <div class="project-image">
+            <div class="project-image-inner proj1-thumb">
+              <img src="Images/user-onboarding/thumb.png" alt="New User Onboarding for M365 Copilot" class="proj1-thumb-img" />
+            </div>
           </div>
-        </div>
-        <div class="project-info">
-          <h3 class="project-name">New User Onboarding for M365 Copilot</h3>
-          <p class="project-desc">Redesigned the first-run experience for Copilot Mobile — turning a confusing intro into a guided first success that boosted new-user prompt submission and Week-1 retention.</p>
-          <a href="user-onboarding.html" class="project-link">View Case Study →</a>
-        </div>
+          <div class="project-info">
+            <h3 class="project-name">New User Onboarding for M365 Copilot</h3>
+          </div>
+        </a>
       </article>
 
       <!-- Project 3 -->
-      <article class="project-card">
-        <div class="project-image">
-          <div class="project-image-inner proj1-thumb">
-            <img src="Images/proactive-assistance/thumb.png" alt="" class="proj1-thumb-img" />
+      <article class="project-card" style="--card-accent: #fbbf24;">
+        <a href="proactive-assistance.html" class="project-card-link">
+          <div class="project-image">
+            <div class="project-image-inner proj1-thumb">
+              <img src="Images/proactive-assistance/thumb.png" alt="Proactive Assistance: Daily Brief and More" class="proj1-thumb-img" />
+            </div>
           </div>
-        </div>
-        <div class="project-info">
-          <h3 class="project-name">Proactive Assistance: Daily Brief and More</h3>
-          <p class="project-desc">Built a scalable UX framework for proactive AI nudges inside the Microsoft 365 Copilot app — shifting the experience from reactive to ambient intelligence.</p>
-          <a href="proactive-assistance.html" class="project-link">View Case Study →</a>
-        </div>
+          <div class="project-info">
+            <h3 class="project-name">Proactive Assistance: Daily Brief and More</h3>
+          </div>
+        </a>
+      </article>
+
+      <!-- Project 4: AI Play (Subtle Continuously Shifting Gradient Tile + 3D Objects) -->
+      <article class="project-card project-card--ai-play" style="--card-accent: #fb7185;">
+        <a href="ai-play.html" class="project-card-link" aria-label="Explore AI play">
+          <div class="project-image ai-play-tile">
+            <div class="ai-play-tile-bg" aria-hidden="true"></div>
+            <div class="ai-play-tile-dots" aria-hidden="true"></div>
+            <div class="ai-play-3d-stage" aria-hidden="true">
+              <div class="ai-play-3d-scene">
+                <div class="ai-obj ai-obj--shadow"></div>
+
+                <!-- 3D Orbital Gyroscope Ring -->
+                <svg class="ai-obj ai-obj--ring" viewBox="0 0 180 180" fill="none">
+                  <defs>
+                    <linearGradient id="aiRingGrad" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.9"/>
+                      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.7"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="90" cy="90" r="76" stroke="url(#aiRingGrad)" stroke-width="2.2" stroke-dasharray="10 6"/>
+                  <circle cx="90" cy="90" r="62" stroke="url(#aiRingGrad)" stroke-width="1.2" stroke-opacity="0.55"/>
+                  <circle cx="90" cy="14" r="4.5" fill="#fbbf24"/>
+                  <circle cx="166" cy="90" r="4" fill="#38bdf8"/>
+                </svg>
+
+                <!-- Central 3D Iridescent Faceted Torus / Crystal Prism -->
+                <svg class="ai-obj ai-obj--prism" viewBox="0 0 120 120" fill="none">
+                  <defs>
+                    <linearGradient id="prismTop" x1="20" y1="12" x2="100" y2="68" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                      <stop offset="48%" stop-color="#c4b5fd" stop-opacity="0.88"/>
+                      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.85"/>
+                    </linearGradient>
+                    <linearGradient id="prismLeft" x1="16" y1="36" x2="60" y2="108" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.9"/>
+                      <stop offset="100%" stop-color="#4338ca" stop-opacity="0.88"/>
+                    </linearGradient>
+                    <linearGradient id="prismRight" x1="60" y1="36" x2="106" y2="108" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.9"/>
+                      <stop offset="100%" stop-color="#be185d" stop-opacity="0.88"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Octahedral 3D facets -->
+                  <polygon points="60,10 104,44 60,64 16,44" fill="url(#prismTop)"/>
+                  <polygon points="16,44 60,64 60,110 16,78" fill="url(#prismLeft)"/>
+                  <polygon points="104,44 60,64 60,110 104,78" fill="url(#prismRight)"/>
+                  <!-- Specular edge highlights -->
+                  <polyline points="16,44 60,64 104,44" stroke="rgba(255,255,255,0.85)" stroke-width="1.5"/>
+                  <line x1="60" y1="10" x2="60" y2="110" stroke="rgba(255,255,255,0.65)" stroke-width="1.3"/>
+                  <polygon points="60,10 104,44 104,78 60,110 16,78 16,44" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none"/>
+                </svg>
+
+                <!-- Floating 3D Specular Sphere -->
+                <svg class="ai-obj ai-obj--sphere" viewBox="0 0 64 64" fill="none">
+                  <defs>
+                    <radialGradient id="sphereGrad" cx="32%" cy="28%" r="68%">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="28%" stop-color="#fda4af"/>
+                      <stop offset="68%" stop-color="#e11d48"/>
+                      <stop offset="100%" stop-color="#4c0519"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="32" cy="32" r="24" fill="url(#sphereGrad)"/>
+                  <ellipse cx="24" cy="22" rx="7" ry="4" transform="rotate(-28 24 22)" fill="rgba(255,255,255,0.65)"/>
+                </svg>
+
+                <!-- Floating 3D Isometric Cube -->
+                <svg class="ai-obj ai-obj--cube" viewBox="0 0 68 68" fill="none">
+                  <defs>
+                    <linearGradient id="cubeTop" x1="12" y1="8" x2="56" y2="34" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#e0f2fe"/>
+                      <stop offset="100%" stop-color="#38bdf8"/>
+                    </linearGradient>
+                    <linearGradient id="cubeLeft" x1="10" y1="24" x2="34" y2="60" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#38bdf8"/>
+                      <stop offset="100%" stop-color="#0284c7"/>
+                    </linearGradient>
+                    <linearGradient id="cubeRight" x1="34" y1="24" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0369a1"/>
+                      <stop offset="100%" stop-color="#1e1b4b"/>
+                    </linearGradient>
+                  </defs>
+                  <polygon points="34,10 56,22 34,34 12,22" fill="url(#cubeTop)"/>
+                  <polygon points="12,22 34,34 34,58 12,46" fill="url(#cubeLeft)"/>
+                  <polygon points="56,22 34,34 34,58 56,46" fill="url(#cubeRight)"/>
+                  <polyline points="12,22 34,34 56,22" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
+                </svg>
+
+                <!-- Floating 3D AI Spark Star -->
+                <svg class="ai-obj ai-obj--spark" viewBox="0 0 48 48" fill="none">
+                  <defs>
+                    <linearGradient id="sparkGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fef08a"/>
+                      <stop offset="55%" stop-color="#fbbf24"/>
+                      <stop offset="100%" stop-color="#f97316"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M24 4C25.5 16.5 31.5 22.5 44 24C31.5 25.5 25.5 31.5 24 44C22.5 31.5 16.5 25.5 4 24C16.5 22.5 22.5 16.5 24 4Z" fill="url(#sparkGrad)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">A little <em>AI play.</em></h3>
+          </div>
+        </a>
       </article>
 
     </div>
@@ -175,16 +272,15 @@
         <div class="msft-orb msft-orb--2"></div>
         <div class="msft-banner-left">
           <div class="msft-banner-tag">
-            <span class="msft-tag-dot"></span>
-            Other Projects at Microsoft
+            2019 — 2026 · 7-Year Reel
           </div>
           <h3 class="msft-banner-title">The highlights, <em>not the whole story.</em></h3>
-          <p class="msft-banner-desc">The case studies above are just the surface — seven years at Microsoft's frontier means a lot more got shipped, scaled, and used by millions.</p>
+          <p class="msft-banner-desc">Seven years of shipped products, design systems, and AI breakthroughs at Microsoft.</p>
           <button class="msft-banner-cta" id="openStories">
             <span class="msft-cta-play">
               <svg width="8" height="10" viewBox="0 0 8 10" fill="currentColor"><path d="M0 0l8 5-8 5V0z"/></svg>
             </span>
-            Unfold the Story
+            Play Full Reel
           </button>
         </div>
         <div class="msft-banner-right">
@@ -205,8 +301,9 @@
 
       <!-- Full-width intro -->
       <div class="about-intro">
-        <h2 class="about-headline">I design with intention, not decoration.</h2>
-        <p class="about-bio">I'm a product designer with 7+ years of experience working at Microsoft, India. Based out of Hyderabad, open to remote and on-site collaborations.</p>
+        <span class="section-label">02 / About</span>
+        <h2 class="about-headline">Intent over decoration.</h2>
+        <p class="about-bio">7+ years at Microsoft, Hyderabad. Crafting calm, high-impact AI systems.</p>
       </div>
 
       <!-- Left: photo + name/role only -->
@@ -222,18 +319,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
             <a href="https://www.instagram.com/adarssssh/" target="_blank" rel="noopener" class="soc soc-ig" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <defs>
-                  <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#feda75"/>
-                    <stop offset="25%" stop-color="#fa7e1e"/>
-                    <stop offset="50%" stop-color="#d62976"/>
-                    <stop offset="75%" stop-color="#962fbf"/>
-                    <stop offset="100%" stop-color="#4f5bd5"/>
-                  </linearGradient>
-                </defs>
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
-              </svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
             </a>
             <a href="https://www.youtube.com/@adarssssh/videos" target="_blank" rel="noopener" class="soc soc-yt" aria-label="YouTube">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
@@ -242,60 +328,103 @@
         </div>
       </div>
 
-      <!-- Right: 2×2 grid of info groups -->
+      <!-- Right: Career timeline + Education, Awards, Beyond -->
       <div class="about-right about-right--grid">
 
-        <div class="about-group">
-          <p class="about-group-label">Academics</p>
-          <div class="about-entries">
-            <div class="about-entry">
-              <p class="about-entry-title">Master of Design (M.Des)</p>
-              <p class="about-entry-sub">Indian Institute of Technology (IIT), Guwahati · 2017–2019</p>
-            </div>
-            <div class="about-entry">
-              <p class="about-entry-title">B.Tech Computer Science and Engineering</p>
-              <p class="about-entry-sub">Christ University, Bengaluru · 2012–2016</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-group">
+        <div class="about-group about-group--career">
           <p class="about-group-label">Career</p>
-          <div class="about-entries">
-            <div class="about-entry">
-              <p class="about-entry-title">Design Intern — Microsoft</p>
-              <p class="about-entry-sub">May – July 2018</p>
+          <div class="career-company">
+            <div class="career-company-header">
+              <div class="career-msft-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 21 21" fill="none">
+                  <rect x="1" y="1" width="8.5" height="8.5" fill="#F25022"/>
+                  <rect x="11.5" y="1" width="8.5" height="8.5" fill="#7FBA00"/>
+                  <rect x="1" y="11.5" width="8.5" height="8.5" fill="#00A4EF"/>
+                  <rect x="11.5" y="11.5" width="8.5" height="8.5" fill="#FFB900"/>
+                </svg>
+              </div>
+              <div class="career-company-meta">
+                <p class="career-company-name">Microsoft</p>
+                <p class="career-company-tenure">Full-time · 7+ yrs · Hyderabad, India</p>
+              </div>
             </div>
-            <div class="about-entry">
-              <p class="about-entry-title">Senior Product Designer — Microsoft</p>
-              <p class="about-entry-sub">June 2019 – present</p>
+
+            <div class="career-timeline" role="list">
+              <div class="career-node is-current" role="listitem">
+                <span class="career-node-dot" aria-hidden="true"></span>
+                <div class="career-node-body">
+                  <p class="about-entry-title">Forward Deployed Designer <span class="career-node-team">· Microsoft</span></p>
+                  <p class="about-entry-sub">2026 — Present</p>
+                </div>
+              </div>
+
+              <div class="career-node" role="listitem">
+                <span class="career-node-dot" aria-hidden="true"></span>
+                <div class="career-node-body">
+                  <p class="about-entry-title">Senior Designer <span class="career-node-team">· Microsoft Copilot</span></p>
+                  <p class="about-entry-sub">2025 — 2026</p>
+                </div>
+              </div>
+
+              <div class="career-node" role="listitem">
+                <span class="career-node-dot" aria-hidden="true"></span>
+                <div class="career-node-body">
+                  <p class="about-entry-title">Designer 2 <span class="career-node-team">· Microsoft 365</span></p>
+                  <p class="about-entry-sub">2021 — 2025</p>
+                </div>
+              </div>
+
+              <div class="career-node" role="listitem">
+                <span class="career-node-dot" aria-hidden="true"></span>
+                <div class="career-node-body">
+                  <p class="about-entry-title">Designer <span class="career-node-team">· Microsoft Office</span></p>
+                  <p class="about-entry-sub">2019 — 2021</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="about-group">
-          <p class="about-group-label">Awards</p>
-          <div class="about-entries">
-            <div class="about-entry">
-              <p class="about-entry-title">Microsoft E+D Be a Leader Award</p>
-              <p class="about-entry-sub">Microsoft · 2021</p>
-            </div>
-            <div class="about-entry">
-              <p class="about-entry-title">Microsoft Global Hackathon Runner Up</p>
-              <p class="about-entry-sub">Microsoft · 2019</p>
-            </div>
-            <div class="about-entry">
-              <p class="about-entry-title">Leader of Excellence</p>
-              <p class="about-entry-sub">Christ University · 2017</p>
+        <div class="about-side-stack">
+          <div class="about-group">
+            <p class="about-group-label">Education</p>
+            <div class="about-entries">
+              <div class="about-entry">
+                <p class="about-entry-title">M.Des · IIT Guwahati</p>
+                <p class="about-entry-sub">2017 — 2019</p>
+              </div>
+              <div class="about-entry">
+                <p class="about-entry-title">B.Tech CSE · Christ University</p>
+                <p class="about-entry-sub">2012 — 2016</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="about-group">
-          <p class="about-group-label">Beyond the screen</p>
-          <div class="about-entries">
-            <div class="about-entry">
-              <p class="about-entry-title">Design, motion, F1, Travel, photo and videography, Memes</p>
+          <div class="about-group">
+            <p class="about-group-label">Awards &amp; Achievements</p>
+            <div class="about-entries">
+              <div class="about-entry">
+                <p class="about-entry-title">Hackathon Runner-Up</p>
+                <p class="about-entry-sub">2026</p>
+              </div>
+              <div class="about-entry">
+                <p class="about-entry-title">Microsoft E+D Be a Leader Award</p>
+                <p class="about-entry-sub">2021</p>
+              </div>
+              <div class="about-entry">
+                <p class="about-entry-title">Hackathon Runner-Up</p>
+                <p class="about-entry-sub">2019</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-group">
+            <p class="about-group-label">Beyond</p>
+            <div class="about-entries">
+              <div class="about-entry">
+                <p class="about-entry-title">Formula 1 · Aviation · Photography · Videography · Travel · Memes</p>
+                <p class="about-entry-sub"><a href="clicks.html" class="about-inline-link">See Clicks ↗</a></p>
+              </div>
             </div>
           </div>
         </div>
@@ -307,16 +436,18 @@
   <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="contact-inner">
-      <h2 class="contact-title">Let's build something great together.</h2>
-      <p class="contact-sub">Open to change. Available to design AI × Human experiences that actually matter.</p>
+      <span class="section-label">03 / Contact</span>
+      <h2 class="contact-title">Let's build what's next.</h2>
+      <p class="contact-sub">Available for select AI × Design conversations.</p>
       <div class="contact-details">
         <a href="mailto:adarshraj.shah@gmail.com" class="contact-detail">adarshraj.shah@gmail.com</a>
+        <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="adarshraj.shah@gmail.com">Copy email</button>
         <span class="contact-detail-sep">·</span>
         <a href="tel:+917903304131" class="contact-detail">+91 7903304131</a>
       </div>
       <div class="contact-socials">
         <span class="contact-tag">AI</span>
-        <span class="contact-tag">Claude Code</span>
+        <span class="contact-tag">Product Design</span>
         <span class="contact-tag">Prototyping</span>
         <span class="contact-tag">Travelling</span>
         <span class="contact-tag">Motion</span>
@@ -352,8 +483,10 @@
   <script src="main.js"></script>
   <script>
     document.querySelectorAll('.project-card').forEach(card => {
-      card.addEventListener('click', () => {
-        window.location.href = card.querySelector('.project-link').href;
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        const link = card.querySelector('.project-card-link, .project-link');
+        if (link) window.location.href = link.href;
       });
     });
   </script>
