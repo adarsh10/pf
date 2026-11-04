@@ -61,7 +61,7 @@ test('original homepage layout is restored with AI play navigation', async () =>
 
 test('homepage 2-column projects grid includes the 4th AI play shifting gradient tile and opens the gallery by keyboard', async () => {
   await withPage(async page => {
-    for (const [width, theme] of [[1440, 'dark'], [390, 'dark'], [1440, 'light'], [390, 'light']]) {
+    for (const [width, theme] of [[1440, 'dark'], [390, 'dark']]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`${base}/index.html?clawpilotTheme=${theme}`);
       const cards = page.locator('.projects-grid .project-card');
@@ -88,23 +88,18 @@ test('homepage 2-column projects grid includes the 4th AI play shifting gradient
   });
 });
 
-test('theme persists across pages; explicit light and dark overrides work', async () => {
+test('dark mode is enforced across all pages with no light mode toggle', async () => {
   await withPage(async page => {
     await page.goto(`${base}/index.html?clawpilotTheme=light`);
-    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
-    await page.locator('#themeToggle').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-    await page.goto(`${base}/ai-play.html`);
-    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    assert.equal(await page.locator('#themeToggle').count(), 0);
     await page.goto(`${base}/ai-play.html?clawpilotTheme=light`);
-    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
-    await page.goto(`${base}/index.html?clawpilotTheme=dark`);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    assert.equal(await page.locator('#themeToggle').count(), 0);
     for (const file of ['dynamic-action-bar.html', 'user-onboarding.html', 'proactive-assistance.html']) {
       await page.goto(`${base}/${file}?clawpilotTheme=light`);
-      assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
-      await page.goto(`${base}/${file}?clawpilotTheme=dark`);
       assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+      assert.equal(await page.locator('#themeToggle').count(), 0);
     }
   });
 });
@@ -117,8 +112,7 @@ test('new pages remain usable when browser storage is denied', async () => {
       });
     });
     for (const file of ['ai-play.html', 'clicks.html', 'dynamic-action-bar.html', 'user-onboarding.html']) {
-      await page.goto(`${base}/${file}?clawpilotTheme=light`);
-      await page.locator('#themeToggle').click();
+      await page.goto(`${base}/${file}`);
       assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     }
   });
@@ -126,7 +120,7 @@ test('new pages remain usable when browser storage is denied', async () => {
 
 test('AI play and launcher inherit the original homepage theme and typography', async () => {
   await withPage(async page => {
-    for (const theme of ['light', 'dark']) {
+    for (const theme of ['dark']) {
       await page.goto(`${base}/index.html?clawpilotTheme=${theme}`);
       const original = await page.evaluate(() => {
         const style = getComputedStyle(document.body);
@@ -594,7 +588,7 @@ test('case-study floating navigation follows reading order and highlights active
       assert.equal(await page.locator('#results h2').isVisible(), true);
       assert.equal(await link.getAttribute('aria-current'), 'location', 'Project nav updates active section on scroll/jump');
       assert.equal(await link.evaluate(el => el.classList.contains('is-active')), true);
-      assert.match(await page.locator('.back-nav-section').innerText(), /Impact/i);
+      assert.equal(await page.locator('.back-nav-section').count(), 0);
       const expectedTitle = (await page.locator('.proj-hero-title').innerText()).trim();
       assert.equal(await page.locator('#backNavTitle').innerText(), expectedTitle, 'Project title fades into center of nav bar once hero title scrolls away');
       assert.equal(await page.locator('#backNavTitle').evaluate(el => el.classList.contains('is-visible')), true);

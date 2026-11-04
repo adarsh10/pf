@@ -189,49 +189,6 @@ img { display: block; max-width: 100%; }
   gap: 8px;
 }
 
-/* ---- Theme Toggle ---- */
-.theme-toggle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: none;
-  background: var(--gray-100);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gray-600);
-  transition: background 0.2s, color 0.2s, transform 0.2s;
-  flex-shrink: 0;
-}
-
-.theme-toggle:hover {
-  background: var(--gray-200);
-  color: var(--black);
-  transform: scale(1.08);
-}
-
-.theme-toggle:active {
-  transform: scale(0.92);
-}
-
-/* Smooth cross-fade when theme switches */
-html.theme-switching *,
-html.theme-switching *::before,
-html.theme-switching *::after {
-  transition:
-    background-color 0.4s ease,
-    color            0.4s ease,
-    border-color     0.4s ease,
-    box-shadow       0.4s ease !important;
-}
-
-.theme-toggle .icon-sun  { display: none; }
-.theme-toggle .icon-moon { display: block; }
-
-html[data-theme="light"] .theme-toggle .icon-sun  { display: block; }
-html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
-
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -493,7 +450,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 }
 .hero-token--identity::after {
   padding: 6px 13px 6px 32px;
-  background-image: url('adarsh.jpg');
+  background-image: url('Images/adarsh-me.png?v=3');
   background-repeat: no-repeat;
   background-position: 7px center;
   background-size: 18px 18px;
@@ -1119,19 +1076,6 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
   transition: transform 0.6s ease, filter 0.6s ease;
 }
 
-html[data-theme="light"] .ai-play-tile {
-  background: #f8f5fb;
-}
-
-html[data-theme="light"] .ai-play-tile-bg {
-  background:
-    radial-gradient(circle at 20% 25%, rgba(251, 113, 133, 0.42), transparent 50%),
-    radial-gradient(circle at 80% 30%, rgba(167, 139, 250, 0.42), transparent 52%),
-    radial-gradient(circle at 65% 80%, rgba(251, 191, 36, 0.34), transparent 52%),
-    radial-gradient(circle at 25% 80%, rgba(56, 189, 248, 0.32), transparent 50%),
-    linear-gradient(135deg, #fdf8f6 0%, #f4f0ff 50%, #f0f9ff 100%);
-}
-
 @keyframes aiTileShift {
   0% {
     transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1);
@@ -1162,10 +1106,6 @@ html[data-theme="light"] .ai-play-tile-bg {
   -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 35%, transparent 100%);
   opacity: 0.72;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-}
-
-html[data-theme="light"] .ai-play-tile-dots {
-  background-image: radial-gradient(circle, rgba(15, 15, 20, 0.28) 1.25px, transparent 1.25px);
 }
 
 .project-card--ai-play:hover .ai-play-tile-dots {
@@ -1211,9 +1151,6 @@ html[data-theme="light"] .ai-play-tile-dots {
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.48) 0%, transparent 72%);
   transform: translate3d(-50%, 0, -30px) scale(1);
   filter: blur(6px);
-}
-html[data-theme="light"] .ai-obj--shadow {
-  background: radial-gradient(ellipse at center, rgba(80, 50, 120, 0.22) 0%, transparent 72%);
 }
 
 /* Outer 3D Orbital Gyroscope Ring */
@@ -1594,8 +1531,6 @@ html[data-theme="light"] .ai-obj--shadow {
 .about-socials-row .soc-yt:hover,
 .about-socials-row .soc-ig:hover { color: var(--black); }
 .about-socials-row .soc-ig:hover svg path { fill: currentColor; }
-html[data-theme="light"] .about-socials-row .soc { color: #737373; }
-html[data-theme="light"] .about-socials-row .soc:hover { color: #080808; }
 
 .about-bio {
   font-size: 13px;
@@ -1642,11 +1577,6 @@ html[data-theme="light"] .about-socials-row .soc:hover { color: #080808; }
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-}
-
-html[data-theme="light"] .career-msft-logo {
-  background: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 .career-company-meta {
@@ -1781,11 +1711,6 @@ html[data-theme="light"] .career-msft-logo {
   margin: 0;
   line-height: 1.5;
 }
-
-html[data-theme="light"] .about-name,
-html[data-theme="light"] .about-entry-title { color: #111; }
-html[data-theme="light"] .about-entry-sub,
-html[data-theme="light"] .about-role { color: #666; }
 
 @media (max-width: 900px) {
   .about-v2 { grid-template-columns: 1fr; }
@@ -2011,9 +1936,6 @@ html[data-theme="light"] .about-role { color: #666; }
   color: var(--white) !important;
 }
 .contact-detail-sep { color: var(--gray-400); font-weight: 400; }
-html[data-theme="light"] .contact-detail { color: var(--black); }
-html[data-theme="light"] .contact-detail:hover { color: var(--black); }
-html[data-theme="light"] .contact-detail-sep { color: var(--gray-400); }
 
 /* =============================================
    FOOTER
@@ -2475,14 +2397,6 @@ html[data-theme="light"] .contact-detail-sep { color: var(--gray-400); }
   margin-top: 12px !important;
 }
 
-html[data-theme="light"] .proj-content-type h3 {
-  color: var(--gray-900);
-}
-
-html[data-theme="light"] .proj-content-type p {
-  color: var(--gray-600);
-}
-
 @media (max-width: 768px) {
   .proj-content-types { grid-template-columns: 1fr; }
 }
@@ -2519,8 +2433,8 @@ html[data-theme="light"] .proj-content-type p {
 
 .proj-slide {
   flex: 0 0 auto;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
+  border-radius: 0;
+  overflow: visible;
 }
 
 .proj-slide img {
@@ -2532,8 +2446,6 @@ html[data-theme="light"] .proj-content-type p {
 /* Override generic img rule — theme classes must win inside slides */
 .proj-slide .theme-img-light { display: none; }
 .proj-slide .theme-img-dark  { display: block; }
-html[data-theme="light"] .proj-slide .theme-img-light { display: block; }
-html[data-theme="light"] .proj-slide .theme-img-dark  { display: none; }
 
 .proj-slideshow-fade-left,
 .proj-slideshow-fade-right {
@@ -2577,10 +2489,6 @@ html[data-theme="light"] .proj-slide .theme-img-dark  { display: none; }
   background: var(--black);
   width: 20px;
   border-radius: 100px;
-}
-
-html[data-theme="light"] .proj-slideshow-dot.active {
-  background: var(--gray-900);
 }
 
 .proj-slideshow-controls {
@@ -3028,8 +2936,8 @@ html[data-theme="light"] .proj-slideshow-dot.active {
 /* Image placeholder boxes */
 .proj-img-box {
   margin: clamp(32px, 5vw, 48px) 0;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
+  border-radius: 0;
+  overflow: visible;
 }
 
 .proj-img {
@@ -3045,7 +2953,14 @@ html[data-theme="light"] .proj-slideshow-dot.active {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gray-400);
-  margin: 0 0 16px 0;
+  margin: 0 0 18px 0;
+  line-height: 1.6;
+}
+
+img + .proj-img-caption,
+.proj-img + .proj-img-caption,
+.proj-img-box > figcaption.proj-img-caption {
+  margin: 20px 0 0 0;
 }
 
 .proj-img-ph {
@@ -3778,8 +3693,6 @@ html[data-theme="light"] .proj-slideshow-dot.active {
   overflow: hidden;
 }
 
-html[data-theme="light"] .rc-track { background: rgba(0,0,0,0.07); }
-
 .rc-fill {
   height: 100%;
   border-radius: 100px;
@@ -3897,8 +3810,6 @@ html[data-theme="light"] .rc-track { background: rgba(0,0,0,0.07); }
   padding: 24px;
   text-align: center;
 }
-
-html[data-theme="light"] .gc-compare-item { background: rgba(0,0,0,0.04); }
 
 .gc-compare-item--goal {
   background: var(--gray-200);
@@ -4183,11 +4094,11 @@ html[data-theme="light"] .gc-compare-item { background: rgba(0,0,0,0.04); }
 }
 .proj-subsection-label + .proj-img-box,
 .proj-subsection-label + .proj-video-wrap {
-  margin-top: 0;
+  margin-top: 16px;
 }
 .proj-subsection-desc + .proj-img-box,
 .proj-subsection-desc + .proj-video-wrap {
-  margin-top: 0;
+  margin-top: 20px;
 }
 
 /* ==========================================
@@ -4424,11 +4335,6 @@ html[data-theme="light"] .gc-compare-item { background: rgba(0,0,0,0.04); }
   .ep-grid { grid-template-columns: 1fr; }
 }
 
-/* Light mode — softer dark grey */
-html[data-theme="light"] .explore-bleed {
-  background: #1a1a1a;
-}
-
 /* ==========================================
    Project 1 Thumbnail  (tb1-*)
    ========================================== */
@@ -4566,10 +4472,6 @@ html[data-theme="light"] .explore-bleed {
   display: block;
 }
 
-html[data-theme="light"] .proj1-thumb {
-  background: #e8e8e8;
-}
-
 /* Hero image banner */
 .proj-banner--img-hero {
   display: flex;
@@ -4586,103 +4488,6 @@ html[data-theme="light"] .proj1-thumb {
   display: block;
   margin: 0;
   padding: 0;
-}
-html[data-theme="light"] .proj-banner {
-  background-image: radial-gradient(circle, rgba(0,0,0,0.10) 1px, transparent 1px);
-}
-
-/* =============================================
-   LIGHT MODE
-   ============================================= */
-html[data-theme="light"] {
-  --black: #0a0a0a;
-  --white: #ffffff;
-  --gray-100: #f5f5f5;
-  --gray-200: #e5e5e5;
-  --gray-300: #d4d4d4;
-  --gray-400: #737373;
-  --gray-600: #525252;
-  --gray-800: #171717;
-}
-
-html[data-theme="light"] body {
-  background-image: radial-gradient(circle, rgba(0,0,0,0.10) 1px, transparent 1px);
-}
-
-html[data-theme="light"] .nav.scrolled {
-  background: rgba(255, 255, 255, 0.92);
-}
-
-html[data-theme="light"] .back-nav {
-  background: rgba(255, 255, 255, 0.85);
-}
-
-html[data-theme="light"] .back-nav.scrolled {
-  background: rgba(255, 255, 255, 0.96);
-}
-
-/* Contact: unified editorial surface in light mode */
-html[data-theme="light"] .contact {
-  background: var(--white);
-  color: var(--black);
-}
-
-html[data-theme="light"] .contact .section-label {
-  color: var(--gray-400);
-}
-
-html[data-theme="light"] .contact-title {
-  color: var(--black);
-}
-
-html[data-theme="light"] .contact-sub {
-  color: var(--gray-600);
-}
-
-html[data-theme="light"] .contact .btn-primary {
-  background: var(--black);
-  color: var(--white);
-}
-
-html[data-theme="light"] .contact .btn-primary:hover {
-  background: var(--gray-800);
-  color: var(--white);
-}
-
-html[data-theme="light"] .contact-tag {
-  color: var(--gray-400);
-  background: transparent;
-  border-color: transparent;
-}
-
-/* ── Project page light mode fixes ── */
-/* These elements use hardcoded #ffffff in base CSS; override for light mode */
-html[data-theme="light"] .proj-section-label {
-  color: var(--gray-400);
-}
-
-html[data-theme="light"] .proj-section h2 {
-  color: var(--black);
-}
-
-html[data-theme="light"] .proj-section p {
-  color: var(--gray-800);
-}
-
-html[data-theme="light"] .proj-decision h3 {
-  color: var(--black);
-}
-
-html[data-theme="light"] .proj-decision p {
-  color: var(--gray-600);
-}
-
-html[data-theme="light"] .proj-list li {
-  color: var(--gray-800);
-}
-
-html[data-theme="light"] .proj-impact-label {
-  color: var(--gray-600);
 }
 
 /* ==========================================
@@ -4763,21 +4568,14 @@ video.lightbox-media {
 }
 
 /* ==========================================
-   Theme-aware images
+   Theme-aware images (dark mode only)
    ========================================== */
-/* Default = dark mode */
-.theme-img-light { display: none; }
+.theme-img-light { display: none !important; }
 .theme-img-dark  { display: block; }
-
-html[data-theme="light"] .theme-img-light { display: block; }
-html[data-theme="light"] .theme-img-dark  { display: none; }
 
 /* Response image backgrounds */
 .response-img {
   background: #141414;
-}
-html[data-theme="light"] .response-img {
-  background: #f5f5f5;
 }
 
 /* Shared navigation — the AI shimmer stops on the current page. */
@@ -4788,11 +4586,6 @@ html[data-theme="light"] .response-img {
   --cp-nav-ink: var(--black);
   --cp-nav-paper: var(--white);
   --cp-nav-hover: var(--gray-800);
-}
-html[data-theme="light"] {
-  --cp-play-accent: #b11f4b;
-  --cp-play-warm: #7c3aed;
-  --cp-play-gold: #d97706;
 }
 .nav-links a:focus-visible, .mobile-link:focus-visible { outline: 2px solid var(--cp-play-accent); outline-offset: 4px; }
 .nav .nav-links a[aria-current="page"], .mobile-menu .mobile-link[aria-current="page"] {

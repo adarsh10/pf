@@ -28,7 +28,7 @@
   const key = new URLSearchParams(location.search).get('project');
   if (!Object.hasOwn(projects, key)) return;
   const project = projects[key];
-  const url = `projects/${key}/index.html?clawpilotTheme=${document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'}`;
+  const url = `projects/${key}/index.html?clawpilotTheme=dark`;
   document.title = `${project.title} — AI play`;
   document.getElementById('app-title').textContent = project.title;
   document.getElementById('launch-title').textContent = project.headline;

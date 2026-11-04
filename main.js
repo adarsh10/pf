@@ -10,20 +10,8 @@
   });
 })();
 
-// ── Theme toggle ──────────────────────────────────────────────────
-const themeToggle = document.getElementById('themeToggle');
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
-    const next = current === 'light' ? 'dark' : 'light';
-
-    document.documentElement.classList.add('theme-switching');
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch { /* Storage is optional. */ }
-
-    setTimeout(() => document.documentElement.classList.remove('theme-switching'), 500);
-  });
-}
+// ── Dark mode enforced ────────────────────────────────────────────
+document.documentElement.setAttribute('data-theme', 'dark');
 
 // ── Nav scroll effect ─────────────────────────────────────────────
 const mainNav = document.querySelector('.nav');
@@ -440,15 +428,6 @@ if (document.getElementById('openStories')) {
       progress.className = 'scroll-progress';
       document.body.appendChild(progress);
 
-      let topSectionBadge = document.querySelector('.back-nav-section');
-      const backNavRight = document.querySelector('.back-nav-right');
-      if (!topSectionBadge && backNavRight) {
-        topSectionBadge = document.createElement('span');
-        topSectionBadge.className = 'back-nav-section';
-        topSectionBadge.setAttribute('aria-live', 'polite');
-        backNavRight.insertBefore(topSectionBadge, backNavRight.firstChild);
-      }
-
       const heroTitleEl = document.querySelector('.proj-hero-title');
       const backNavTitleEl = document.querySelector('.back-nav-title');
       const projectTitleText = heroTitleEl ? heroTitleEl.textContent.trim() : '';
@@ -463,9 +442,6 @@ if (document.getElementById('openStories')) {
           link.classList.toggle('is-active', isMatch);
           if (isMatch) {
             link.setAttribute('aria-current', 'location');
-            if (topSectionBadge) {
-              topSectionBadge.textContent = link.textContent.trim();
-            }
           } else {
             link.removeAttribute('aria-current');
           }
@@ -659,12 +635,11 @@ if (document.getElementById('openStories')) {
         ctx.clearRect(0, 0, cw, ch);
 
         if (pointer.energy > 0.008) {
-          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-          const baseColor = isLight ? [20, 20, 24] : [235, 235, 240];
+          const baseColor = [235, 235, 240];
 
           // Subtle, thin cursor-locked whisper glow
           const grad = ctx.createRadialGradient(pointer.sx, pointer.sy, 0, pointer.sx, pointer.sy, RADIUS * 0.9);
-          const glowAlpha = (isLight ? 0.022 : 0.032) * pointer.energy;
+          const glowAlpha = 0.032 * pointer.energy;
           grad.addColorStop(0, `rgba(156, 146, 186, ${glowAlpha.toFixed(4)})`);
           grad.addColorStop(0.55, `rgba(180, 140, 154, ${(glowAlpha * 0.4).toFixed(4)})`);
           grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
