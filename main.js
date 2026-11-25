@@ -2,12 +2,17 @@
 (function () {
   const loader = document.getElementById('page-loader');
   if (!loader) return;
-  const start = Date.now();
-  window.addEventListener('load', function () {
-    const elapsed = Date.now() - start;
-    const remaining = Math.max(0, 1000 - elapsed);
-    setTimeout(() => loader.classList.add('hidden'), remaining);
-  });
+  let done = false;
+  // Reveal as soon as fonts are ready instead of waiting on every image
+  const hide = () => {
+    if (done) return;
+    done = true;
+    loader.classList.add('hidden');
+    setTimeout(() => { loader.style.display = 'none'; }, 600);
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(hide);
+  window.addEventListener('load', hide);
+  setTimeout(hide, 1200);
 })();
 
 // ── Dark mode enforced ────────────────────────────────────────────
@@ -101,7 +106,7 @@ const STORY_DATA = [
     desc: 'Built Microsoft 365 mobile\'s first design system from scratch — components, tokens, and patterns adopted across every team.',
     gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
     accent: '#ffffff',
-    img: 'Images/stories/s1.png',
+    img: 'Images/stories/s1.webp',
   },
   {
     year: '2021', num: '02',
@@ -109,7 +114,7 @@ const STORY_DATA = [
     desc: 'Adapted mobile-first Office flows into a true multi-pane iPad workspace for millions of tablet users.',
     gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
     accent: '#ffffff',
-    img: 'Images/stories/s2.png',
+    img: 'Images/stories/s2.webp',
   },
   {
     year: '2021', num: '03',
@@ -117,7 +122,7 @@ const STORY_DATA = [
     desc: 'Designed a persistent, context-aware toolbar that surfaced the right actions at the right moment.',
     gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
     accent: '#ffffff',
-    img: 'Images/stories/s3.png',
+    img: 'Images/stories/s3.webp',
   },
   {
     year: '2022', num: '04',
@@ -125,7 +130,7 @@ const STORY_DATA = [
     desc: 'Brought lightweight Lottie motion to loading, onboarding, and empty states across M365 mobile.',
     gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
     accent: '#ffffff',
-    img: 'Images/stories/s4.png',
+    img: 'Images/stories/s4.webp',
   },
   {
     year: '2023', num: '05',
@@ -133,7 +138,7 @@ const STORY_DATA = [
     desc: 'Redesigned the first screen millions see every morning into an AI-ready, personalized workspace.',
     gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
     accent: '#ffffff',
-    img: 'Images/stories/s5.png',
+    img: 'Images/stories/s5.webp',
   },
   {
     year: '2022–24', num: '06',
@@ -141,7 +146,7 @@ const STORY_DATA = [
     desc: 'Guided hundreds of millions of users seamlessly from Office → Microsoft 365 → M365 Copilot.',
     gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
     accent: '#ffffff',
-    img: 'Images/stories/s6.png',
+    img: 'Images/stories/s6.webp',
   },
 ];
 
@@ -171,7 +176,7 @@ class StoryViewer {
 
     this.slideArea.innerHTML = this.data.map((s, i) =>
       `<div class="sv-slide${i === 0 ? ' is-active' : ''}" data-idx="${i}" style="background:${s.gradient}">
-        ${s.img ? `<img class="sv-slide-img" src="${s.img}" alt="" loading="lazy">` : ''}
+        ${s.img ? `<img class="sv-slide-img" data-src="${s.img}" alt="" decoding="async">` : ''}
         <div class="sv-slide-inner">
           <div class="sv-slide-num">
             <span class="sv-dot" style="background:${s.accent}"></span>
@@ -188,6 +193,11 @@ class StoryViewer {
   }
 
   open(startIdx = 0) {
+    // Story images load only once the viewer is actually opened
+    this.slideArea.querySelectorAll('img[data-src]').forEach(img => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
     this.el.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     this.goTo(startIdx);
@@ -198,7 +208,7 @@ class StoryViewer {
     this.el.classList.remove('is-open');
     document.body.style.overflow = '';
     this.elapsed = 0;
-    this.fills.forEach(f => { f.style.width = '0%'; });
+    this.fills.forEach(f => { f.style.transform = 'scaleX(0)'; });
   }
 
   goTo(idx) {
@@ -210,7 +220,7 @@ class StoryViewer {
 
     this.fills.forEach((f, i) => {
       f.style.transition = 'none';
-      f.style.width = i < this.current ? '100%' : '0%';
+      f.style.transform = i < this.current ? 'scaleX(1)' : 'scaleX(0)';
     });
 
     requestAnimationFrame(() => { this._startProgress(); });
@@ -222,7 +232,7 @@ class StoryViewer {
 
     const tick = (now) => {
       const t = Math.min((now - this.startTime) / this.duration, 1);
-      fill.style.width = (t * 100) + '%';
+      fill.style.transform = `scaleX(${t.toFixed(4)})`;
       if (t < 1) {
         this.raf = requestAnimationFrame(tick);
       } else {
@@ -453,7 +463,7 @@ if (document.getElementById('openStories')) {
       const onScroll = () => {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-        progress.style.width = `${pct}%`;
+        progress.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
 
         if (heroTitleEl && backNavTitleEl) {
           const titleRect = heroTitleEl.getBoundingClientRect();
@@ -503,9 +513,14 @@ if (document.getElementById('openStories')) {
         });
       });
 
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      window.addEventListener('hashchange', onScroll, { passive: true });
+      let scrollFrame = 0;
+      const queueScroll = () => {
+        if (scrollFrame) return;
+        scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; onScroll(); });
+      };
+      window.addEventListener('scroll', queueScroll, { passive: true });
+      window.addEventListener('resize', queueScroll, { passive: true });
+      window.addEventListener('hashchange', queueScroll, { passive: true });
       onScroll();
     }
 
@@ -542,24 +557,48 @@ if (document.getElementById('openStories')) {
         });
       });
 
-      heroHeadline.addEventListener('mousemove', (e) => {
-        words.forEach((w) => {
-          const wRect = w.getBoundingClientRect();
-          const cx = wRect.left + wRect.width / 2;
-          const cy = wRect.top + wRect.height / 2;
-          const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+      // Resting word centres are cached relative to the headline, so pointer moves never force layout
+      let wordCentres = null;
+      let wordFrame = 0;
+      let lastPointer = null;
+      const measureWords = (base) => {
+        wordCentres = words.map((w) => {
+          const r = w.getBoundingClientRect();
+          return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2 };
+        });
+      };
+      const applyMagnet = () => {
+        wordFrame = 0;
+        if (!lastPointer) return;
+        const base = heroHeadline.getBoundingClientRect();
+        if (!wordCentres) measureWords(base);
+        const px = lastPointer.x - base.left;
+        const py = lastPointer.y - base.top;
+        words.forEach((w, i) => {
+          const c = wordCentres[i];
+          const dist = Math.hypot(px - c.x, py - c.y);
           if (dist < 150) {
             const pull = (1 - dist / 150);
-            const dx = ((e.clientX - cx) / 150) * 3.5 * pull;
+            const dx = ((px - c.x) / 150) * 3.5 * pull;
             const dy = -pull * 4.5;
             w.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
-          } else {
+          } else if (w.style.transform) {
             w.style.transform = '';
           }
         });
-      });
+      };
+      window.addEventListener('resize', () => { wordCentres = null; }, { passive: true });
+
+      heroHeadline.addEventListener('mousemove', (e) => {
+        lastPointer = { x: e.clientX, y: e.clientY };
+        if (!wordFrame) wordFrame = requestAnimationFrame(applyMagnet);
+      }, { passive: true });
 
       heroHeadline.addEventListener('mouseleave', () => {
+        cancelAnimationFrame(wordFrame);
+        wordFrame = 0;
+        lastPointer = null;
+        wordCentres = null;
         words.forEach((w) => { w.style.transform = ''; });
       });
     }
@@ -601,8 +640,16 @@ if (document.getElementById('openStories')) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
+      // The loop only runs while the pointer is in the hero or the glow is fading out,
+      // and each frame clears just the patch it drew last time.
+      let dotsFrame = 0;
+      let dirty = null;
+      const queueDots = () => {
+        if (!dotsFrame) dotsFrame = requestAnimationFrame(drawBgDots);
+      };
+
       resizeBgDots();
-      window.addEventListener('resize', resizeBgDots, { passive: true });
+      window.addEventListener('resize', () => { dirty = null; resizeBgDots(); queueDots(); }, { passive: true });
 
       const onHeroMove = (e) => {
         const rect = heroSection.getBoundingClientRect();
@@ -619,6 +666,7 @@ if (document.getElementById('openStories')) {
         pointer.x = lx;
         pointer.y = ly;
         pointer.active = true;
+        queueDots();
       };
 
       heroSection.addEventListener('mousemove', onHeroMove, { passive: true });
@@ -626,15 +674,21 @@ if (document.getElementById('openStories')) {
         pointer.active = false;
       }, { passive: true });
 
-      const drawBgDots = (now) => {
+      function drawBgDots(now) {
+        dotsFrame = 0;
         const t = now * 0.0018;
         pointer.energy += ((pointer.active ? 1 : 0) - pointer.energy) * 0.14;
         pointer.sx += (pointer.x - pointer.sx) * 0.36;
         pointer.sy += (pointer.y - pointer.sy) * 0.36;
 
-        ctx.clearRect(0, 0, cw, ch);
+        if (dirty) {
+          ctx.clearRect(dirty[0], dirty[1], dirty[2], dirty[3]);
+          dirty = null;
+        }
 
         if (pointer.energy > 0.008) {
+          const pad = RADIUS + 10;
+          dirty = [pointer.sx - pad, pointer.sy - pad, pad * 2, pad * 2];
           const baseColor = [235, 235, 240];
 
           // Subtle, thin cursor-locked whisper glow
@@ -691,32 +745,51 @@ if (document.getElementById('openStories')) {
           }
         }
 
-        requestAnimationFrame(drawBgDots);
-      };
-
-      requestAnimationFrame(drawBgDots);
+        if (pointer.active || pointer.energy > 0.008) queueDots();
+      }
     }
 
     // 5. Gentle pointer parallax on the AI Play tile's 3D render (.project-card--ai-play)
     const aiPlayCard = document.querySelector('.project-card--ai-play');
-    if (aiPlayCard) {
+    const aiStage = aiPlayCard && aiPlayCard.querySelector('.ai-play-3d-stage');
+    if (aiPlayCard && aiStage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       let aiFrame = 0;
+      let aiRect = null;
+      const target = { x: 0, y: 0 };
+      const cur = { x: 0, y: 0 };
+      const stepAi = () => {
+        cur.x += (target.x - cur.x) * 0.12;
+        cur.y += (target.y - cur.y) * 0.12;
+        const settled = Math.abs(target.x - cur.x) < 0.001 && Math.abs(target.y - cur.y) < 0.001;
+        if (settled) { cur.x = target.x; cur.y = target.y; }
+        aiStage.style.transform = `translate3d(${(cur.x * -18).toFixed(2)}px, ${(cur.y * -14).toFixed(2)}px, 0)`;
+        aiFrame = settled ? 0 : requestAnimationFrame(stepAi);
+      };
+      const queueAi = () => { if (!aiFrame) aiFrame = requestAnimationFrame(stepAi); };
+      aiPlayCard.addEventListener('mouseenter', () => { aiRect = aiPlayCard.getBoundingClientRect(); }, { passive: true });
       aiPlayCard.addEventListener('mousemove', (e) => {
-        if (aiFrame) return;
-        aiFrame = requestAnimationFrame(() => {
-          aiFrame = 0;
-          const rect = aiPlayCard.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          aiPlayCard.style.setProperty('--ai-px', ((e.clientX - rect.left) / rect.width - 0.5).toFixed(3));
-          aiPlayCard.style.setProperty('--ai-py', ((e.clientY - rect.top) / rect.height - 0.5).toFixed(3));
-        });
-      });
+        if (!aiRect) aiRect = aiPlayCard.getBoundingClientRect();
+        if (!aiRect.width || !aiRect.height) return;
+        target.x = (e.clientX - aiRect.left) / aiRect.width - 0.5;
+        target.y = (e.clientY - aiRect.top) / aiRect.height - 0.5;
+        queueAi();
+      }, { passive: true });
       aiPlayCard.addEventListener('mouseleave', () => {
-        cancelAnimationFrame(aiFrame);
-        aiFrame = 0;
-        aiPlayCard.style.removeProperty('--ai-px');
-        aiPlayCard.style.removeProperty('--ai-py');
-      });
+        aiRect = null;
+        target.x = 0;
+        target.y = 0;
+        queueAi();
+      }, { passive: true });
+      window.addEventListener('scroll', () => { aiRect = null; }, { passive: true });
+    }
+
+    // Decorative loops (gradient headline, banner orbs, AI tile light) pause while off screen
+    if ('IntersectionObserver' in window) {
+      const loopHosts = document.querySelectorAll('.hero, .msft-banner, .project-card--ai-play');
+      const loopObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting));
+      }, { rootMargin: '0px' });
+      loopHosts.forEach((el) => loopObserver.observe(el));
     }
 
     // 6. Clickable Project Image Preview & Zoom Lightbox (.project-page)

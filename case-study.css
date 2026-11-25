@@ -97,11 +97,13 @@
   position: fixed;
   top: 0; left: 0;
   height: 2px;
-  width: 0%;
+  width: 100%;
   background: var(--text);
   z-index: 200;
   pointer-events: none;
-  transition: width 0.08s linear;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
 }
 
 .case-skip {

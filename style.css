@@ -27,6 +27,9 @@
   --bloom-violet-color: url('Images/bloom/bloom-violet-color.jpg');
   --bloom-emerald-color: url('Images/bloom/bloom-emerald-color.jpg');
   --bloom-amber-color: url('Images/bloom/bloom-amber-color.jpg');
+  --bloom-violet-card: url('Images/bloom/bloom-violet-card.jpg');
+  --bloom-emerald-card: url('Images/bloom/bloom-emerald-card.jpg');
+  --bloom-amber-card: url('Images/bloom/bloom-amber-card.jpg');
   --bloom-surface: var(--bloom-violet);
   /* Pre-blurred 128px washes: replace costly filter: blur() on large ambient layers */
   --wash-violet: url('Images/bloom/wash-violet.jpg');
@@ -289,9 +292,7 @@ button { font: inherit; }
   position: fixed;
   top: var(--nav-height);
   left: 0; right: 0;
-  background: rgba(7, 7, 10, 0.94);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: rgba(7, 7, 10, 0.97);
   border-bottom: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -550,6 +551,7 @@ button { font: inherit; }
 
 /* The only coloured text on the site: the hero's "AI experiences." and the nav's "AI play" */
 .gradient-text {
+  display: inline-block;
   font-style: normal;
   font-weight: 400;
   padding: 0 0.06em;
@@ -561,6 +563,8 @@ button { font: inherit; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: aiWordShift 6s ease-in-out infinite alternate;
+  /* Own layer: the shifting fill repaints only these glyphs, not the hero behind them */
+  will-change: transform;
 }
 .gradient-text::selection { -webkit-text-fill-color: #ffffff; }
 @keyframes aiWordShift {
@@ -594,85 +598,75 @@ button { font: inherit; }
 
 .project-card {
   --card-accent: var(--bloom-tint);
+  --card-scrim: rgba(13, 13, 17, 0.78);
   position: relative;
-  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.4s var(--ease);
+  will-change: transform;
 }
-.project-card::before {
+/* Lifting the outer card (not the clipping link) keeps the hover off the raster
+   path; this strip fills the gap it leaves so the pointer never slips off. */
+.project-card::after {
   content: '';
   position: absolute;
-  inset: 12% 8% -6%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--card-accent) 45%, transparent), transparent);
-  opacity: 0;
-  transition: opacity 0.7s var(--ease);
-  pointer-events: none;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 8px;
 }
-.project-card:hover::before,
-.project-card:focus-within::before { opacity: 0.55; }
-
-@property --card-surface {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #0e0e12;
-}
+.project-card:hover,
+.project-card:focus-within { transform: translate3d(0, -6px, 0); }
+/* Hover is compositor-only and flat: mono bloom (painted once) -> colour bloom
+   (opacity) -> mockups (transform) -> static scrim -> text. No masks, filters
+   or blurs change while the pointer moves. */
 .project-card-link {
-  --card-surface: #0e0e12;
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
   height: 100%;
-  padding: 0 0 20px;
   border-radius: 28px;
   overflow: hidden;
   isolation: isolate;
-  background: var(--card-surface);
-  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), --card-surface 0.7s ease;
+  background-color: #0e0e12;
+  background-image: var(--card-bloom-mono, none);
+  background-size: cover;
+  background-position: center top;
 }
-.project-card:hover .project-card-link,
-.project-card-link:focus-visible {
-  --card-surface: color-mix(in srgb, var(--card-accent) 16%, #0e0e12);
-  transform: translateY(-6px);
-  box-shadow: 0 40px 80px -44px rgba(0, 0, 0, 0.9);
+.project-card-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: color-mix(in srgb, var(--card-accent) 22%, #0e0e12);
+  background-image: var(--card-bloom, none);
+  background-size: cover;
+  background-position: center top;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: opacity;
+  pointer-events: none;
 }
+.project-card:hover .project-card-link::before,
+.project-card-link:focus-visible::before { opacity: 1; }
 .project-card-link:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 4px;
 }
 
-/* Bloom surface — the image runs edge to edge and fades into the card, no frames */
 .project-image {
   position: relative;
+  z-index: 1;
   aspect-ratio: 10 / 7;
-  border-radius: 28px 28px 0 0;
   overflow: hidden;
-  isolation: isolate;
-  background-color: #0c0c10;
 }
-.project-image::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: var(--card-bloom, var(--bloom-surface));
-  background-size: cover;
-  background-position: center;
-  transform: scale(1.02);
-  filter: grayscale(1) contrast(1.12) brightness(0.96);
-  transition: transform 1.4s var(--ease), filter 0.8s ease;
-}
+/* Static scrim melts the mockups into the card and carries on under the title */
 .project-image::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 4;
-  background: linear-gradient(180deg, transparent 62%, var(--card-surface) 100%);
+  z-index: 3;
+  background: linear-gradient(180deg, transparent 50%, var(--card-scrim) 100%);
   pointer-events: none;
-}
-.project-card:hover .project-image::before,
-.project-card-link:focus-visible .project-image::before {
-  transform: scale(1.09) rotate(0.6deg);
-  filter: grayscale(0) contrast(1) brightness(1.06);
 }
 
 .project-image-inner {
@@ -680,7 +674,12 @@ button { font: inherit; }
   z-index: 1;
   width: 100%;
   height: 100%;
-  transition: transform 0.8s var(--ease);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.45s var(--ease);
+  will-change: transform;
+  /* Mask lives on this single static layer, so moving it never re-rasters */
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 58%, transparent 96%);
 }
 .proj1-thumb-img {
   width: 100%;
@@ -689,16 +688,22 @@ button { font: inherit; }
   object-position: center;
   filter: drop-shadow(0 24px 40px rgba(10, 4, 20, 0.45));
 }
-.project-card:hover .project-image-inner { transform: translateY(-6px) scale(1.035); }
+.project-card:hover .project-image-inner { transform: translate3d(0, -6px, 0) scale(1.03); }
 
 .project-info {
+  position: relative;
+  z-index: 1;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 18px 0 24px;
+  padding: 16px 18px 18px 24px;
+  background: var(--card-scrim);
 }
-.project-info::after {
+/* Arrow: a resting glyph plus a pre-painted inverted twin that fades in, so hover never repaints */
+.project-info::after,
+.project-info::before {
   content: '↗';
   flex: none;
   display: grid;
@@ -706,18 +711,32 @@ button { font: inherit; }
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.07);
   font-family: var(--font-sans);
   font-size: 16px;
-  color: var(--text);
-  transition: background-color 0.3s ease, color 0.3s ease, transform 0.5s var(--ease);
+  transition: transform 0.4s var(--ease), opacity 0.25s ease;
+  will-change: transform;
 }
-.project-card:hover .project-info::after,
-.project-card-link:focus-visible .project-info::after {
+.project-info::after {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+.project-info::before {
+  position: absolute;
+  right: 18px;
+  top: calc(50% - 1px);
+  margin-top: -21px;
+  z-index: 1;
   background-color: var(--text);
   color: var(--bg);
-  transform: rotate(45deg);
+  opacity: 0;
+  will-change: transform, opacity;
 }
+.project-card:hover .project-info::after,
+.project-card-link:focus-visible .project-info::after,
+.project-card:hover .project-info::before,
+.project-card-link:focus-visible .project-info::before { transform: rotate(45deg); }
+.project-card:hover .project-info::before,
+.project-card-link:focus-visible .project-info::before { opacity: 1; }
 .project-name {
   font-family: var(--font-serif);
   font-size: clamp(24px, 2.2vw, 30px);
@@ -732,45 +751,35 @@ button { font: inherit; }
   color: var(--text);
 }
 
-/* AI play tile — a chrome 3D render with a slow drifting light over it */
-.ai-play-tile { background-color: #050507; }
+/* AI play tile — a chrome 3D render; the iridescent pass is pre-baked and crossfades in */
+.ai-play-tile { background: none; }
 .ai-play-tile::before { content: none; }
 .ai-play-3d-stage {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  will-change: transform;
 }
-.ai-play-render {
+.ai-play-render,
+.ai-play-render-color {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  transform: translate3d(calc(var(--ai-px, 0) * -18px), calc(var(--ai-py, 0) * -14px), 0) scale(1.04);
-  transition: transform 0.9s var(--ease), filter 0.6s ease;
+  transform: scale(1.04);
+  transition: transform 0.5s var(--ease), opacity 0.35s ease;
+  will-change: transform;
 }
+.ai-play-render-color { opacity: 0; will-change: transform, opacity; }
 .project-card--ai-play:hover .ai-play-render,
-.project-card--ai-play:focus-within .ai-play-render {
-  transform: translate3d(calc(var(--ai-px, 0) * -18px), calc(var(--ai-py, 0) * -14px), 0) scale(1.1);
-  filter: brightness(1.08);
-}
-.ai-play-3d-stage::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--grad-ai);
-  background-size: 300% 100%;
-  mix-blend-mode: color;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-.project-card--ai-play:hover .ai-play-3d-stage::after,
-.project-card--ai-play:focus-within .ai-play-3d-stage::after {
-  opacity: 0.85;
-  animation: aiWordShift 6s ease-in-out infinite alternate;
-}
+.project-card--ai-play:focus-within .ai-play-render,
+.project-card--ai-play:hover .ai-play-render-color,
+.project-card--ai-play:focus-within .ai-play-render-color { transform: scale(1.1); }
+.project-card--ai-play:hover .ai-play-render-color,
+.project-card--ai-play:focus-within .ai-play-render-color { opacity: 1; }
 .ai-play-tile-bg {
   position: absolute;
   inset: -25%;
@@ -780,6 +789,7 @@ button { font: inherit; }
     radial-gradient(circle at 70% 66%, rgba(255, 255, 255, 0.05), transparent 44%);
   animation: aiTileShift 12s ease-in-out infinite alternate;
   pointer-events: none;
+  will-change: transform;
 }
 @keyframes aiTileShift {
   0%   { transform: translate3d(-6%, -4%, 0) rotate(0deg); }
@@ -847,6 +857,7 @@ button { font: inherit; }
   border-radius: 100px;
   background: rgba(255, 255, 255, 0.04);
   margin-bottom: 26px;
+  position: relative;
 }
 .msft-banner-tag::before {
   content: '';
@@ -854,13 +865,26 @@ button { font: inherit; }
   height: 7px;
   border-radius: 50%;
   background: var(--text);
-  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+}
+/* Pulse ring animates transform + opacity only, so it never repaints */
+.msft-banner-tag::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
   animation: recPulse 2s ease-out infinite;
+  pointer-events: none;
 }
 @keyframes recPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); }
-  70%  { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+  0%   { transform: scale(1); opacity: 0.6; }
+  70%  { transform: scale(3.3); opacity: 0; }
+  100% { transform: scale(3.3); opacity: 0; }
 }
 .msft-banner-title {
   font-family: var(--font-serif);
@@ -942,12 +966,12 @@ button { font: inherit; }
   transition: transform 0.6s var(--ease), box-shadow 0.4s ease;
 }
 .msft-sc--3 {
-  background-image: url('Images/stories/s3.png');
+  background-image: url('Images/stories/s3.webp');
   transform: translateX(-52px) rotate(-12deg) scale(0.9);
   filter: brightness(0.7);
 }
 .msft-sc--2 {
-  background-image: url('Images/stories/s2.png');
+  background-image: url('Images/stories/s2.webp');
   transform: translateX(52px) rotate(10deg) scale(0.92);
   filter: brightness(0.8);
 }
@@ -972,9 +996,7 @@ button { font: inherit; }
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(4, 4, 6, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(4, 4, 6, 0.95);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1009,7 +1031,7 @@ button { font: inherit; }
   border-radius: 2px;
   overflow: hidden;
 }
-.sv-fill { height: 100%; width: 0%; background: #ffffff; border-radius: 2px; }
+.sv-fill { height: 100%; width: 100%; background: #ffffff; border-radius: 2px; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
 .sv-top-bar {
   position: absolute;
   top: 32px; left: 0; right: 0;
@@ -1543,6 +1565,7 @@ button { font: inherit; }
 }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .nav-ai-label {
+    display: inline-block;
     background: var(--grad-ai);
     background-size: 300% 100%;
     background-position: 0% 50%;
@@ -1550,6 +1573,7 @@ button { font: inherit; }
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: nav-ai-shimmer 4.8s ease-in-out infinite alternate;
+    will-change: transform;
   }
   .mobile-menu .nav-ai-label { animation: none; }
   .mobile-menu.open .nav-ai-label { animation: nav-ai-shimmer 4.8s ease-in-out infinite alternate; }
@@ -1603,17 +1627,26 @@ button { font: inherit; }
   .about-left { grid-template-columns: 104px minmax(0, 1fr); }
   .about-name { font-size: 24px; }
   .about-group { padding: 22px 20px; border-radius: 24px; }
-  .project-card-link { border-radius: 24px; padding: 0 0 16px; }
-  .project-image { border-radius: 24px 24px 0 0; }
-  .project-info::after { width: 36px; height: 36px; font-size: 14px; }
+  .project-card-link { border-radius: 24px; }
+  .project-info { padding: 14px 16px 16px 20px; }
+  .project-info::after,
+  .project-info::before { width: 36px; height: 36px; font-size: 14px; }
+  .project-info::before { right: 16px; margin-top: -18px; }
 }
+
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen::before,
+.is-offscreen::after,
+.is-offscreen *::before,
+.is-offscreen *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .msft-orb,
-  .msft-banner-tag::before,
+  .msft-banner-tag::after,
   .gradient-text,
-  .project-card--ai-play .ai-play-3d-stage::after { animation: none; }
+  .ai-play-tile-bg { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .nav-ai-label { animation: none !important; background: none; -webkit-text-fill-color: currentColor; }
 }

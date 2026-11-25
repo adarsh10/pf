@@ -90,7 +90,9 @@
   background: var(--bg-raised);
   cursor: pointer;
   isolation: isolate;
-  transition: transform 0.5s var(--ease), border-color 0.3s ease, box-shadow 0.5s var(--ease);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.4s var(--ease);
+  will-change: transform;
 }
 /* Video entries without a poster have nothing to show in the grid */
 .click-item--video:not(:has(img, video)) { display: none; }
@@ -99,14 +101,8 @@
   width: 100%;
   height: auto;
   object-fit: cover;
-  transition: transform 0.8s var(--ease), filter 0.5s ease;
 }
-.click-item:hover {
-  transform: translateY(-3px);
-  border-color: var(--line-strong);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
-}
-.click-item:hover img { transform: scale(1.04); }
+.click-item:hover { transform: translate3d(0, -3px, 0); }
 .click-item[role="button"]:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 3px;
@@ -141,10 +137,8 @@
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  background: rgba(7, 7, 10, 0.4);
+  background: rgba(7, 7, 10, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transform: translate(-50%, -50%);
   transition: background-color 0.25s ease, transform 0.35s var(--ease), color 0.25s ease;
 }
@@ -154,7 +148,8 @@
   color: #07070a;
   transform: translate(-50%, -50%) scale(1.08);
 }
-.click-item--youtube::after {
+.click-item--youtube::after,
+.click-item--video::after {
   content: 'Film';
   position: absolute;
   top: 12px;
@@ -168,10 +163,8 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ffffff;
-  background: rgba(7, 7, 10, 0.5);
+  background: rgba(7, 7, 10, 0.68);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 .click-duration {
   position: absolute;
@@ -213,7 +206,8 @@
   padding: 18px;
   background: linear-gradient(180deg, transparent 45%, rgba(5, 5, 8, 0.85));
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
   pointer-events: none;
 }
 .click-item:hover .click-hover,
@@ -254,9 +248,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(5, 5, 8, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(5, 5, 8, 0.96);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
