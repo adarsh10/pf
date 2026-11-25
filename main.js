@@ -749,40 +749,6 @@ if (document.getElementById('openStories')) {
       }
     }
 
-    // 5. Gentle pointer parallax on the AI Play tile's 3D render (.project-card--ai-play)
-    const aiPlayCard = document.querySelector('.project-card--ai-play');
-    const aiStage = aiPlayCard && aiPlayCard.querySelector('.ai-play-3d-stage');
-    if (aiPlayCard && aiStage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let aiFrame = 0;
-      let aiRect = null;
-      const target = { x: 0, y: 0 };
-      const cur = { x: 0, y: 0 };
-      const stepAi = () => {
-        cur.x += (target.x - cur.x) * 0.12;
-        cur.y += (target.y - cur.y) * 0.12;
-        const settled = Math.abs(target.x - cur.x) < 0.001 && Math.abs(target.y - cur.y) < 0.001;
-        if (settled) { cur.x = target.x; cur.y = target.y; }
-        aiStage.style.transform = `translate3d(${(cur.x * -18).toFixed(2)}px, ${(cur.y * -14).toFixed(2)}px, 0)`;
-        aiFrame = settled ? 0 : requestAnimationFrame(stepAi);
-      };
-      const queueAi = () => { if (!aiFrame) aiFrame = requestAnimationFrame(stepAi); };
-      aiPlayCard.addEventListener('mouseenter', () => { aiRect = aiPlayCard.getBoundingClientRect(); }, { passive: true });
-      aiPlayCard.addEventListener('mousemove', (e) => {
-        if (!aiRect) aiRect = aiPlayCard.getBoundingClientRect();
-        if (!aiRect.width || !aiRect.height) return;
-        target.x = (e.clientX - aiRect.left) / aiRect.width - 0.5;
-        target.y = (e.clientY - aiRect.top) / aiRect.height - 0.5;
-        queueAi();
-      }, { passive: true });
-      aiPlayCard.addEventListener('mouseleave', () => {
-        aiRect = null;
-        target.x = 0;
-        target.y = 0;
-        queueAi();
-      }, { passive: true });
-      window.addEventListener('scroll', () => { aiRect = null; }, { passive: true });
-    }
-
     // Decorative loops (gradient headline, banner orbs, AI tile light) pause while off screen
     if ('IntersectionObserver' in window) {
       const loopHosts = document.querySelectorAll('.hero, .msft-banner, .project-card--ai-play');
