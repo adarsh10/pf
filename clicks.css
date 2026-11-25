@@ -1,283 +1,267 @@
-/* =============================================
-   MY CLICKS PAGE — Masonry Gallery
-   ============================================= */
+/* =============================================================
+   Clicks — photography & film masonry (clicks.html)
+   ============================================================= */
 
 .clicks-hero {
-  padding-top: calc(var(--nav-height) + clamp(48px, 7vw, 80px));
-  padding-bottom: clamp(40px, 5vw, 60px);
+  position: relative;
+  isolation: isolate;
   max-width: var(--container);
   margin: 0 auto;
-  padding-left: clamp(20px, 5vw, 60px);
-  padding-right: clamp(20px, 5vw, 60px);
+  padding: calc(var(--nav-height) + clamp(48px, 7vw, 96px)) var(--gutter) clamp(40px, 5vw, 64px);
 }
-
-.clicks-hero-inner {
-  max-width: 640px;
+.clicks-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
+  width: min(760px, 80vw);
+  height: 560px;
+  background: var(--wash-amber) center / cover no-repeat;
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  pointer-events: none;
 }
-
+.clicks-hero-inner { max-width: 760px; }
 .clicks-title {
   font-family: var(--font-serif);
-  font-size: clamp(48px, 7vw, 88px);
+  font-size: clamp(48px, 7vw, 96px);
   font-weight: 400;
-  line-height: 1.0;
-  letter-spacing: -0.03em;
-  color: var(--black);
-  margin-top: 16px;
-  margin-bottom: 20px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 8px 0 24px;
 }
-
 .clicks-sub {
-  font-size: clamp(16px, 1.5vw, 18px);
-  color: var(--gray-600);
-  line-height: 1.7;
-  max-width: 48ch;
+  font-size: clamp(17px, 1.6vw, 21px);
+  color: var(--text-2);
+  line-height: 1.6;
+  max-width: 46ch;
 }
 
 /* ---- Section ---- */
-.clicks-section {
-  padding-bottom: var(--section-padding);
-}
-
+.clicks-section { padding-bottom: var(--section-padding); }
 .clicks-inner {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 clamp(20px, 5vw, 60px);
+  padding: 0 var(--gutter);
 }
 
 /* ---- Filter ---- */
 .clicks-filter {
-  display: flex;
-  gap: 8px;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
   margin-bottom: clamp(32px, 4vw, 48px);
   flex-wrap: wrap;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
 }
-
 .cf-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 20px;
+  padding: 9px 20px;
   border-radius: 100px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
   border: none;
-  background: var(--gray-100);
-  color: var(--gray-400);
-  transition: all 0.2s;
-  letter-spacing: 0.01em;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-
-.cf-btn:hover {
-  background: var(--gray-200);
-  color: var(--black);
-}
-
-.cf-btn--active {
-  background: var(--black);
-  color: var(--white);
-}
+.cf-btn:hover { background: var(--surface-2); color: var(--text); }
+.cf-btn--active,
+.cf-btn--active:hover { background: var(--text); color: var(--bg); }
 
 /* ---- Masonry grid (CSS columns) ---- */
-.clicks-grid {
-  column-count: 3;
-  column-gap: 10px;
-}
-
+.clicks-grid { column-count: 3; column-gap: 14px; }
 .click-item {
-  break-inside: avoid;
-  margin-bottom: 10px;
-  overflow: hidden;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
   position: relative;
+  break-inside: avoid;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 0.5s var(--ease), border-color 0.3s ease, box-shadow 0.5s var(--ease);
 }
-
-.click-item:hover { transform: scale(0.985); }
-
+/* Video entries without a poster have nothing to show in the grid */
+.click-item--video:not(:has(img, video)) { display: none; }
 .click-item img {
   display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
+  transition: transform 0.8s var(--ease), filter 0.5s ease;
+}
+.click-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.click-item:hover img { transform: scale(1.04); }
+.click-item[role="button"]:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
-/* Aspect ratio variants for masonry height variation */
+/* Legacy placeholder thumbs */
 .click-thumb {
+  position: relative;
   width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: flex-start;
   padding: 16px;
-  position: relative;
-  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  transition: transform 0.5s var(--ease);
 }
-
-.click-thumb--portrait { aspect-ratio: 3 / 4; }
+.click-thumb--portrait  { aspect-ratio: 3 / 4; }
 .click-thumb--landscape { aspect-ratio: 4 / 3; }
-.click-thumb--square { aspect-ratio: 1 / 1; }
-
+.click-thumb--square    { aspect-ratio: 1 / 1; }
 .click-item:hover .click-thumb { transform: scale(1.03); }
+.click-ph-label { font-size: 11px; font-weight: 500; color: rgba(255, 255, 255, 0.35); letter-spacing: 0.04em; }
 
-.click-ph-label {
-  font-size: 11px;
-  font-weight: 500;
-  color: rgba(255,255,255,0.35);
-  font-family: var(--font-sans);
-  letter-spacing: 0.04em;
-}
-
-/* Video overlay */
-.click-thumb--video::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.2);
-}
-
+/* Play button */
 .click-play-btn {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  width: 52px;
-  height: 52px;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.15);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  transition: background 0.2s, transform 0.2s;
-  z-index: 1;
+  color: #ffffff;
+  background: rgba(7, 7, 10, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.25s ease, transform 0.35s var(--ease), color 0.25s ease;
 }
-
+.click-play-btn svg { margin-left: 2px; }
 .click-item:hover .click-play-btn {
-  background: rgba(255,255,255,0.25);
-  transform: translate(-50%, -50%) scale(1.1);
+  background: #ffffff;
+  color: #07070a;
+  transform: translate(-50%, -50%) scale(1.08);
 }
-
+.click-item--youtube::after {
+  content: 'Film';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(7, 7, 10, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
 .click-duration {
   position: absolute;
-  bottom: 16px;
-  right: 16px;
-  font-size: 11px;
-  font-weight: 700;
-  font-family: var(--font-sans);
-  color: rgba(255,255,255,0.7);
-  background: rgba(0,0,0,0.4);
-  padding: 3px 8px;
+  bottom: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 3px 9px;
   border-radius: 100px;
-  z-index: 1;
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.45);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .clicks-grid {
-    column-count: 2;
-  }
-}
-
-@media (max-width: 560px) {
-  .clicks-grid {
-    column-count: 1;
-  }
-}
-
-/* ---- Video thumbnails ---- */
-.click-video-thumb {
-  position: relative;
-  overflow: hidden;
-  border-radius: 4px;
-}
-
-.click-video-thumb video {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  pointer-events: none;
-}
-
+/* Video thumbnails */
+.click-video-thumb { position: relative; overflow: hidden; }
+.click-video-thumb video { display: block; width: 100%; height: auto; object-fit: cover; pointer-events: none; }
 .click-play-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.3);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s;
+  background: rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s ease;
 }
+.click-item--video:hover .click-play-overlay { background: rgba(0, 0, 0, 0.15); }
+.click-video-label { display: none; }
 
-.click-item--video:hover .click-play-overlay {
-  background: rgba(0,0,0,0.15);
-}
-
-.click-video-label {
-  display: none;
-}
-
-/* ---- Hover overlay ---- */
+/* Hover caption */
 .click-hover {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 16px;
+  padding: 18px;
+  background: linear-gradient(180deg, transparent 45%, rgba(5, 5, 8, 0.85));
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.35s ease;
   pointer-events: none;
 }
-
-.click-item:hover .click-hover {
-  opacity: 1;
-}
-
+.click-item:hover .click-hover,
+.click-item:focus-visible .click-hover { opacity: 1; }
 .click-hover-title {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  color: #fff;
-  line-height: 1.3;
-}
-
-.click-hover-sub {
-  font-family: var(--font-sans);
-  font-size: 12px;
+  font-family: var(--font-serif);
+  font-size: 20px;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 2px;
+  line-height: 1.2;
+  color: #ffffff;
+  transform: translateY(6px);
+  transition: transform 0.4s var(--ease);
 }
+.click-hover-sub {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  transform: translateY(6px);
+  transition: transform 0.45s var(--ease);
+}
+.click-item:hover .click-hover-title,
+.click-item:hover .click-hover-sub { transform: none; }
 
-/* ---- Lightbox ---- */
+/* =============================================
+   LIGHTBOX
+   ============================================= */
 .lightbox {
   --cp-player-text: #f2f0ec;
-  --cp-player-surface: #181818;
-  --cp-player-border: #383838;
+  --cp-player-surface: #18181d;
+  --cp-player-border: #3a3a44;
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(0, 0, 0, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
+  background: rgba(5, 5, 8, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
-
-.lightbox.is-open {
-  opacity: 1;
-  pointer-events: all;
-}
-
+.lightbox.is-open { opacity: 1; pointer-events: all; }
 .lightbox-content {
   display: flex;
   flex-direction: column;
@@ -287,93 +271,82 @@
   max-width: 90vw;
   max-height: 90vh;
 }
-
 .lightbox-media {
-  max-width: 90vw;
-  max-height: 88vh;
-  border-radius: 6px;
-  object-fit: contain;
   display: block;
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
 }
-
-video.lightbox-media {
-  outline: none;
-  background: #000;
-}
-
+video.lightbox-media { outline: none; background: #000; }
 iframe.lightbox-iframe {
   width: min(95vw, 1600px);
   height: min(75vh, 810px);
   border: none;
-  border-radius: 6px;
+  border-radius: 12px;
   background: #000;
   object-fit: unset;
   max-width: unset;
   max-height: unset;
 }
-
 .lightbox-youtube-link {
-  color: var(--cp-player-text);
-  background: var(--cp-player-surface);
-  border: 1px solid var(--cp-player-border);
   padding: 10px 18px;
   border-radius: 100px;
   font-size: 13px;
   line-height: 1.5;
+  color: var(--cp-player-text);
+  background: var(--cp-player-surface);
+  border: 1px solid var(--cp-player-border);
 }
-.lightbox-youtube-link:hover, .lightbox-youtube-link:focus-visible {
-  border-color: var(--cp-player-text);
-}
-.click-item[role="button"]:focus-visible {
-  outline: 2px solid var(--black);
-  outline-offset: 3px;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  z-index: 10;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.lightbox-close:hover {
-  background: rgba(255,255,255,0.2);
-}
-
+.lightbox-youtube-link:hover,
+.lightbox-youtube-link:focus-visible { border-color: var(--cp-player-text); }
+.lightbox-close,
 .lightbox-nav {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
   z-index: 10;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  width: 44px;
-  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color 0.2s ease, transform 0.25s var(--ease);
 }
-
-.lightbox-nav:hover {
-  background: rgba(255,255,255,0.18);
-}
-
+.lightbox-close { top: 20px; right: 24px; }
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.2); transform: rotate(90deg); }
+.lightbox-nav { top: 50%; transform: translateY(-50%); }
+.lightbox-nav:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-50%) scale(1.06); }
 .lightbox-nav--prev { left: 20px; }
 .lightbox-nav--next { right: 20px; }
 
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 900px) {
+  .clicks-grid { column-count: 2; column-gap: 12px; }
+  .click-item { margin-bottom: 12px; }
+}
 @media (max-width: 600px) {
   .lightbox-nav { display: none; }
+}
+@media (max-width: 560px) {
+  .clicks-grid { column-count: 1; }
+}
+@media (hover: none) {
+  .click-hover { opacity: 1; background: linear-gradient(180deg, transparent 60%, rgba(5, 5, 8, 0.75)); }
+  .click-hover-title,
+  .click-hover-sub { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .click-item,
+  .click-item img,
+  .click-hover-title,
+  .click-hover-sub { transition: none; }
+  .click-item:hover,
+  .click-item:hover img { transform: none; }
 }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script src="theme.js"></script>
+  <script src="theme.js?v=20261125"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
@@ -41,13 +41,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="case-study.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261125" />
+  <link rel="stylesheet" href="case-study.css?v=20261125" />
   <noscript><style>#page-loader { display: none; } .reveal { opacity: 1; transform: none; }</style></noscript>
-  <script src="project-auth.js"></script>
+  <script src="project-auth.js?v=20261125"></script>
 </head>
-<body class="project-page">
+<body class="project-page" style="--proj-bloom: var(--bloom-amber); --proj-wash: var(--wash-amber);">
   <a class="case-skip" href="#case-study">Skip to case study</a>
   <div id="page-loader"><div class="loader-dot"></div></div>
 
@@ -333,22 +333,22 @@
         <div class="case-switch-panels">
           <div class="case-switch-panel is-active" data-switch-panel="v-e2e">
             <div class="proj-video-wrap">
-              <video class="proj-video" controls playsinline preload="metadata" muted>
-                <source src="Videos/proactive-end-to-end.mov" type="video/mp4" />
+              <video class="proj-video" controls playsinline preload="none" muted poster="Videos/web/proactive-end-to-end.jpg" width="1600" height="1184">
+                <source src="Videos/web/proactive-end-to-end.mp4" type="video/mp4" />
               </video>
             </div>
           </div>
           <div class="case-switch-panel" data-switch-panel="v-disc">
             <div class="proj-video-wrap">
-              <video class="proj-video" controls playsinline preload="metadata" muted>
-                <source src="Videos/proactive-discovery.mov" type="video/mp4" />
+              <video class="proj-video" controls playsinline preload="none" muted poster="Videos/web/proactive-discovery.jpg" width="1600" height="1184">
+                <source src="Videos/web/proactive-discovery.mp4" type="video/mp4" />
               </video>
             </div>
           </div>
           <div class="case-switch-panel" data-switch-panel="v-scale">
             <div class="proj-video-wrap">
-              <video class="proj-video" controls playsinline preload="metadata" muted>
-                <source src="Videos/proactive-scaling.mov" type="video/mp4" />
+              <video class="proj-video" controls playsinline preload="none" muted poster="Videos/web/proactive-scaling.jpg" width="1600" height="1184">
+                <source src="Videos/web/proactive-scaling.mp4" type="video/mp4" />
               </video>
             </div>
           </div>
@@ -399,7 +399,7 @@
 
   <!-- PROJECT NAV -->
   <div class="proj-nav">
-    <a href="user-onboarding.html" class="proj-nav-link">
+    <a href="user-onboarding.html" class="proj-nav-link" style="--nav-bloom: var(--bloom-emerald);">
       <span class="proj-nav-dir">← Previous</span>
       <span class="proj-nav-title">New User Onboarding for M365 Copilot</span>
     </a>
@@ -412,7 +412,7 @@
     <div class="footer-right">I designed and built this with AI.</div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=20261125"></script>
   <script>
     const nav = document.getElementById('backNav');
     window.addEventListener('scroll', () => {

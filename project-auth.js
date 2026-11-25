@@ -162,7 +162,7 @@
         border-color: var(--gray-500, #888);
       }
       .auth-input.auth-input--error {
-        border-color: #ef4444;
+        border-color: var(--text, #f4f4f6);
         animation: auth-shake 0.3s ease;
       }
       @keyframes auth-shake {
@@ -172,7 +172,7 @@
       }
       .auth-error {
         font-size: 13px;
-        color: #ef4444;
+        color: var(--text, #f4f4f6);
         margin: 0;
         min-height: 18px;
         text-align: left;

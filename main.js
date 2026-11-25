@@ -640,8 +640,8 @@ if (document.getElementById('openStories')) {
           // Subtle, thin cursor-locked whisper glow
           const grad = ctx.createRadialGradient(pointer.sx, pointer.sy, 0, pointer.sx, pointer.sy, RADIUS * 0.9);
           const glowAlpha = 0.032 * pointer.energy;
-          grad.addColorStop(0, `rgba(156, 146, 186, ${glowAlpha.toFixed(4)})`);
-          grad.addColorStop(0.55, `rgba(180, 140, 154, ${(glowAlpha * 0.4).toFixed(4)})`);
+          grad.addColorStop(0, `rgba(160, 160, 166, ${glowAlpha.toFixed(4)})`);
+          grad.addColorStop(0.55, `rgba(150, 150, 156, ${(glowAlpha * 0.4).toFixed(4)})`);
           grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -697,22 +697,25 @@ if (document.getElementById('openStories')) {
       requestAnimationFrame(drawBgDots);
     }
 
-    // 5. Interactive 3D Object Tilt on the AI Play Tile (.project-card--ai-play)
+    // 5. Gentle pointer parallax on the AI Play tile's 3D render (.project-card--ai-play)
     const aiPlayCard = document.querySelector('.project-card--ai-play');
     if (aiPlayCard) {
+      let aiFrame = 0;
       aiPlayCard.addEventListener('mousemove', (e) => {
-        const rect = aiPlayCard.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        const rx = (12 - ny * 26).toFixed(2);
-        const ry = (nx * 32).toFixed(2);
-        aiPlayCard.style.setProperty('--ai-rx', `${rx}deg`);
-        aiPlayCard.style.setProperty('--ai-ry', `${ry}deg`);
+        if (aiFrame) return;
+        aiFrame = requestAnimationFrame(() => {
+          aiFrame = 0;
+          const rect = aiPlayCard.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          aiPlayCard.style.setProperty('--ai-px', ((e.clientX - rect.left) / rect.width - 0.5).toFixed(3));
+          aiPlayCard.style.setProperty('--ai-py', ((e.clientY - rect.top) / rect.height - 0.5).toFixed(3));
+        });
       });
       aiPlayCard.addEventListener('mouseleave', () => {
-        aiPlayCard.style.removeProperty('--ai-rx');
-        aiPlayCard.style.removeProperty('--ai-ry');
+        cancelAnimationFrame(aiFrame);
+        aiFrame = 0;
+        aiPlayCard.style.removeProperty('--ai-px');
+        aiPlayCard.style.removeProperty('--ai-py');
       });
     }
 

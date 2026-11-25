@@ -49,9 +49,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <script src="theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261125" />
+  <script src="theme.js?v=20261125"></script>
 </head>
 <body>
   <div id="page-loader"><div class="loader-dot"></div></div>
@@ -104,13 +104,14 @@
   <!-- FEATURED WORK -->
   <section class="work" id="work">
     <div class="section-header">
+      <span class="section-label">01 / Work</span>
       <h2 class="section-title">Featured work</h2>
     </div>
 
     <div class="projects-grid">
 
       <!-- Project 1 -->
-      <article class="project-card" style="--card-accent: #a78bfa;">
+      <article class="project-card" style="--card-bloom: var(--bloom-violet);">
         <a href="dynamic-action-bar.html" class="project-card-link">
           <div class="project-image">
             <div class="project-image-inner proj1-thumb">
@@ -124,7 +125,7 @@
       </article>
 
       <!-- Project 2 -->
-      <article class="project-card" style="--card-accent: #34d399;">
+      <article class="project-card" style="--card-bloom: var(--bloom-emerald);">
         <a href="user-onboarding.html" class="project-card-link">
           <div class="project-image">
             <div class="project-image-inner proj1-thumb">
@@ -138,7 +139,7 @@
       </article>
 
       <!-- Project 3 -->
-      <article class="project-card" style="--card-accent: #fbbf24;">
+      <article class="project-card" style="--card-bloom: var(--bloom-amber);">
         <a href="proactive-assistance.html" class="project-card-link">
           <div class="project-image">
             <div class="project-image-inner proj1-thumb">
@@ -151,106 +152,13 @@
         </a>
       </article>
 
-      <!-- Project 4: AI Play (Subtle Continuously Shifting Gradient Tile + 3D Objects) -->
-      <article class="project-card project-card--ai-play" style="--card-accent: #fb7185;">
+      <!-- Project 4: AI Play (chrome 3D render over a slow light drift) -->
+      <article class="project-card project-card--ai-play" style="--card-bloom: var(--bloom-rose);">
         <a href="ai-play.html" class="project-card-link" aria-label="Explore AI play">
           <div class="project-image ai-play-tile">
             <div class="ai-play-tile-bg" aria-hidden="true"></div>
-            <div class="ai-play-tile-dots" aria-hidden="true"></div>
             <div class="ai-play-3d-stage" aria-hidden="true">
-              <div class="ai-play-3d-scene">
-                <div class="ai-obj ai-obj--shadow"></div>
-
-                <!-- 3D Orbital Gyroscope Ring -->
-                <svg class="ai-obj ai-obj--ring" viewBox="0 0 180 180" fill="none">
-                  <defs>
-                    <linearGradient id="aiRingGrad" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.9"/>
-                      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.7"/>
-                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="90" cy="90" r="76" stroke="url(#aiRingGrad)" stroke-width="2.2" stroke-dasharray="10 6"/>
-                  <circle cx="90" cy="90" r="62" stroke="url(#aiRingGrad)" stroke-width="1.2" stroke-opacity="0.55"/>
-                  <circle cx="90" cy="14" r="4.5" fill="#fbbf24"/>
-                  <circle cx="166" cy="90" r="4" fill="#38bdf8"/>
-                </svg>
-
-                <!-- Central 3D Iridescent Faceted Torus / Crystal Prism -->
-                <svg class="ai-obj ai-obj--prism" viewBox="0 0 120 120" fill="none">
-                  <defs>
-                    <linearGradient id="prismTop" x1="20" y1="12" x2="100" y2="68" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-                      <stop offset="48%" stop-color="#c4b5fd" stop-opacity="0.88"/>
-                      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.85"/>
-                    </linearGradient>
-                    <linearGradient id="prismLeft" x1="16" y1="36" x2="60" y2="108" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.9"/>
-                      <stop offset="100%" stop-color="#4338ca" stop-opacity="0.88"/>
-                    </linearGradient>
-                    <linearGradient id="prismRight" x1="60" y1="36" x2="106" y2="108" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.9"/>
-                      <stop offset="100%" stop-color="#be185d" stop-opacity="0.88"/>
-                    </linearGradient>
-                  </defs>
-                  <!-- Octahedral 3D facets -->
-                  <polygon points="60,10 104,44 60,64 16,44" fill="url(#prismTop)"/>
-                  <polygon points="16,44 60,64 60,110 16,78" fill="url(#prismLeft)"/>
-                  <polygon points="104,44 60,64 60,110 104,78" fill="url(#prismRight)"/>
-                  <!-- Specular edge highlights -->
-                  <polyline points="16,44 60,64 104,44" stroke="rgba(255,255,255,0.85)" stroke-width="1.5"/>
-                  <line x1="60" y1="10" x2="60" y2="110" stroke="rgba(255,255,255,0.65)" stroke-width="1.3"/>
-                  <polygon points="60,10 104,44 104,78 60,110 16,78 16,44" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none"/>
-                </svg>
-
-                <!-- Floating 3D Specular Sphere -->
-                <svg class="ai-obj ai-obj--sphere" viewBox="0 0 64 64" fill="none">
-                  <defs>
-                    <radialGradient id="sphereGrad" cx="32%" cy="28%" r="68%">
-                      <stop offset="0%" stop-color="#ffffff"/>
-                      <stop offset="28%" stop-color="#fda4af"/>
-                      <stop offset="68%" stop-color="#e11d48"/>
-                      <stop offset="100%" stop-color="#4c0519"/>
-                    </radialGradient>
-                  </defs>
-                  <circle cx="32" cy="32" r="24" fill="url(#sphereGrad)"/>
-                  <ellipse cx="24" cy="22" rx="7" ry="4" transform="rotate(-28 24 22)" fill="rgba(255,255,255,0.65)"/>
-                </svg>
-
-                <!-- Floating 3D Isometric Cube -->
-                <svg class="ai-obj ai-obj--cube" viewBox="0 0 68 68" fill="none">
-                  <defs>
-                    <linearGradient id="cubeTop" x1="12" y1="8" x2="56" y2="34" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#e0f2fe"/>
-                      <stop offset="100%" stop-color="#38bdf8"/>
-                    </linearGradient>
-                    <linearGradient id="cubeLeft" x1="10" y1="24" x2="34" y2="60" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#38bdf8"/>
-                      <stop offset="100%" stop-color="#0284c7"/>
-                    </linearGradient>
-                    <linearGradient id="cubeRight" x1="34" y1="24" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#0369a1"/>
-                      <stop offset="100%" stop-color="#1e1b4b"/>
-                    </linearGradient>
-                  </defs>
-                  <polygon points="34,10 56,22 34,34 12,22" fill="url(#cubeTop)"/>
-                  <polygon points="12,22 34,34 34,58 12,46" fill="url(#cubeLeft)"/>
-                  <polygon points="56,22 34,34 34,58 56,46" fill="url(#cubeRight)"/>
-                  <polyline points="12,22 34,34 56,22" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
-                </svg>
-
-                <!-- Floating 3D AI Spark Star -->
-                <svg class="ai-obj ai-obj--spark" viewBox="0 0 48 48" fill="none">
-                  <defs>
-                    <linearGradient id="sparkGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#fef08a"/>
-                      <stop offset="55%" stop-color="#fbbf24"/>
-                      <stop offset="100%" stop-color="#f97316"/>
-                    </linearGradient>
-                  </defs>
-                  <path d="M24 4C25.5 16.5 31.5 22.5 44 24C31.5 25.5 25.5 31.5 24 44C22.5 31.5 16.5 25.5 4 24C16.5 22.5 22.5 16.5 24 4Z" fill="url(#sparkGrad)"/>
-                </svg>
-              </div>
+              <img class="ai-play-render" src="Images/ai-play/ai-play-card.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
             </div>
           </div>
           <div class="project-info">
@@ -476,7 +384,7 @@
     </div>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=20261125"></script>
   <script>
     document.querySelectorAll('.project-card').forEach(card => {
       card.addEventListener('click', (e) => {

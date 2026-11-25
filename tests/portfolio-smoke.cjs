@@ -40,7 +40,7 @@ test('original homepage layout is restored with AI play navigation', async () =>
     assert.equal(await page.locator('#work .section-title').innerText(), 'Featured work');
     assert.equal(await page.locator('#heroSculpture, #heroDotCanvas, .hero-micro-bar, .msft-year-pills').count(), 0, 'Removed dotted sculpture, hero pill strip, and year pills');
     assert.equal(await page.locator('#bgDotCanvas').count(), 1, 'Interactive background dot grid canvas is present');
-    assert.equal(await page.locator('.ai-play-3d-stage .ai-obj').count(), 6, 'AI Play tile has 3D objects');
+    assert.equal(await page.locator('.ai-play-3d-stage img.ai-play-render[src$=".webp"]').count(), 1, 'AI Play tile shows its 3D render');
     assert.equal(await page.locator('.career-timeline .career-node').count(), 4, 'Microsoft career timeline has 4 roles');
     assert.equal(await page.locator('.project-card .project-desc, .project-card .project-link, .project-card .project-meta, .project-card .project-badge').count(), 0, 'Project tiles keep only the visual and title');
     assert.equal(await page.locator('.about-v2').count(), 1);
