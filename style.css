@@ -24,6 +24,9 @@
   --bloom-emerald: url('Images/bloom/bloom-emerald.jpg');
   --bloom-amber: url('Images/bloom/bloom-amber.jpg');
   --bloom-rose: url('Images/bloom/bloom-rose.jpg');
+  --bloom-violet-color: url('Images/bloom/bloom-violet-color.jpg');
+  --bloom-emerald-color: url('Images/bloom/bloom-emerald-color.jpg');
+  --bloom-amber-color: url('Images/bloom/bloom-amber-color.jpg');
   --bloom-surface: var(--bloom-violet);
   /* Pre-blurred 128px washes: replace costly filter: blur() on large ambient layers */
   --wash-violet: url('Images/bloom/wash-violet.jpg');
@@ -600,7 +603,7 @@ button { font: inherit; }
   inset: 12% 8% -6%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--card-accent) 30%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--card-accent) 45%, transparent), transparent);
   opacity: 0;
   transition: opacity 0.7s var(--ease);
   pointer-events: none;
@@ -608,6 +611,11 @@ button { font: inherit; }
 .project-card:hover::before,
 .project-card:focus-within::before { opacity: 0.55; }
 
+@property --card-surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0e0e12;
+}
 .project-card-link {
   --card-surface: #0e0e12;
   display: flex;
@@ -619,10 +627,11 @@ button { font: inherit; }
   overflow: hidden;
   isolation: isolate;
   background: var(--card-surface);
-  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), --card-surface 0.7s ease;
 }
 .project-card:hover .project-card-link,
 .project-card-link:focus-visible {
+  --card-surface: color-mix(in srgb, var(--card-accent) 16%, #0e0e12);
   transform: translateY(-6px);
   box-shadow: 0 40px 80px -44px rgba(0, 0, 0, 0.9);
 }
@@ -649,7 +658,8 @@ button { font: inherit; }
   background-size: cover;
   background-position: center;
   transform: scale(1.02);
-  transition: transform 1.4s var(--ease), filter 0.6s ease;
+  filter: grayscale(1) contrast(1.12) brightness(0.96);
+  transition: transform 1.4s var(--ease), filter 0.8s ease;
 }
 .project-image::after {
   content: '';
@@ -659,9 +669,10 @@ button { font: inherit; }
   background: linear-gradient(180deg, transparent 62%, var(--card-surface) 100%);
   pointer-events: none;
 }
-.project-card:hover .project-image::before {
+.project-card:hover .project-image::before,
+.project-card-link:focus-visible .project-image::before {
   transform: scale(1.09) rotate(0.6deg);
-  filter: brightness(1.06);
+  filter: grayscale(0) contrast(1) brightness(1.06);
 }
 
 .project-image-inner {
@@ -744,6 +755,21 @@ button { font: inherit; }
 .project-card--ai-play:focus-within .ai-play-render {
   transform: translate3d(calc(var(--ai-px, 0) * -18px), calc(var(--ai-py, 0) * -14px), 0) scale(1.1);
   filter: brightness(1.08);
+}
+.ai-play-3d-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad-ai);
+  background-size: 300% 100%;
+  mix-blend-mode: color;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.project-card--ai-play:hover .ai-play-3d-stage::after,
+.project-card--ai-play:focus-within .ai-play-3d-stage::after {
+  opacity: 0.85;
+  animation: aiWordShift 6s ease-in-out infinite alternate;
 }
 .ai-play-tile-bg {
   position: absolute;
@@ -1586,7 +1612,8 @@ button { font: inherit; }
   html { scroll-behavior: auto; }
   .msft-orb,
   .msft-banner-tag::before,
-  .gradient-text { animation: none; }
+  .gradient-text,
+  .project-card--ai-play .ai-play-3d-stage::after { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .nav-ai-label { animation: none !important; background: none; -webkit-text-fill-color: currentColor; }
 }

@@ -50,8 +50,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261125" />
-  <script src="theme.js?v=20261125"></script>
+  <link rel="stylesheet" href="style.css?v=20261125b" />
+  <script src="theme.js?v=20261125b"></script>
 </head>
 <body>
   <div id="page-loader"><div class="loader-dot"></div></div>
@@ -111,7 +111,7 @@
     <div class="projects-grid">
 
       <!-- Project 1 -->
-      <article class="project-card" style="--card-bloom: var(--bloom-violet);">
+      <article class="project-card" style="--card-bloom: var(--bloom-violet-color); --card-accent: #8a78c4;">
         <a href="dynamic-action-bar.html" class="project-card-link">
           <div class="project-image">
             <div class="project-image-inner proj1-thumb">
@@ -125,7 +125,7 @@
       </article>
 
       <!-- Project 2 -->
-      <article class="project-card" style="--card-bloom: var(--bloom-emerald);">
+      <article class="project-card" style="--card-bloom: var(--bloom-emerald-color); --card-accent: #4f9a8c;">
         <a href="user-onboarding.html" class="project-card-link">
           <div class="project-image">
             <div class="project-image-inner proj1-thumb">
@@ -139,7 +139,7 @@
       </article>
 
       <!-- Project 3 -->
-      <article class="project-card" style="--card-bloom: var(--bloom-amber);">
+      <article class="project-card" style="--card-bloom: var(--bloom-amber-color); --card-accent: #c0916a;">
         <a href="proactive-assistance.html" class="project-card-link">
           <div class="project-image">
             <div class="project-image-inner proj1-thumb">
@@ -153,7 +153,7 @@
       </article>
 
       <!-- Project 4: AI Play (chrome 3D render over a slow light drift) -->
-      <article class="project-card project-card--ai-play" style="--card-bloom: var(--bloom-rose);">
+      <article class="project-card project-card--ai-play" style="--card-accent: #b07cd0;">
         <a href="ai-play.html" class="project-card-link" aria-label="Explore AI play">
           <div class="project-image ai-play-tile">
             <div class="ai-play-tile-bg" aria-hidden="true"></div>
@@ -384,7 +384,7 @@
     </div>
   </div>
 
-  <script src="main.js?v=20261125"></script>
+  <script src="main.js?v=20261125b"></script>
   <script>
     document.querySelectorAll('.project-card').forEach(card => {
       card.addEventListener('click', (e) => {
