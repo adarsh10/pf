@@ -15,9 +15,9 @@ import * as THREE from 'three';
  * way since the last frame, which is what leaves gaps and torn patches in the
  * field at racing speed.
  *
- * The class also does the scene dressing that has to come with rain — the
+ * The class also does the scene dressing that has to come with rain - the
  * golden-hour lighting is toned down, the fog closes in, and the tarmac goes
- * glossy — and hands back the wet-grip factor the car physics uses.
+ * glossy - and hands back the wet-grip factor the car physics uses.
  */
 
 const COUNT = 9000;
@@ -81,7 +81,7 @@ export class Rain {
   }
 
   /**
-   * Turn the weather on or off. Returns nothing — read `grip` for the physics
+   * Turn the weather on or off. Returns nothing - read `grip` for the physics
    * multiplier and `active` for the state.
    */
   setActive(on) {

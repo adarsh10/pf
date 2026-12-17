@@ -103,7 +103,7 @@ const STORY_DATA = [
   {
     year: '2019', num: '01',
     title: 'The First Design System',
-    desc: 'Built Microsoft 365 mobile\'s first design system from scratch — components, tokens, and patterns adopted across every team.',
+    desc: 'Built Microsoft 365 mobile\'s first design system from scratch - components, tokens, and patterns adopted across every team.',
     gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
     accent: '#ffffff',
     img: 'Images/stories/s1.webp',
@@ -141,7 +141,7 @@ const STORY_DATA = [
     img: 'Images/stories/s5.webp',
   },
   {
-    year: '2022–24', num: '06',
+    year: '2022-24', num: '06',
     title: 'Three Names, One Vision',
     desc: 'Guided hundreds of millions of users seamlessly from Office → Microsoft 365 → M365 Copilot.',
     gradient: 'linear-gradient(160deg, #080808 0%, #1a1a1a 55%, #080808 100%)',
@@ -297,7 +297,7 @@ if (document.getElementById('openStories')) {
     const track = marquee.querySelector('.explore-track');
     if (!track) return;
 
-    const DURATION = 55000; // ms — must match CSS animation-duration
+    const DURATION = 55000; // ms - must match CSS animation-duration
 
     let isDragging = false;
     let startX = 0;
@@ -362,8 +362,36 @@ if (document.getElementById('openStories')) {
     marquee.addEventListener('touchend', onEnd);
   }
 
+  function initArrows(scroller) {
+    const nav = document.createElement('div');
+    nav.className = 'gallery-nav';
+    const mk = (dir, label, glyph) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'proj-slideshow-arrow';
+      b.setAttribute('aria-label', label);
+      b.textContent = glyph;
+      b.addEventListener('click', () => scroller.scrollBy({ left: dir * scroller.clientWidth * 0.8, behavior: 'smooth' }));
+      nav.appendChild(b);
+      return b;
+    };
+    const prev = mk(-1, 'Scroll left', '←');
+    const next = mk(1, 'Scroll right', '→');
+    const update = () => {
+      const max = scroller.scrollWidth - scroller.clientWidth - 2;
+      prev.disabled = scroller.scrollLeft <= 2;
+      next.disabled = scroller.scrollLeft >= max;
+      nav.hidden = max <= 0;
+    };
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    scroller.insertAdjacentElement('afterend', nav);
+    update();
+  }
+
   function setup() {
     document.querySelectorAll('.explore-marquee:not(.case-gallery)').forEach(initDraggable);
+    document.querySelectorAll('.case-gallery, .exp-row').forEach(initArrows);
   }
 
   if (document.readyState === 'loading') {
@@ -603,7 +631,7 @@ if (document.getElementById('openStories')) {
       });
     }
 
-    // 5. Cursor-locked interactive background dot play (#bgDotCanvas — restricted to .hero)
+    // 5. Cursor-locked interactive background dot play (#bgDotCanvas - restricted to .hero)
     const bgDotCanvas = document.getElementById('bgDotCanvas');
     if (bgDotCanvas && bgDotCanvas.getContext && heroSection) {
       const ctx = bgDotCanvas.getContext('2d');

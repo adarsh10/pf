@@ -1,5 +1,5 @@
 /* =============================================================
-   Adarsh Raj Shah — Portfolio
+   Adarsh Raj Shah - Portfolio
    Design system: "luminous editorial dark"
    Near-black canvas · DM Serif Display headings · DM Sans body
    and labels · muted bloom renders as project surfaces.
@@ -19,7 +19,7 @@
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.15);
 
-  /* Monochrome bloom renders — one composition per project */
+  /* Monochrome bloom renders - one composition per project */
   --bloom-violet: url('Images/bloom/bloom-violet.jpg');
   --bloom-emerald: url('Images/bloom/bloom-emerald.jpg');
   --bloom-amber: url('Images/bloom/bloom-amber.jpg');
@@ -100,7 +100,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Film grain — sits above everything, never intercepts input */
+/* Film grain - sits above everything, never intercepts input */
 body::after {
   content: '';
   position: fixed;
@@ -365,7 +365,7 @@ button { font: inherit; }
 .btn-ghost {
   background: var(--surface-2);
   color: var(--text);
-  border-color: var(--line-strong);
+  border-color: transparent;
 }
 .btn-ghost:hover {
   background: var(--surface-3);
@@ -386,7 +386,7 @@ button { font: inherit; }
   isolation: isolate;
 }
 
-/* Faint dot field — aligned with the cursor canvas grid */
+/* Faint dot field - aligned with the cursor canvas grid */
 .hero::after {
   content: '';
   position: absolute;
@@ -484,8 +484,8 @@ button { font: inherit; }
   white-space: nowrap;
   padding: 7px 12px;
   border-radius: 100px;
-  background-color: rgba(22, 22, 30, 0.92);
-  border: 1px solid var(--line-strong);
+  background-color: rgba(34, 34, 42, 0.96);
+  border: 1px solid transparent;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   color: var(--text);
   -webkit-text-fill-color: var(--text);
@@ -689,6 +689,23 @@ button { font: inherit; }
   object-fit: cover;
   object-position: center;
 }
+.proj-video-thumb {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding-top: 6%;
+}
+.proj-thumb-video {
+  display: block;
+  height: 88%;
+  width: auto;
+  aspect-ratio: 480 / 1004;
+  object-fit: cover;
+  border-radius: 15.7% / 7.5%;
+  background: #000;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5);
+}
 .project-card:hover .project-image-inner,
 .project-card:focus-within .project-image-inner { transform: translate3d(0, -6px, 0); }
 
@@ -706,7 +723,7 @@ button { font: inherit; }
 /* Arrow: a resting glyph plus a pre-painted inverted twin that fades in, so hover never repaints */
 .project-info::after,
 .project-info::before {
-  content: '↗';
+  content: '→';
   flex: none;
   display: grid;
   place-items: center;
@@ -733,10 +750,6 @@ button { font: inherit; }
   opacity: 0;
   will-change: transform, opacity;
 }
-.project-card:hover .project-info::after,
-.project-card-link:focus-visible .project-info::after,
-.project-card:hover .project-info::before,
-.project-card-link:focus-visible .project-info::before { transform: rotate(45deg); }
 .project-card:hover .project-info::before,
 .project-card-link:focus-visible .project-info::before { opacity: 1; }
 .project-name {
@@ -763,7 +776,7 @@ button { font: inherit; }
   color: var(--text-3);
 }
 
-/* AI play tile — a chrome 3D render; the iridescent pass is pre-baked and crossfades in */
+/* AI play tile - a chrome 3D render; the iridescent pass is pre-baked and crossfades in */
 .ai-play-tile { background: none; }
 /* The render has no screens to keep crisp, so its scrim also covers the light drift above it */
 .ai-play-tile::before { z-index: 3; }
@@ -823,7 +836,7 @@ button { font: inherit; }
   overflow: hidden;
   isolation: isolate;
   border-radius: 30px;
-  border: 1px solid var(--line);
+  border: 0;
   background:
     radial-gradient(120% 140% at 0% 0%, #151515 0%, #0d0a14 52%, #09090c 100%);
   padding: clamp(36px, 5vw, 64px) clamp(28px, 5vw, 64px);
@@ -866,9 +879,9 @@ button { font: inherit; }
   text-transform: uppercase;
   color: var(--text-2);
   padding: 7px 14px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   border-radius: 100px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.08);
   margin-bottom: 26px;
   position: relative;
 }
@@ -971,7 +984,7 @@ button { font: inherit; }
   position: absolute;
   inset: 0;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 0;
   background-color: #17121f;
   background-size: cover;
   background-position: top center;
@@ -999,7 +1012,7 @@ button { font: inherit; }
 .msft-card-stack:hover .msft-sc--1,
 .msft-card-stack:focus-visible .msft-sc--1 {
   transform: translateY(-8px) rotate(0deg) scale(1.04);
-  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(189, 189, 189, 0.5);
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.6);
 }
 
 /* =============================================
@@ -1026,7 +1039,7 @@ button { font: inherit; }
   border-radius: 26px;
   overflow: hidden;
   background: #08080b;
-  border: 1px solid var(--line-strong);
+  border: 0;
   box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8), 0 0 80px -20px rgba(153, 153, 153, 0.35);
 }
 .sv-progress-row {
@@ -1200,7 +1213,7 @@ button { font: inherit; }
   top: calc(var(--nav-height) + 24px);
   padding: 10px;
   border-radius: 28px;
-  border: 1px solid var(--line);
+  border: 0;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
 }
 .about-image-placeholder {
@@ -1215,7 +1228,7 @@ button { font: inherit; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: none;
   background: linear-gradient(180deg, transparent 60%, rgba(7, 7, 10, 0.35));
   pointer-events: none;
 }
@@ -1252,16 +1265,17 @@ button { font: inherit; }
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   color: var(--text-2);
   transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease);
+  background-color: var(--surface-2);
 }
 .about-socials-row .soc svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 .about-socials-row .soc:hover,
 .about-socials-row .soc:focus-visible {
   color: var(--bg);
   background-color: var(--text);
-  border-color: var(--text);
+  outline: 2px solid var(--text); outline-offset: 2px;
   transform: translateY(-2px);
 }
 
@@ -1279,7 +1293,7 @@ button { font: inherit; }
 .about-group {
   padding: 26px 28px;
   border-radius: 28px;
-  border: 1px solid var(--line);
+  border: 0;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
 }
 .about-group--career {
@@ -1425,12 +1439,12 @@ button { font: inherit; }
 .contact { padding: 0 var(--gutter) var(--section-padding); }
 .contact-inner {
   position: relative;
-  max-width: var(--container);
+  max-width: calc(var(--container) - 2 * var(--gutter));
   margin: 0 auto;
   overflow: hidden;
   isolation: isolate;
   border-radius: 36px;
-  border: 1px solid var(--line-strong);
+  border: 0;
   padding: clamp(72px, 10vw, 144px) clamp(24px, 6vw, 96px);
   text-align: center;
   background: #120c1c var(--bloom-violet) center / cover no-repeat;
@@ -1480,8 +1494,8 @@ button { font: inherit; }
 .contact-detail:hover { border-color: #ffffff; }
 .copy-email-btn {
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: #ffffff;
@@ -1514,8 +1528,8 @@ button { font: inherit; }
   color: rgba(255, 255, 255, 0.85);
   padding: 8px 14px;
   border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(7, 7, 10, 0.25);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -1562,7 +1576,7 @@ button { font: inherit; }
 .theme-img-dark  { display: block; }
 
 /* =============================================
-   SHARED NAVIGATION — current page + AI shimmer
+   SHARED NAVIGATION - current page + AI shimmer
    ============================================= */
 :root {
   --cp-nav-ink: var(--black);

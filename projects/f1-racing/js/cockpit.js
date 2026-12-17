@@ -78,7 +78,7 @@ export class Cockpit {
       this.group.add(top);
     }
 
-    // Dash bulkhead ahead of the driver — kept low so it never blocks the apex
+    // Dash bulkhead ahead of the driver - kept low so it never blocks the apex
     const dash = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.13, 0.30), carbon);
     dash.position.set(0, -0.45, -1.00);
     dash.rotation.x = 0.14;

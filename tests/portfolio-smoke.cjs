@@ -479,7 +479,7 @@ test('AI project titles match the gallery, accessible previews and launcher', as
       await card.locator('.experiment-name a').click();
       await page.waitForURL(`**/play.html?project=${id}`);
       assert.equal(await page.locator('#app-title').innerText(), title);
-      assert.equal(await page.title(), `${title} — AI play`);
+      assert.equal(await page.title(), `${title} - AI play`);
       assert.equal(await page.locator('#open-direct').getAttribute('href'), `projects/${id}/index.html?clawpilotTheme=dark`);
       await page.locator('#back-to-project').click();
       await page.waitForURL(`**/ai-play.html#${id}`);

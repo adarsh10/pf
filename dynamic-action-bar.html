@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
-  <title>Copilot in file previewer — M365 Copilot · Adarsh Raj Shah</title>
+  <title>Copilot in file previewer - M365 Copilot · Adarsh Raj Shah</title>
   <meta name="description" content="I designed a consistent way to use Copilot inside file previews in the Microsoft Copilot app. The Dynamic Action Bar grew from that work. Engagement rose from ~2% to ~15%." />
   <meta name="keywords" content="Copilot content viewer, Dynamic Action Bar, DAB, M365 Copilot, Microsoft Design, Mobile UX, File Previews, Adarsh Raj Shah" />
   <meta name="author" content="Adarsh Raj Shah" />
@@ -16,7 +16,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Adarsh Raj Shah" />
-  <meta property="og:title" content="Copilot in file previewer — M365 Copilot" />
+  <meta property="og:title" content="Copilot in file previewer - M365 Copilot" />
   <meta property="og:description" content="I designed a consistent way to use Copilot inside files. The Dynamic Action Bar grew from that work." />
   <meta property="og:url" content="https://www.adarssssh.in/dynamic-action-bar.html" />
   <meta property="og:image" content="https://www.adarssssh.in/Images/ai-browser/previewer-banner.png" />
@@ -25,7 +25,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Copilot in file previewer — M365 Copilot" />
+  <meta name="twitter:title" content="Copilot in file previewer - M365 Copilot" />
   <meta name="twitter:description" content="I designed a consistent way to use Copilot inside files. The Dynamic Action Bar grew from that work." />
   <meta name="twitter:image" content="https://www.adarssssh.in/Images/ai-browser/previewer-banner.png" />
 
@@ -34,7 +34,7 @@
   {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "name": "Copilot in file previewer — M365 Copilot",
+    "name": "Copilot in file previewer - M365 Copilot",
     "description": "I designed a consistent way to use Copilot inside files. The Dynamic Action Bar grew from that work.",
     "author": { "@type": "Person", "name": "Adarsh Raj Shah" },
     "url": "https://www.adarssssh.in/dynamic-action-bar.html"
@@ -72,10 +72,10 @@
         <span class="proj-tag proj-tag--accent">AI Design</span>
         <span class="proj-tag">Content viewers</span>
         <span class="proj-tag">iOS &amp; Android</span>
-        <span class="proj-tag">Jan – Mar 2026</span>
+        <span class="proj-tag">Jan - Mar 2026</span>
       </div>
       <h1 class="proj-hero-title">Copilot in file previewer</h1>
-      <p class="proj-hero-sub">One unified action bar across file previews in the Microsoft Copilot app.</p>
+      <p class="proj-hero-sub">One action bar for Copilot across every file preview in the Microsoft Copilot app.</p>
 
       <div class="proj-hero-stats">
         <div class="proj-hero-stat">
@@ -84,7 +84,7 @@
         </div>
         <div class="proj-hero-stat">
           <div class="proj-hero-stat-num">~10%</div>
-          <div class="proj-hero-stat-label">Screen footprint</div>
+          <div class="proj-hero-stat-label">Share of the screen</div>
         </div>
       </div>
 
@@ -104,134 +104,192 @@
       <a href="#problem">01 Problem</a>
       <a href="#research">02 Audit</a>
       <a href="#final-design">03 Principles</a>
-      <a href="#solution">04 Design &amp; Solution</a>
-      <a href="#content-examples">05 Surfaces</a>
-      <a href="#motion">06 Motion</a>
-      <a href="#results">07 Impact</a>
+      <a href="#explorations">04 Explorations</a>
+      <a href="#solution">05 Design &amp; Solution</a>
+      <a href="#content-examples">06 Surfaces</a>
+      <a href="#motion">07 Motion</a>
+      <a href="#results">08 Impact</a>
     </nav>
 
     <div class="proj-section reveal" id="problem">
-      <span class="proj-section-label">01 / Problem &amp; Strategic Context</span>
-      <h2>Multiple file viewers. Fragmented mental models.</h2>
-      <p>People open files in the Microsoft Copilot mobile app to review content quickly—often five minutes before a meeting, while walking between rooms or commuting. Yet across file previews, each viewer had evolved independently over years. Copilot was buried in a different top header, bottom toolbar, or overflow menu depending on the file type.</p>
-      <p>Because users had to relearn where AI lived every time they switched between different file previews, muscle memory never formed. Despite file previews being one of the highest-volume daily workflows in the app, only ~2% of file sessions ever invoked Copilot.</p>
+      <span class="proj-section-label">01 / Problem</span>
+      <h2>Every file type put Copilot in a different place.</h2>
+      <p>People open files in the Copilot mobile app to check something fast, often right before a meeting or on the way to one. Each file viewer was built separately over the years, so Copilot sat in a different place in each one: the top bar, the bottom toolbar or an overflow menu.</p>
+      <p>People had to look for Copilot again every time they opened a different file type, so they never built the habit. File previews are one of the most used flows in the app, yet only ~2% of file sessions used Copilot.</p>
 
       <div class="case-exec-grid">
         <div class="case-exec-card">
-          <span class="case-exec-label">User Friction</span>
-          <h3>Hidden in plain sight</h3>
-          <p>Readers wanted instant answers grounded in the document without losing their scroll position, hunting through nested menus, or stretching to the top corner of a 6.7-inch screen.</p>
+          <span class="case-exec-label">User problem</span>
+          <h3>Hard to find</h3>
+          <p>People wanted quick answers about the file. Instead, they had to dig through menus, lose their place, or reach for the top corner of a large phone.</p>
         </div>
         <div class="case-exec-card">
-          <span class="case-exec-label">System Debt</span>
-          <h3>Siloed file viewers</h3>
-          <p>Each file previewer maintained separate mobile chrome with competing primary actions, icon metaphors, and layout rules.</p>
+          <span class="case-exec-label">Product problem</span>
+          <h3>Each viewer worked differently</h3>
+          <p>Each viewer had its own toolbar, icons and layout rules, and each one put a different action first.</p>
         </div>
         <div class="case-exec-card">
-          <span class="case-exec-label">Business Stakes</span>
-          <h3>Passive reading → Active AI</h3>
-          <p>File viewing was the highest-volume mobile surface in M365, making it the single largest lever for daily Copilot habit formation and retention.</p>
+          <span class="case-exec-label">Why it mattered</span>
+          <h3>The best place to build a habit</h3>
+          <p>File viewing is the most used mobile surface in M365. Fixing Copilot here could do more for daily use and retention than any other change.</p>
         </div>
       </div>
 
       <figure class="proj-img-box">
         <img src="Images/ai-browser/previewer-inconsistency.png" alt="Original document previewers with different action placements across file types" class="proj-full-img theme-img-light" width="2170" height="1519" loading="lazy" />
         <img src="Images/ai-browser/previewer-inconsistency-dark.png" alt="Original document previewers with different action placements across file types in dark mode" class="proj-full-img theme-img-dark" width="2170" height="1519" loading="lazy" />
-        <figcaption class="proj-img-caption">The status quo across file previews in the Microsoft Copilot app — completely different action hierarchies and Copilot entry points.</figcaption>
       </figure>
     </div>
 
     <div class="proj-section reveal" id="research">
-      <span class="proj-section-label">02 / Systems Audit &amp; Behavioral Insights</span>
-      <h2>Why mobile readers ignored AI inside documents.</h2>
-      <p>Before sketching a new bar, I audited the file previewers alongside telemetry and mobile usability sessions. Three behavioral patterns explained why bolting a Copilot icon into the top navigation bar was failing:</p>
+      <span class="proj-section-label">02 / Audit</span>
+      <h2>Why people didn’t use Copilot in files.</h2>
+      <p>Before I designed anything, I reviewed every file viewer, the usage data and mobile usability sessions. Three findings explained why a Copilot icon in the top bar didn’t work:</p>
       <div class="case-exec-grid">
         <div class="case-exec-card">
-          <span class="case-exec-label">Insight 01 · Ergonomics</span>
-          <h3>Top-right is a dead zone</h3>
-          <p>78% of mobile reading is one-handed. Putting Copilot in the top bar made it a hard reach instead of a natural reflex.</p>
+          <span class="case-exec-label">Finding 01 · Reach</span>
+          <h3>The top corner is hard to reach</h3>
+          <p>78% of mobile reading is one-handed. Copilot in the top bar was a stretch, so people skipped it.</p>
         </div>
         <div class="case-exec-card">
-          <span class="case-exec-label">Insight 02 · Cognitive Load</span>
-          <h3>Blank chat boxes stall readers</h3>
-          <p>Tapping Copilot opened an empty chat box over the file. Typing prompts on a phone keyboard caused immediate drop-off.</p>
+          <span class="case-exec-label">Finding 02 · Effort</span>
+          <h3>An empty chat box stops people</h3>
+          <p>Tapping Copilot opened an empty chat box over the file. Most people left instead of typing a prompt on a phone keyboard.</p>
         </div>
         <div class="case-exec-card">
-          <span class="case-exec-label">Insight 03 · Context Loss</span>
-          <h3>Full-screen modals break trust</h3>
-          <p>Opaque AI overlays hid the underlying file. Users didn’t trust summaries when they couldn’t see the source text.</p>
+          <span class="case-exec-label">Finding 03 · Trust</span>
+          <h3>Hiding the file hurts trust</h3>
+          <p>The Copilot screen covered the whole file. People didn’t trust a summary when they couldn’t see the text it came from.</p>
         </div>
       </div>
     </div>
 
     <div class="proj-section reveal" id="final-design">
       <span class="proj-section-label">03 / Design Principles</span>
-      <h2>Four principles to balance reading and action.</h2>
-      <p>Rather than adding another icon to an already crowded header, I aligned partner teams around four design principles for a unified bottom Dynamic Action Bar (DAB):</p>
+      <h2>Four rules for the new bar.</h2>
+      <p>Instead of adding one more icon to a crowded top bar, I got the partner teams to agree on four rules for one shared bar at the bottom: the Dynamic Action Bar (DAB).</p>
       <div class="proj-decisions">
         <div class="proj-decision">
           <div class="proj-decision-num">01</div>
           <div>
-            <span class="decision-cue">Zero-Prompt Entry</span>
-            <h3>Lead with 1-tap actions</h3>
-            <p>Open in a Copilot-forward state with contextual prompts (Summarize, Key takeaways, Action items) so readers get value without typing.</p>
+            <span class="decision-cue">No typing needed</span>
+            <h3>Start with 1-tap actions</h3>
+            <p>Show ready-made actions like Summarize, Key takeaways and Action items, so people get an answer without typing.</p>
           </div>
         </div>
         <div class="proj-decision">
           <div class="proj-decision-num">02</div>
           <div>
-            <span class="decision-cue">Compact Footprint</span>
-            <h3>Morph instead of stacking</h3>
-            <p>A single mode toggle morphs the pill between Copilot and native file actions, keeping total chrome footprint under ~10%.</p>
+            <span class="decision-cue">Small size</span>
+            <h3>Switch, don’t stack</h3>
+            <p>One toggle switches the bar between Copilot and file actions. The bar never takes more than ~10% of the screen.</p>
           </div>
         </div>
         <div class="proj-decision">
           <div class="proj-decision-num">03</div>
           <div>
-            <span class="decision-cue">Source Visibility</span>
-            <h3>Ground answers over the file</h3>
-            <p>Responses rise in a resizable half-sheet over the live document so readers can verify citations without losing their place.</p>
+            <span class="decision-cue">Keep the file visible</span>
+            <h3>Show answers on top of the file</h3>
+            <p>Answers open in a half sheet that people can resize. The file stays visible behind it, so they can check sources without losing their place.</p>
           </div>
         </div>
         <div class="proj-decision">
           <div class="proj-decision-num">04</div>
           <div>
-            <span class="decision-cue">Uninterrupted Reading</span>
-            <h3>Collapse on scroll</h3>
-            <p>As the user scrolls to read, the bar condenses into a quiet micro-pill and expands smoothly when scrolling pauses.</p>
+            <span class="decision-cue">Stay out of the way</span>
+            <h3>Shrink while scrolling</h3>
+            <p>The bar shrinks to a small pill while people scroll and comes back when they stop.</p>
           </div>
         </div>
       </div>
     </div>
 
+    <div class="proj-section proj-section--sketch reveal" id="explorations">
+      <span class="proj-section-label">04 / Explorations</span>
+      <h2>Many explorations, one common pattern.</h2>
+      <p>I explored many layouts before landing on one pattern for every file. Each one tests where Copilot sits, how suggestions show up, and how much space file actions get.</p>
+      <ul class="exp-row" tabindex="0" aria-label="Design explorations">
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-01.webp" alt="Exploration: Bottom sheet with suggested actions" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Bottom sheet with suggested actions</h3>
+          <p>Copilot opens in a bottom sheet with prompt suggestions above the input. Outlined pills keep it light.</p>
+        </li>
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-02.webp" alt="Exploration: Bottom sheet with filled pills" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Bottom sheet with filled pills</h3>
+          <p>Same sheet, with filled pills. The suggestions look more like buttons and are easier to spot.</p>
+        </li>
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-03.webp" alt="Exploration: Floating Copilot" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Floating Copilot</h3>
+          <p>The input floats over the file, with a More button next to it. The suggestions change with the file.</p>
+        </li>
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-04.webp" alt="Exploration: Floating Copilot with two buttons" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Floating Copilot with two buttons</h3>
+          <p>Ask Copilot sits between Share and More. Common file actions stay one tap away.</p>
+        </li>
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-05.webp" alt="Exploration: Floating Copilot with split buttons" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Floating Copilot with split buttons</h3>
+          <p>Share sits on the left and More on the right. Copilot gets the most space in the middle.</p>
+        </li>
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-06.webp" alt="Exploration: Floating Copilot, square edge" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Floating Copilot, square edge</h3>
+          <p>A full-width bar with a soft fade behind it. Tests a flatter, more native look.</p>
+        </li>
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-07.webp" alt="Exploration: Floating Copilot + Edit" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Floating Copilot + Edit</h3>
+          <p>One-line prompt pills above the input, with an Edit button. Built for files people change, not just read.</p>
+        </li>
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-08.webp" alt="Exploration: Floating Copilot + More" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Floating Copilot + More</h3>
+          <p>Same layout with a More button. Every file action goes into one menu.</p>
+        </li>
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-09.webp" alt="Exploration: Single Copilot menu" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Single Copilot menu</h3>
+          <p>Share and More move to the header. The bar keeps only Copilot, with Listen and voice inside the input.</p>
+        </li>
+        <li class="exp-card">
+          <img src="Images/ai-browser/explorations/exp-10.webp" alt="Exploration: Floating Copilot + one action" width="786" height="1704" loading="lazy" decoding="async" />
+          <h3>Floating Copilot + one action</h3>
+          <p>One file action sits next to Copilot and changes with the file. Here it's Listen for documents.</p>
+        </li>
+      </ul>
+    </div>
+
     <div class="proj-section reveal" id="solution">
-      <span class="proj-section-label">04 / Design &amp; Solution</span>
-      <h2>The Dynamic Action Bar: one thumb-zone system across every file.</h2>
-      <p>The final solution replaces fragmented toolbars with a single adaptive pill anchored in the natural thumb zone. It pairs zero-prompt AI actions with instant access to native document tools, adapting its suggested skills to the file preview in focus.</p>
+      <span class="proj-section-label">05 / Design &amp; Solution</span>
+      <h2>The Dynamic Action Bar: one bar for every file, within thumb reach.</h2>
+      <p>One pill at the bottom of the screen replaces the old toolbars. It offers Copilot actions that need no typing, gives quick access to file tools, and changes its suggestions based on the file type.</p>
 
       <figure class="proj-img-box">
         <img src="Images/ai-browser/dab-concept.png" alt="Dynamic Action Bar schematic with arrows showing Copilot and file actions" class="proj-full-img theme-img-light" width="2433" height="1167" loading="lazy" />
         <img src="Images/ai-browser/dab-concept-dark.png" alt="Dynamic Action Bar schematic with arrows showing Copilot and file actions in dark mode" class="proj-full-img theme-img-dark" width="2433" height="1167" loading="lazy" />
-        <figcaption class="proj-img-caption">The Dynamic Action Bar — anchored in the thumb zone with 1-tap contextual Copilot actions and instant tool switching.</figcaption>
+        <figcaption class="proj-img-caption">The Dynamic Action Bar sits within thumb reach. It offers 1-tap Copilot actions and a quick switch to file tools.</figcaption>
       </figure>
 
       <figure class="proj-img-box proj-img-box--compact">
         <img src="Images/ai-browser/dab-model.png" alt="Action bar on tap and the in-line expanded action pane" class="proj-full-img theme-img-light" width="1072" height="760" loading="lazy" />
         <img src="Images/ai-browser/dab-model-dark.png" alt="Action bar on tap and the in-line expanded action pane in dark mode" class="proj-full-img theme-img-dark" width="1072" height="760" loading="lazy" />
-        <figcaption class="proj-img-caption">Component anatomy — Primary Copilot pill paired with a single mode toggle that reveals format-specific file actions.</figcaption>
+        <figcaption class="proj-img-caption">Anatomy: the main Copilot pill, plus one toggle that shows the actions for each file type.</figcaption>
       </figure>
 
       <figure class="proj-img-box">
-        <img src="Images/ai-browser/chat-with-copilot.png" alt="Chat with Copilot — flow from tap to loaded response, light mode" class="proj-full-img theme-img-light" width="4530" height="2172" loading="lazy" />
-        <img src="Images/ai-browser/chat-with-copilot-dark.png" alt="Chat with Copilot — flow from tap to loaded response, dark mode" class="proj-full-img theme-img-dark" width="4530" height="2172" loading="lazy" />
-        <figcaption class="proj-img-caption">End-to-end grounded flow — Tapping the Dynamic Action Bar launches a contextual half-sheet response while keeping the source document visible behind it.</figcaption>
+        <img src="Images/ai-browser/chat-with-copilot.png" alt="Chat with Copilot - flow from tap to loaded response, light mode" class="proj-full-img theme-img-light" width="4530" height="2172" loading="lazy" />
+        <img src="Images/ai-browser/chat-with-copilot-dark.png" alt="Chat with Copilot - flow from tap to loaded response, dark mode" class="proj-full-img theme-img-dark" width="4530" height="2172" loading="lazy" />
+        <figcaption class="proj-img-caption">Full flow: tapping the bar opens an answer in a half sheet. The file stays visible behind it.</figcaption>
       </figure>
     </div>
 
     <div class="proj-slideshow-section reveal" id="content-examples">
       <div class="proj-slideshow-header">
-        <span class="proj-section-label">05 / Cross-Surface System</span>
-        <h2>One component contract. Five content surfaces.</h2>
+        <span class="proj-section-label">06 / Surfaces</span>
+        <h2>One component, five surfaces.</h2>
       </div>
       <div class="proj-slideshow" id="dabSlideshow">
         <div class="proj-slideshow-track" id="dabTrack">
@@ -261,8 +319,6 @@
             <img src="Images/ai-browser/5-dab-voice-dark.png" class="theme-img-dark" alt="DAB in Voice dark" />
           </div>
         </div>
-        <div class="proj-slideshow-fade-left"></div>
-        <div class="proj-slideshow-fade-right"></div>
       </div>
       <div class="proj-slideshow-controls">
         <button class="proj-slideshow-arrow" id="dabPrev" aria-label="Previous">
@@ -282,9 +338,9 @@
     </div>
 
     <div class="proj-section reveal" id="motion">
-      <span class="proj-section-label">06 / Interaction &amp; Motion</span>
-      <h2>Choreographed for one-handed flow.</h2>
-      <p>Spring-driven transitions connect the bottom pill to the grounded response sheet, maintaining spatial continuity while streaming answers over mobile networks. Every state change—from scroll-collapse to mode switching and half-sheet expansion—uses shared-element physics so the interface feels weightless and predictable.</p>
+      <span class="proj-section-label">07 / Motion</span>
+      <h2>Motion built for one-handed use.</h2>
+      <p>Spring animations link the bottom pill to the answer sheet, so people can follow where the answer opens while it loads. Every change, from shrinking on scroll to switching modes to opening the sheet, uses the same motion, so the bar always behaves the same way.</p>
     </div>
 
     <div class="proj-video-wrap reveal">
@@ -295,39 +351,39 @@
     </div>
 
     <div class="proj-section reveal" id="results">
-      <span class="proj-section-label">07 / Impact &amp; Reflection</span>
-      <h2>~2% to ~15% engagement across file viewers.</h2>
-      <p>Unifying file previews around the Dynamic Action Bar turned passive mobile document viewing into one of the Microsoft Copilot app’s highest-converting entry points—lifting in-file AI engagement from ~2% to ~15% while reducing top-bar visual clutter.</p>
+      <span class="proj-section-label">08 / Impact</span>
+      <h2>Copilot use in files grew from ~2% to ~15%.</h2>
+      <p>With one action bar across file previews, opening a file became one of the main ways people start using Copilot in the app. Copilot use in files grew from ~2% to ~15%, and the top bar got less crowded.</p>
       <div class="proj-impact-stats">
         <div class="proj-impact-stat">
           <div class="proj-impact-num">~2%</div>
-          <div class="proj-impact-label">Baseline file AI usage</div>
+          <div class="proj-impact-label">Copilot use in files before</div>
         </div>
         <div class="proj-impact-stat">
           <div class="proj-impact-num">~15%</div>
-          <div class="proj-impact-label">Post-launch DAB engagement</div>
+          <div class="proj-impact-label">Copilot use in files after launch</div>
         </div>
         <div class="proj-impact-stat">
           <div class="proj-impact-num">~10%</div>
-          <div class="proj-impact-label">Compact screen footprint</div>
+          <div class="proj-impact-label">Share of the screen used</div>
         </div>
       </div>
 
       <div class="case-exec-grid">
         <div class="case-exec-card">
-          <span class="case-exec-label">Org Influence</span>
-          <h3>Adopted as platform standard</h3>
-          <p>Established the shared bottom-bar pattern now extending to Voice, Loop Pages, and Image viewers across M365 mobile.</p>
+          <span class="case-exec-label">Wider use</span>
+          <h3>Other teams adopted it</h3>
+          <p>Other teams are now bringing the same bottom bar to Voice, Loop Pages and image viewers in M365 mobile.</p>
         </div>
         <div class="case-exec-card">
-          <span class="case-exec-label">Key Learning</span>
-          <h3>Context beats chat boxes</h3>
-          <p>Users rarely want an empty prompt box inside a file; 1-tap document-specific chips drove the majority of initial activations.</p>
+          <span class="case-exec-label">What I learned</span>
+          <h3>Suggestions beat empty chat boxes</h3>
+          <p>People rarely want an empty prompt box inside a file. Most first uses came from 1-tap suggestions based on the file.</p>
         </div>
         <div class="case-exec-card">
           <span class="case-exec-label">What’s Next</span>
-          <h3>Page-level awareness</h3>
-          <p>Evolving suggested prompts dynamically based on the exact slide, spreadsheet table, or paragraph currently in view.</p>
+          <h3>Suggestions for what’s on screen</h3>
+          <p>Next, suggestions will change based on the slide, table or paragraph the user is looking at.</p>
         </div>
       </div>
     </div>
@@ -378,22 +434,14 @@
       let slideWidth = 0;
 
       function layout() {
-        const containerWidth = slideshow.offsetWidth;
-        slideWidth = Math.round(containerWidth * 0.72);
-        const sidePad = (containerWidth - slideWidth) / 2;
-
+        slideWidth = slideshow.offsetWidth;
         slides.forEach(s => {
           s.style.width = slideWidth + 'px';
         });
-
-        // Side padding lets first and last slides sit centered
-        track.style.paddingLeft  = sidePad + 'px';
-        track.style.paddingRight = sidePad + 'px';
       }
 
       function goTo(index) {
         current = Math.max(0, Math.min(total - 1, index));
-        // Offset from the padded start — padding already handles centering
         track.style.transform = `translateX(${-(current * (slideWidth + GAP))}px)`;
         dots.forEach((d, i) => {
           d.classList.toggle('active', i === current);

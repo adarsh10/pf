@@ -599,7 +599,7 @@ const STAND_FRONT = HALF_WIDTH + 10;  // front row sits clear of the barriers
 /**
  * True if a grandstand footprint at this point touches nothing but empty
  * ground. The infield loop runs back past itself in places, so a stand beside
- * one straight can land on top of another part of the lap — without this test
+ * one straight can land on top of another part of the lap - without this test
  * the seating tiers end up crossing the road as a flight of steps.
  */
 function standIsClear(track, s, side) {
@@ -699,8 +699,8 @@ function addGrandstands(scene, track) {
 }
 
 /**
- * Turns a list of seat positions into two instanced meshes — torsos and heads
- * — plus a scattering of camera flashes that fire at random.
+ * Turns a list of seat positions into two instanced meshes - torsos and heads
+ * - plus a scattering of camera flashes that fire at random.
  */
 function buildCrowd(scene, seats) {
   const count = seats.length;

@@ -6,7 +6,7 @@ import { opponentsFor } from './teams.js';
 /**
  * The rest of the grid.
  *
- * The opponents are not physics cars — running ten full vehicle models would
+ * The opponents are not physics cars - running ten full vehicle models would
  * cost more than it is worth and would make them spin off on their own. They
  * are driven along a pre-computed racing line at a pre-computed speed profile,
  * which is how a real driver-in-the-loop simulator handles traffic: the line
@@ -29,8 +29,8 @@ const CAR_HALF = 1.05;
 /**
  * Relaxes a lateral offset profile toward the shortest path around the lap.
  * The shortest path clips every apex and runs wide on the exits, which is a
- * very close stand-in for a real racing line and — unlike a hand-tuned
- * heuristic — it is guaranteed to stay on the road.
+ * very close stand-in for a real racing line and - unlike a hand-tuned
+ * heuristic - it is guaranteed to stay on the road.
  */
 function solveRacingLine(track) {
   const n = track.sampleCount;

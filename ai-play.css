@@ -1,6 +1,6 @@
 /* =============================================================
    AI play (body.ai-play-page) + play launcher (body.app-shell)
-   Body background comes from style.css — never override it here.
+   Body background comes from style.css - never override it here.
    ============================================================= */
 
 .ai-play-page,
@@ -172,7 +172,7 @@
   display: block;
   padding: 6px;
   background: rgba(22, 22, 28, 0.82);
-  border: 1px solid var(--line-strong);
+  border: 0;
   border-radius: 16px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -203,9 +203,9 @@
 .play-toy:focus-visible { z-index: 2; border-radius: 16px; }
 
 .motion-toggle {
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: 100px;
-  background: none;
+  background: var(--surface-2);
   color: var(--text-3);
   padding: 6px 14px;
   font-family: var(--font-mono) !important;
@@ -213,7 +213,7 @@
   letter-spacing: 0.06em;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
-.motion-toggle:hover { color: var(--cp-text); border-color: var(--line-strong); }
+.motion-toggle:hover { color: var(--cp-text); background: var(--surface-3); }
 .motion-toggle:disabled { cursor: default; }
 
 .ai-play-page.is-motion-paused *,
@@ -229,7 +229,7 @@
 }
 
 /* =============================================
-   EXPERIMENTS — asymmetric 7/5 · 5/7 rhythm
+   EXPERIMENTS - asymmetric 7/5 · 5/7 rhythm
    ============================================= */
 .lab-experiments {
   position: relative;
@@ -273,12 +273,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   color: var(--text-2);
   border-radius: 100px;
   padding: 5px 12px;
   font-size: 10.5px;
   letter-spacing: 0.08em;
+  background: var(--surface-2);
 }
 .experiment-kind::before {
   content: '';
@@ -298,7 +299,7 @@
   overflow: hidden;
   isolation: isolate;
   aspect-ratio: 16 / 10;
-  border: 1px solid var(--line-strong);
+  border: 0;
   background: #101012 var(--exp-bloom) center / cover no-repeat;
   box-shadow: 0 50px 100px -50px rgba(0, 0, 0, 0.75);
   transition: box-shadow 0.5s var(--ease), border-color 0.3s ease;
@@ -321,8 +322,8 @@
   bottom: 18px;
   padding: 9px 16px;
   border-radius: 100px;
-  background: rgba(7, 7, 10, 0.8);
-  border: 1px solid var(--line-strong);
+  background: rgba(34, 34, 42, 0.88);
+  border: 1px solid transparent;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #ffffff;
@@ -368,7 +369,7 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   background: var(--surface-2);
   border-radius: 50%;
   font-size: 14px;
@@ -417,10 +418,11 @@
   white-space: nowrap;
   padding: 7px 14px;
   border-radius: 100px;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
+  background: var(--surface-2);
 }
-.app-header a:hover { color: var(--text); border-color: var(--line-strong); }
+.app-header a:hover { color: var(--text); background: var(--surface-3); }
 .app-header > div { text-align: center; min-width: 0; }
 .app-header h1 {
   font-family: var(--font-serif);
@@ -460,7 +462,7 @@
   margin: auto;
   padding: 48px clamp(24px, 4vw, 48px);
   border-radius: 28px;
-  border: 1px solid var(--line);
+  border: 0;
   background: rgba(13, 13, 18, 0.72);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -495,9 +497,9 @@
   position: absolute;
   top: 16px;
   left: 16px;
-  background: rgba(13, 13, 18, 0.9);
+  background: rgba(34, 34, 42, 0.92);
   color: var(--cp-text);
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   border-radius: 100px;
   padding: 8px 16px;
   font-family: var(--font-mono);
@@ -511,9 +513,9 @@
   .play-toy:hover { z-index: 2; }
   .is-play-active .play-toy:hover { animation-play-state: paused; }
   .play-toy:hover .play-toy-paper,
-  .play-toy:focus-visible .play-toy-paper { transform: translateY(-6px) scale(1.04); border-color: rgba(255, 255, 255, 0.3); }
+  .play-toy:focus-visible .play-toy-paper { transform: translateY(-6px) scale(1.04); border-color: transparent; }
   .experiment-card:hover { translate: 0 -4px; }
-  .experiment-image:hover { border-color: rgba(255, 255, 255, 0.28); box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.85); }
+  .experiment-image:hover { border-color: transparent; box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.85); }
   .experiment-image:hover img { transform: scale(1.025); }
   .experiment-image:hover::after { opacity: 1; translate: 0 0; }
 }

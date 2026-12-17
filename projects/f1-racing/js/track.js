@@ -9,8 +9,8 @@ import * as THREE from 'three';
  * infield really is second- and third-gear stuff while the long banked right at
  * Turns 10-11 stays flat.
  *
- * Laying it out this way means the lap closes by construction — there is no
- * fudge factor — and the shape on the minimap is the shape drawn here. The
+ * Laying it out this way means the lap closes by construction - there is no
+ * fudge factor - and the shape on the minimap is the shape drawn here. The
  * junction coordinates come from `tools/solve-layout.mjs`, which takes a
  * per-corner "turn this many degrees, then run this far" plan and solves it for
  * closure.
@@ -82,8 +82,8 @@ const norm = (v) => { const l = len2(v) || 1; return [v[0] / l, v[1] / l]; };
  * the resulting centreline, the arc-length span of each corner and each
  * straight, and the radius actually achieved.
  *
- * If a junction is too tight for its radius — the tangent lengths would eat
- * more than the edge between two corners can give — the radius is reduced to
+ * If a junction is too tight for its radius - the tangent lengths would eat
+ * more than the edge between two corners can give - the radius is reduced to
  * whatever fits, so the geometry always stays valid.
  */
 function buildGeometry(step) {

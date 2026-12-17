@@ -29,7 +29,7 @@
   if (!Object.hasOwn(projects, key)) return;
   const project = projects[key];
   const url = `projects/${key}/index.html?clawpilotTheme=dark`;
-  document.title = `${project.title} — AI play`;
+  document.title = `${project.title} - AI play`;
   document.getElementById('app-title').textContent = project.title;
   document.getElementById('launch-title').textContent = project.headline;
   document.getElementById('launch-description').textContent = project.description;

@@ -10,7 +10,7 @@
   const PASSWORD_HASH = 'ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f';
   const PASSWORD_FALLBACK = 'fallback:' + btoa('password123');
 
-  // Already authenticated — do nothing
+  // Already authenticated - do nothing
   if (sessionStorage.getItem(SESSION_KEY) === 'granted') return;
 
   // Immediately hide body to prevent content flash

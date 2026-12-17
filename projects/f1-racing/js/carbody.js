@@ -7,7 +7,7 @@ import * as THREE from 'three';
  * The silhouette is what makes a car read as real: a narrow nose that swells
  * into the monocoque, undercut sidepods, an engine cover that tapers to a
  * shark fin, and wheels at the right track and wheelbase. Real dimensions are
- * used throughout — 5.6 m long, 2.0 m wide, 3.6 m wheelbase, 720 mm tyres.
+ * used throughout - 5.6 m long, 2.0 m wide, 3.6 m wheelbase, 720 mm tyres.
  */
 
 const WHEELBASE = 3.6;

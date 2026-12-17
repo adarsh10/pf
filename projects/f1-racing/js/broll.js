@@ -12,9 +12,9 @@ import * as THREE from 'three';
  */
 
 const EASE = {
-  // Slow in, slow out — the default for a camera on a dolly or a crane.
+  // Slow in, slow out - the default for a camera on a dolly or a crane.
   smooth: (t) => t * t * (3 - 2 * t),
-  // Already moving at the cut, decelerating — for helicopter tracking shots.
+  // Already moving at the cut, decelerating - for helicopter tracking shots.
   out: (t) => 1 - Math.pow(1 - t, 2.2),
   // Constant rate, used where the motion has to feel mechanical.
   linear: (t) => t,
@@ -103,7 +103,7 @@ export class Broll {
         title: 'TURN 1',
         sub: 'THE CLIMB OUT OF THE PIT STRAIGHT',
       },
-      // 3. Sitting below the Turn 3 crest looking back up at it — the blind
+      // 3. Sitting below the Turn 3 crest looking back up at it - the blind
       //    horizon is the whole point of the shot.
       {
         from: this._at(t3 + 150, 24, 3.5),

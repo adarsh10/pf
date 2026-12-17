@@ -296,7 +296,7 @@ export class Car {
       this.velocity.addScaledVector(rightV, -vn * 1.15);
       this.wallHit = Math.min(1, Math.abs(vn) / 14);
     }
-    // only a meaningful impact scrubs speed — grazing at walking pace must not pin the car
+    // only a meaningful impact scrubs speed - grazing at walking pace must not pin the car
     const sp = this.velocity.length();
     if (sp > 6) {
       this.velocity.multiplyScalar(0.86);

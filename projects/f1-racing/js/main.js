@@ -279,14 +279,14 @@ function completeLap() {
     timing.armed = true;
     timing.lap = 0;
     beginLap();
-    hud.flash(`LAP 1 of ${RACE_LAPS} — GO`, 1200, '#33ff88');
+    hud.flash(`LAP 1 of ${RACE_LAPS} - GO`, 1200, '#33ff88');
     return;
   }
   if (raceLap >= RACE_LAPS && !raceOver) {
     raceOver = true;
     started = false;
     const st = field.playerStanding();
-    hud.flash(`CHEQUERED FLAG — P${st.position} of ${st.total}`, 6000, '#ffe066');
+    hud.flash(`CHEQUERED FLAG - P${st.position} of ${st.total}`, 6000, '#ffe066');
     commentary.finished(st.position, st.total);
   }
   const time = timing.current;
@@ -297,7 +297,7 @@ function completeLap() {
     timing.bestSplits = timing.splits.slice();
     hud.flash(`PERSONAL BEST  ${formatTime(time)}`, 2600, '#a78bfa');
   } else if (!timing.validLap) {
-    hud.flash(`LAP DELETED — track limits  ${formatTime(time)}`, 2600, '#ff6b6b');
+    hud.flash(`LAP DELETED - track limits  ${formatTime(time)}`, 2600, '#ff6b6b');
   } else {
     hud.flash(`LAP ${timing.lap}  ${formatTime(time)}`, 2200, '#ffe066');
   }
@@ -331,13 +331,13 @@ function updateTiming(dt, fraction) {
     timing.currentSector = sec;
   }
 
-  // track limits — the kerbs run about 1.6 m past the white line, so only a
+  // track limits - the kerbs run about 1.6 m past the white line, so only a
   // genuine excursion beyond them counts
   if (Math.abs(car.locate.lateral) > TRACK_LIMIT) {
     timing.offTrackTime += dt;
     if (timing.offTrackTime > 0.35 && timing.validLap) {
       timing.validLap = false;
-      hud.flash('TRACK LIMITS — lap invalidated', 1600, '#ff8c42');
+      hud.flash('TRACK LIMITS - lap invalidated', 1600, '#ff8c42');
     }
   } else {
     timing.offTrackTime = Math.max(0, timing.offTrackTime - dt * 0.5);
@@ -435,7 +435,7 @@ function updateLights(dt) {
       timing.current = 0;
       timing.splits.fill(NaN);
       timing.sectorStart = 0;
-      hud.flash('LIGHTS OUT — GO!', 1600, '#33ff88');
+      hud.flash('LIGHTS OUT - GO!', 1600, '#33ff88');
       commentary.lightsOut();
     }
   }
@@ -538,7 +538,7 @@ function setRain(on) {
   rain.setActive(on);
   car.weatherGrip = rain.grip;
   audio.setRain(on);
-  hud.flash(on ? 'Rain — track is wet' : 'Rain stopped', 1600, on ? '#7ad7ff' : '#ffe066');
+  hud.flash(on ? 'Rain - track is wet' : 'Rain stopped', 1600, on ? '#7ad7ff' : '#ffe066');
 }
 
 const PHYS_DT = 1 / 120;

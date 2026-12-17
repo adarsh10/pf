@@ -1,5 +1,5 @@
 /* =============================================================
-   Clicks — photography & film masonry (clicks.html)
+   Clicks - photography & film masonry (clicks.html)
    ============================================================= */
 
 .clicks-hero {
@@ -56,8 +56,8 @@
   margin-bottom: clamp(32px, 4vw, 48px);
   flex-wrap: wrap;
   border-radius: 100px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  background: var(--surface-2);
 }
 .cf-btn {
   display: inline-flex;
@@ -86,7 +86,7 @@
   margin-bottom: 14px;
   overflow: hidden;
   border-radius: 16px;
-  border: 1px solid var(--line);
+  border: 0;
   background: var(--bg-raised);
   cursor: pointer;
   isolation: isolate;
@@ -137,8 +137,8 @@
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  background: rgba(7, 7, 10, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(34, 34, 42, 0.72);
+  border: 1px solid transparent;
   transform: translate(-50%, -50%);
   transition: background-color 0.25s ease, transform 0.35s var(--ease), color 0.25s ease;
 }
@@ -163,8 +163,8 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ffffff;
-  background: rgba(7, 7, 10, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(34, 34, 42, 0.78);
+  border: 1px solid transparent;
 }
 .click-duration {
   position: absolute;
@@ -289,10 +289,10 @@ iframe.lightbox-iframe {
   line-height: 1.5;
   color: var(--cp-player-text);
   background: var(--cp-player-surface);
-  border: 1px solid var(--cp-player-border);
+  border: 1px solid transparent;
 }
 .lightbox-youtube-link:hover,
-.lightbox-youtube-link:focus-visible { border-color: var(--cp-player-text); }
+.lightbox-youtube-link:focus-visible { outline: 2px solid var(--cp-player-text); outline-offset: 2px; }
 .lightbox-close,
 .lightbox-nav {
   position: absolute;
@@ -304,8 +304,8 @@ iframe.lightbox-iframe {
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid transparent;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.25s var(--ease);
 }

@@ -2,7 +2,7 @@
  * Synthesised 1.6 litre V6 turbo-hybrid soundtrack.
  *
  * What makes a modern F1 car sound like an F1 car rather than a junior single
- * seater is not the pitch — it is the timbre:
+ * seater is not the pitch - it is the timbre:
  *
  *  - the exhaust is a narrow *pulse train*, not a sawtooth, so the spectrum is
  *    dense and buzzy right up to the top of the audible range;
@@ -17,7 +17,7 @@
  *    dumps through the wastegate on a lift;
  *  - the MGU-K adds a pure electric whine whenever ERS is deploying.
  *
- * Nothing here is sampled — it is all generated at runtime.
+ * Nothing here is sampled - it is all generated at runtime.
  */
 
 /** Firing events per revolution for a four-stroke V6: six cylinders / two revs. */
@@ -95,7 +95,7 @@ export class EngineAudio {
 
   /**
    * Pull the engine down while a commentator is speaking. Real broadcasts do
-   * exactly this — the speech synthesiser is capped at volume 1, so the only
+   * exactly this - the speech synthesiser is capped at volume 1, so the only
    * way to make the commentary louder is to get out of its way.
    */
   duck(on) {
@@ -205,7 +205,7 @@ export class EngineAudio {
 
     // Running gate. A synthesised engine held at idle is a pure, unchanging
     // tone, and a pure unchanging tone reads to the ear as a hum rather than a
-    // motor — so the whole exhaust bed is muted until the car is actually
+    // motor - so the whole exhaust bed is muted until the car is actually
     // doing something. See `update`.
     this.engineOut = ctx.createGain();
     this.engineOut.gain.value = 0;
